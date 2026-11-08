@@ -214,5 +214,7 @@ that was sent on 8 November 2026:
 > The same answers are saved in the Notes field of App Review Information for
 > future submissions.
 
-Build 1.0 (20) is already attached to the version. After the reply, use
-**Resubmit to App Review** to put the version back in the review queue.
+Build 1.0 (20) is already attached to the version. After a reply alone,
+**Resubmit to App Review** stays greyed out; it only enables once something on
+the version is edited. For an information request, wait for App Review to
+answer the reply first.
