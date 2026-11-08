@@ -40,8 +40,8 @@ seconds, recorded on a physical iPhone with build 1.0 (20) and a voiceover added
 afterwards. It shows the launch from the Home screen, the Bluetooth prompt, bike
 setup, the KICKR and HEADWIND connecting, Start Shifting and gear changes
 confirmed by the trainer. It does not show Demo Mode or stopping, so the reply
-describes Demo Mode in words. It is attached to a reply saved as a draft on the
-rejected submission; the draft has not been sent yet.
+describes Demo Mode in words. It was sent to App Review, attached to the reply
+below, on 8 November 2026.
 
 The physical hardware checks recorded in `DEVELOPMENT.md` (iPhone, and the iPad
 Air on iPadOS 26.6.1 before build 19) are developer evidence, not footage Apple
@@ -157,7 +157,7 @@ they have both.
 
 The reply answers all seven points in full, carries the video, and notes that the
 same answers are saved in **App Review Information → Notes**. This is the text
-saved in the draft on the rejected submission:
+that was sent on 8 November 2026:
 
 > Thank you. Here is the information you asked for.
 >
@@ -214,5 +214,5 @@ saved in the draft on the rejected submission:
 > The same answers are saved in the Notes field of App Review Information for
 > future submissions.
 
-Build 1.0 (20) is already attached to the version. Send the reply, then use
-**Resubmit to App Review** yourself.
+Build 1.0 (20) is already attached to the version. After the reply, use
+**Resubmit to App Review** to put the version back in the review queue.
