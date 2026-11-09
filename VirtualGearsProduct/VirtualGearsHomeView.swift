@@ -128,10 +128,15 @@ struct VirtualGearsHomeView: View {
         click.startScanning()
         guard await waitUntilScanning({ click.isScanning }) else { return }
         let generation = click.scanGeneration
-        do {
-            try await Task.sleep(for: DeviceDiscoveryPolicy.searchDuration)
-        } catch {
-            return
+        // Connect as soon as a Click turns up rather than waiting out the
+        // window; several arriving together are still left for the rider.
+        let deadline = ContinuousClock.now + DeviceDiscoveryPolicy.searchDuration
+        while click.candidates.isEmpty, ContinuousClock.now < deadline {
+            do {
+                try await Task.sleep(for: .milliseconds(250))
+            } catch {
+                return
+            }
         }
         guard !store.configuration.usesClick,
               store.configuration.shiftingMode == .independent,
@@ -508,6 +513,18 @@ struct StartupView: View {
                         isReady: click.isReady,
                         isOptional: true
                     )
+                )
+            )
+        } else if store.configuration.shiftingMode == .independent {
+            // Without a saved Click the row still shows, so a rider can tell
+            // "being looked for" from "not set up".
+            let searching = click.isScanning || click.state.isConnectionInProgress
+            items.append(
+                ConnectionStatusItem(
+                    id: "click",
+                    name: "Zwift Click",
+                    detail: searching ? "Looking…" : "Not set up",
+                    state: .pending
                 )
             )
         }

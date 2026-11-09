@@ -155,7 +155,9 @@ Virtual Gears leaves it disconnected, even if a saved Click exists. Switching
 back to Shift in Virtual Gears retains that saved device.
 
 Wake the Click by pressing a button before opening Virtual Gears. The app finds,
-connects and remembers it automatically in **Shift in Virtual Gears**. It shifts the same gears as the
+connects and remembers it automatically in **Shift in Virtual Gears**, as soon
+as it sees it rather than after the full search. Until a Click is saved, the
+start screen still lists it as "Looking…" or "Not set up". It shifts the same gears as the
 on-screen buttons, and pressing it visibly presses the matching on-screen button.
 Virtual Gears validates the original Click handshake before saving an identity;
 an old saved identity that fails validation is forgotten so discovery can
@@ -163,7 +165,7 @@ resume. The gear number still changes only after the trainer confirms the shift.
 Nothing ever waits for the Click, so one that runs out of battery mid-ride
 costs you nothing but the buttons on the handlebar.
 
-If the app finds more than one Click, choose yours in Settings rather than
+If the app finds more than one Click at once, choose yours in Settings rather than
 letting it guess. Some Clicks advertise the same name. In that case, keep
 pressing either button on the Click you want while Virtual Gears briefly tries
 each one; it confirms the Click whose connected button stream reports the press.

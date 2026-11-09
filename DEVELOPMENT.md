@@ -330,6 +330,15 @@ after the Click was woken, the startup screen found and selected the sole
 original Click automatically. Physical sole-device discovery is therefore
 validated.
 
+On 9 November 2026 a rider found the eight-second "Checking for others" wait
+pointless when only one Click is ever nearby. Click discovery, both at startup
+and in Settings, now connects the first Click as soon as it is seen; only
+several Clicks seen together still wait for the full window and the
+choose-or-identify flow. The KICKR and HEADWIND searches are unchanged. The start
+screen also lists the Click as "Looking…" or "Not set up" until one is saved,
+instead of hiding the row. Simulator UI tests pass; the faster connection has
+not yet been checked with the physical Click.
+
 The complete required Bluetooth gate was then checked manually on the same iPad
 Air with the physically validated KICKR V5 and original Zwift Click: KICKR
 discovery and connection, FTMS advertising to a riding app, Start Shifting,

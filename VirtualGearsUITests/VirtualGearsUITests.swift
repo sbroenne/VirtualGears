@@ -305,14 +305,11 @@ final class VirtualGearsUITests: XCTestCase {
         assertVisible("screen.settings")
         app.staticTexts["Zwift Click"].firstMatch.tap()
 
+        // The fixture finds its Click one second in; it must be saved at once
+        // rather than after the full eight-second search window.
         XCTAssertTrue(
-            app.staticTexts["Found one. Checking for others…"]
-                .waitForExistence(timeout: 4),
-            "The fixture did not discover its sole Click after scanning began"
-        )
-        XCTAssertTrue(
-            app.staticTexts["Your Click"].waitForExistence(timeout: 12),
-            "A sole Click was not selected when the discovery window ended"
+            app.staticTexts["Your Click"].waitForExistence(timeout: 4),
+            "A sole Click was not selected as soon as it was found"
         )
     }
 

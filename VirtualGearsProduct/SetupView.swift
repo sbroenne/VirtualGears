@@ -700,7 +700,8 @@ private struct ShiftingSetupView: View {
                 identificationMessage: click.identificationCandidateID == nil
                     ? nil
                     : "Keep pressing either button on the Click you want.",
-                cancelIdentification: cancelClickIdentification
+                cancelIdentification: cancelClickIdentification,
+                connectsFirstFound: true
             ) { candidate in
                 click.selectAndConnect(candidate.id)
             }
@@ -1758,6 +1759,7 @@ private struct DeviceDiscoverySection: View {
     let identifyDuplicates: (() -> Void)?
     let identificationMessage: String?
     let cancelIdentification: (() -> Void)?
+    let connectsFirstFound: Bool
     let select: (BluetoothCandidate) -> Void
 
     @State private var discovery = DeviceDiscoveryState()
@@ -1787,8 +1789,10 @@ private struct DeviceDiscoverySection: View {
         identifyDuplicates: (() -> Void)? = nil,
         identificationMessage: String? = nil,
         cancelIdentification: (() -> Void)? = nil,
+        connectsFirstFound: Bool = false,
         select: @escaping (BluetoothCandidate) -> Void
     ) {
+        self.connectsFirstFound = connectsFirstFound
         self.deviceName = deviceName
         self.searchMessage = searchMessage
         self.wakeInstruction = wakeInstruction
@@ -1916,6 +1920,7 @@ private struct DeviceDiscoverySection: View {
         }
         .onChange(of: candidates.count) { _, count in
             discovery.observe(candidateCount: count)
+            connectFirstFoundIfWanted(count: count)
         }
         .onChange(of: connectionState) { _, state in
             handleConnectionState(state)
@@ -1969,6 +1974,19 @@ private struct DeviceDiscoverySection: View {
                 TimeInterval(searchDuration.components.seconds)
             )
             : nil
+    }
+
+    /// A lone find is almost always the rider's own device, so it connects
+    /// straight away. Several arriving together still wait for the full window
+    /// and let the rider choose.
+    private func connectFirstFoundIfWanted(count: Int) {
+        guard connectsFirstFound, isScanning, count == 1,
+              let candidate = candidates.first,
+              candidate.compatibility.isUsable,
+              !(hasSavedDevice && candidate.id == selectedID) else { return }
+        searchDeadline = nil
+        stopScanning()
+        choose(candidate)
     }
 
     private func finishSearch() {
