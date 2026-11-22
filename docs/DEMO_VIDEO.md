@@ -55,7 +55,7 @@ Also:
   to ride: the trainer confirms a gear change whether or not you are pedalling.
 - iPhone in Do Not Disturb, screen brightness up, battery over 50%.
 - If you have a Zwift Click, fit it and switch it on. The existing recording
-  sequence uses Shift with Virtual Gears with the Click connected to Virtual Gears.
+  sequence uses **Shift in Virtual Gears** with the Click connected to Virtual Gears. Select that mode first on the new build; the default on a fresh install is Zwift. The released 1.0 build calls the on-device option **Shift with Virtual Gears**.
   For a Zwift-compatible demonstration, pair it with the riding app instead,
   retain Start/Stop, and show the ratio confirmed by the KICKR. Capture that
   physical sequence on the trainer; Demo Mode cannot prove the app-controlled
@@ -91,7 +91,7 @@ No pedalling needed. The trainer acknowledges each gear either way.
 | 4 | Tap Harder four or five times, slowly enough that each number lands | "Shifting. Each gear resizes the trainer's wheel, and the trainer confirms it before the number changes." |
 | 5 | Tap Easier back down again | "And back down. My chain hasn't moved once." |
 | 6 | With a Zwift Click: shift with the handlebar buttons, then hold one down | "The same gears from a shifter on the handlebar. Holding it sweeps through them." |
-| 7 | Camera shot of the bike: the chain, unmoving, in one gear | "The chain stays where it is. No shifting noise, no wear." |
+| 7 | Camera shot of the bike: the chain running on one sprocket | "Feel the gear change without moving the chain to another sprocket." |
 | 8 | Stop shifting | "Stopping removes the virtual gear and restores the normal wheel size. The riding app stays connected." |
 
 ### Act 3 — how a reviewer tests it with no hardware

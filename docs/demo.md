@@ -1,17 +1,19 @@
-# See it working
+---
+title: Try virtual shifting without a trainer
+description: Tap Try Demo to shift with on-screen buttons, compare gear steps and explore optional fan controls without connecting equipment or changing your saved setup.
+---
+# Try virtual shifting without a trainer
 
 ## Try it without equipment
 
-Open Virtual Gears and tap **Try Demo** while it is looking for a trainer. The
+Tap **Try Demo** while Virtual Gears is looking for a trainer. In the next version, you can also tap **Try Demo** in the first bike setup screen, without confirming a chain position. The
 blue notice and every equipment status make clear that the ride is simulated and
 that no trainer is connected.
 
-In Demo Mode you can:
+Demo shows **Shift in Virtual Gears**: tap **Harder**, then **Easier**, and watch the gear change. These are the on-device controls, not Zwift's controls. In Demo Mode you can:
 
 - shift easier and harder with the same large controls used on a real ride;
 - see the current gear move along the full gear ladder;
-- watch the wheel size the trainer would be set to, and the exact command bytes
-  that carry it, change with every shift;
 - see a gear appear only after the simulated trainer confirms it, which is the
   rule a real ride follows;
 - watch a simulated riding app work its way over hills on its own channel,
@@ -21,21 +23,11 @@ In Demo Mode you can:
   status; and
 - try simulated Headwind Automatic and Manual controls.
 
-The wheel sizes and command bytes are not illustrations. Demo Mode drives the
-same `ConfirmedGearEngine` a real ride uses, and the stand-in trainer answers in
-the KICKR's own wire format, so the numbers on screen are the ones that would go
-out over Bluetooth. Only the radio is missing.
-
 Tap **Exit Demo** to return to normal trainer discovery. Demo choices stay only
 inside that demo and are discarded when it closes. Demo Mode does not scan,
 advertise, connect or send Bluetooth commands.
 
-!!! warning "Simulation is not hardware evidence"
-
-    Demo Mode shows the product screens and local gear behavior. It does not
-    prove that a trainer, Click, Headwind or riding app is physically compatible.
-    The compatibility claims on this site remain based on the recorded hardware
-    evidence in the repository.
+To find out whether your equipment works, [check tested trainers and apps](requirements.md#which-trainers-work). Demo is a preview, not a compatibility test.
 
 ## What a ride looks like
 
@@ -49,7 +41,7 @@ advertise, connect or send Bluetooth commands.
 
 <figure markdown>
   ![The ride screen, showing gear 12 of 24](screenshots/riding.png){ width="280" }
-  <figcaption>The ride screen. Two large buttons, a gear number big enough to
+  <figcaption>Shift in Virtual Gears: two large buttons, a gear number big enough to
   read from the saddle, a fan button when a Headwind is added, and live
   connection state along the bottom.</figcaption>
 </figure>

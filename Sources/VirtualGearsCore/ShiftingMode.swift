@@ -1,22 +1,22 @@
 import Foundation
 
 public enum ShiftingMode: String, Codable, CaseIterable, Sendable {
-    case independent
     case zwiftCompatible
+    case independent
 
     public var name: String {
         switch self {
-        case .independent: "Shift with Virtual Gears"
-        case .zwiftCompatible: "Shift with Zwift or a compatible app"
+        case .independent: "Shift in Virtual Gears"
+        case .zwiftCompatible: "Shift in Zwift or an app that implements the Zwift protocol"
         }
     }
 
     public var explanation: String {
         switch self {
         case .independent:
-            "Connect your Click here, or use the on-screen shift buttons."
+            "Tap Easier or Harder here, or pair an original Zwift Click here for handlebar buttons."
         case .zwiftCompatible:
-            "Connect your Click to that app. It controls the gears; Virtual Gears applies them to your KICKR."
+            "Shift and see your gear in your riding app. If you use a Click, pair it there."
         }
     }
 

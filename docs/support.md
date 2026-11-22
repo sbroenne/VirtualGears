@@ -1,4 +1,8 @@
-# Support
+---
+title: Trainer discovery, Zwift Click pairing and shifting help
+description: Get help if Zwift does not shift, your Click pairs with the wrong app, FulGaz shows no gear number or your KICKR is missing.
+---
+# Pairing and shifting help
 
 Virtual Gears is a free app written by one person. Support runs in the open on
 GitHub, so answers stay visible to the next rider with the same question.
@@ -17,13 +21,14 @@ support desk — everything happens on those pages.
 
 Most problems have a known answer already:
 
-- **The riding app's gears have no effect.** Select **Shift with Zwift or a compatible app**
+- **Zwift's gears have no effect.** Select **Shift in Zwift or an app that implements the Zwift protocol**
   on the start screen, reconnect Virtual Gears in the riding app
   and tap **Start Shifting** here. The app must support the Zwift trainer
   protocol. Its generic virtual-shifting feature alone does not prove this.
 - **The Click will not connect to the riding app.** With the Zwift option
   selected, Virtual Gears intentionally disconnects it. Pair it in the riding
-  app's controller settings. In Shift with Virtual Gears, pair it here instead.
+  app's controller settings. In **Shift in Virtual Gears**, pair the original Click with Virtual Gears instead.
+- **I can't see a gear number in FulGaz.** That's expected: select **Shift in Virtual Gears**, then use the iPhone or iPad for the buttons and gear display. [See how the modes work](how-it-works.md#choose-who-controls-the-gears).
 - **The app ratio is limited.** Confirm the physical chain position and
   normal wheel size. Ratios outside the supported scaling range are limited;
   Virtual Gears reports what the KICKR actually applied.

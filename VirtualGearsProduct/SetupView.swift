@@ -70,7 +70,7 @@ struct SetupView: View {
 
     private var shiftingModeSection: some View {
         Section {
-            Picker("How you shift", selection: $store.configuration.shiftingMode) {
+            Picker("Where do you want to shift?", selection: $store.configuration.shiftingMode) {
                 ForEach(ShiftingMode.allCases, id: \.self) { mode in
                     Text(mode.name).tag(mode)
                 }
@@ -194,7 +194,7 @@ struct SetupView: View {
                     )
                 }
             } else {
-                LabeledContent("Zwift Click", value: "Connect in your riding app")
+                LabeledContent("Optional Zwift Click", value: "Pair in your riding app")
                     .accessibilityElement(children: .combine)
                     .accessibilityIdentifier("settings.clickInRidingApp")
             }

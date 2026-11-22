@@ -1,11 +1,14 @@
+---
+title: Accessible shifting with VoiceOver and larger text
+description: Learn where to shift with VoiceOver, how gear changes are announced and how to try the accessible ride controls before connecting a trainer.
+---
 # Accessibility
 
 Virtual Gears is designed so the ride can be controlled without having to see
 or precisely tap the screen. The on-screen controls remain available even when
 optional hardware is disconnected.
 
-The shift-button and adjustable-gear behavior below applies to **Shift with
-Virtual Gears**. In **Shift with Zwift or a compatible app**, the confirmed ratio is a labelled
+The shift-button and adjustable-gear behavior below applies to **Shift in Virtual Gears**. In **Shift in Zwift or an app that implements the Zwift protocol**, the confirmed ratio is a labelled
 readout, not an adjustable control: shift using your riding app and its
 accessibility controls instead. Waiting for a ratio and connection states are
 expressed in text, and the readout scrolls to accommodate larger text.

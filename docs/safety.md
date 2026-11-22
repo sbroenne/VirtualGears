@@ -1,7 +1,11 @@
+---
+title: Starting, stopping and restoring normal trainer resistance
+description: Learn what Start Shifting and Stop Shifting do, why the physical chain position matters and how Virtual Gears restores the trainer's normal wheel size.
+---
 # Safety
 
 Virtual Gears applies gears by changing the trainer's idea of your wheel size.
-Terrain commands still come from your riding app. In Shift with Zwift or a compatible app,
+Terrain commands still come from your riding app. When you shift in Zwift or another app that implements the Zwift protocol,
 the app also supplies gear ratios. ERG power targets are refused in both modes.
 
 Both modes require **Start Shifting** before gears are applied. **Stop Shifting**
@@ -23,6 +27,8 @@ The physical measurements below establish the underlying Wahoo wheel-size
 command behavior. The RealVelo/KICKR V5 check of the Zwift-compatible path is
 recorded as completed in DEVELOPMENT.md; it was a rider-reported check, with no
 separate hardware trace captured.
+They are not a claim that every KICKR or riding app works; see the
+[tested combinations](requirements.md#which-riding-apps-work).
 
 Demo Mode is separate from this hardware path. It uses local simulated gear
 state, does not use Bluetooth, does not run the interrupted-ride baseline reset

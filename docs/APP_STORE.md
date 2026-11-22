@@ -3,7 +3,7 @@
 Everything Apple will ask you for, written out so you can copy and paste it.
 Work top to bottom.
 
-!!! warning "Universal build uploaded; not submitted for review"
+!!! success "Version 1.0 is available on the App Store"
 
     The universal iPhone/iPad target, iPad screenshots and shared-device wording
     are complete. Version 1.0.1 build 22, which adds KICKR timeout diagnostics
@@ -61,7 +61,73 @@ itself whenever `main` changes, so the policy cannot drift out of date.
 Apple accepted `Virtual Gears` as the public name. The app uses the same name on
 iPhone and iPad and when advertising itself as a trainer.
 
-## Stage 4 — Fill in the listing
+## Stage 4 — Proposed next-version English (U.S.) listing
+
+Read-only comparison on 22 November: App Information shows **Virtual Gears**
+and **Virtual shifting for KICKR**. Live 1.0 and editable 1.0.1 still show
+the previous promotional text and keywords reproduced below. Both description
+fields have 1,562 characters remaining; an equal count does not establish that
+every character matches. The draft review notes still deny support for shifting
+in Zwift: replace them with the Stage 6 notes **before** submitting.
+No proposed field or asset in this section has been uploaded.
+
+| Field | Proposed value |
+|---|---|
+| Name | Virtual Gears |
+| Subtitle | Indoor trainer shifting |
+| Keywords | cycling,bike,cassette,sprocket,drivetrain,handlebar,climbing,turbo,resistance,groupset |
+| Promotional text | Shift in Zwift on your KICKR V5 without replacing your trainer. Keep your cassette, or choose on-screen gears on your iPhone or iPad for rides in FulGaz. |
+
+**Description** (paste the paragraphs below, not the heading):
+
+> Shift in Zwift on your KICKR V5 without replacing your trainer. Keep your cassette, leave the chain in one gear and change how hard it feels to pedal. Virtual Gears connects your trainer to your riding app through an iPhone or iPad.
+>
+> You don't need a Zwift Click or Cog to start. Choose Shift in Virtual Gears and tap Easier or Harder on your iPhone or iPad. Prefer buttons on the handlebars? Add an original Zwift Click. Prefer one sprocket to a cassette? Use a Zwift Cog. You can use either accessory on its own.
+>
+> SHIFT IN ZWIFT OR AN APP THAT IMPLEMENTS THE ZWIFT PROTOCOL
+>
+> Choose and see your gear in Zwift. Connect to Virtual Gears as the trainer in Zwift, pair a Click there if you use one, then tap Start Shifting in Virtual Gears. This mode has been ridden in Zwift on a KICKR V5, and separately in RealVelo on Windows with the V5.
+>
+> SHIFT IN VIRTUAL GEARS
+>
+> Keep riding your favourite routes while your iPhone or iPad handles the gears. Read the gear on your device and tap the buttons, or pair an original Click with Virtual Gears. Tested with FulGaz on macOS and Windows, and RealVelo and MyWhoosh on Windows. Use 24 ready-made gears or copy the gear steps of your outdoor bike.
+>
+> GET READY FOR YOUR FIRST RIDE
+>
+> Tell Virtual Gears what is fitted to your bike and confirm where to leave the chain. Open your riding app on a separate device and connect to Virtual Gears. Tap Start Shifting when you're ready; Stop Shifting restores normal gearing without ending your ride.
+>
+> No trainer nearby? Tap Try Demo to try the on-screen gears without connecting any equipment. No account, advertising or tracking.
+>
+> COMPATIBILITY
+>
+> Built and ridden on a Wahoo KICKR V5. Other direct-drive KICKRs are expected to work, not verified model by model. KICKR ROLLR is unverified; SNAP and KICKR BIKE are unsupported. For route riding, not fixed-power ERG workouts. Check your trainer and riding app at https://sbroenne.github.io/VirtualGears/requirements/.
+>
+> Virtual Gears is an independent app, not affiliated with Wahoo or Zwift.
+
+**What's New (proposed for the matching build):** New installs start with shifting
+in Zwift selected. Your saved mode and bike setup stay as they are. Setup now
+explains which app owns the gear buttons and where to pair an optional Click.
+
+**Search and publishing:** The name, subtitle, keywords and categories help
+Apple match searches. Reserve brand names for factual compatibility in the
+description rather than adding third-party trademarks to keywords. The opening
+and screenshots help riders decide; promotional text is editable separately
+and isn't a search-ranking field. Keep the remaining edits for a reviewed
+version. [Apple's search guidance](https://developer.apple.com/app-store/search/).
+
+**Local screenshot drafts:** `docs/app-store/next/` holds the proposed artwork;
+the older sibling folders document what was uploaded for 1.0. Use the numbered
+order in each next-version device folder: (1) shift in Zwift and keep the V5,
+(2) keep the cassette, (3) choose on-screen buttons instead, (4) fit a Cog if
+preferred, (5) choose familiar gear steps, (6) try Demo. These are app-owned
+simulator screens, not photos of a physical ride or of Zwift. The proposed
+header says “Keep your KICKR. Shift virtually.” The search image has no overlaid
+text so it can be cropped. Review in Apple's preview before any upload.
+
+### Historical reference — 1.0 listing copy and uploaded assets
+
+The text and asset inventory below are retained for comparison, **not for
+copying into 1.0.1**. The support, privacy and marketing URLs remain unchanged.
 
 ### Subtitle (30 characters max)
 
@@ -150,7 +216,10 @@ Issues and Discussions must stay enabled on the repository.
 
 - Primary category: **Health & Fitness**
 - Secondary category: **Sports**
-- Age rating: answer "None" to every question → **4+**
+- Age rating: **4+** (with regional equivalents). For the current app, select
+  **None** for content frequencies and **No** for the listed features, including
+  Shared Location and Dating and Relationships. Leave Age Categories and
+  Override as **Not Applicable**; this is not a Made for Kids app.
 
 ### Screenshots
 
@@ -263,11 +332,12 @@ and riding-app continuity across Stop. The physical Bluetooth gate is complete;
 simulator coverage remains the evidence for the automated layout matrix.
 
 Build 19 was archived and uploaded successfully on 25 August 2026. App Store
-Connect reports it as `Validated`, with minimum iOS 17.0, arm64 architecture and
-device family `iPhone, iPad`. It is `Ready to Submit` in TestFlight, belongs to
-the internal `Insiders` group, and is attached to App Store version 1.0. The
+Connect reported it as `Validated`, with minimum iOS 17.0, arm64 architecture and
+device family `iPhone, iPad`. It was `Ready to Submit` in TestFlight, belonged to
+the internal `Insiders` group, and was attached to App Store version 1.0. The
 universal promotional text, description, review notes and six iPad screenshots
-were saved live. The version remains unsubmitted for review.
+were saved live. At that point the version had not been submitted for review;
+the released version now uses build 21.
 
 Build 22 was archived and uploaded on 24 November 2026 as version 1.0.1.
 It is a diagnostic build for investigating intermittent RealVelo/KICKR command
@@ -297,12 +367,12 @@ answers, in order, the seven questions App Review asked when they rejected
     VIRTUAL GEARS - APP REVIEW NOTES
 
     WHAT THE APP DOES, AND FOR WHOM (point 3)
-    A Wahoo KICKR indoor bicycle trainer has no gears. Virtual Gears adds them. The iPhone or iPad connects to the trainer as a Bluetooth client and at the same time presents itself to a riding app on a computer as a standard FTMS indoor bike. It passes the riding app's resistance instructions through to the trainer and relays the trainer's data back, and applies the rider's chosen gear by rescaling the trainer's wheel-circumference setting. That is what produces the gears. Audience: indoor cyclists whose trainer or riding app offers no gear shifting. It solves that without buying a new trainer.
+    Virtual Gears adds virtual shifting to a compatible direct-drive Wahoo KICKR. The rider can keep the existing trainer and cassette. An iPhone or iPad connects over Bluetooth to the trainer and to the riding app on a separate device. It applies the gear chosen in Zwift or another app that implements its trainer protocol, or supplies its own gear buttons and display for standard FTMS riding apps.
 
     HOW TO SET UP AND REACH THE MAIN FEATURES (point 4)
     No account, login, credentials or sample files are needed. No hardware is needed either.
     On the first screen, tap "Try Demo". A blue "Demo Mode - Simulated" notice confirms no trainer is connected and Bluetooth is not in use. Demo Mode gives you the production gear picker, the gear ladder, the large Easier and Harder controls, virtual and real-bike gearing, Settings, and simulated trainer, Click, Headwind and riding-app status. Tap "Exit Demo" to return to real trainer discovery. Demo Mode is in-memory only: it does not scan, advertise, connect or send Bluetooth commands, and it does not replace saved equipment.
-    With hardware: switch the KICKR on and open the app. Complete the physical bike setup. Shift with Virtual Gears is the default: connect an FTMS riding app to "Virtual Gears", tap Start Shifting and use our buttons or an original Click paired here. For Shift with Zwift or a compatible app, choose it directly on the start screen, confirm the parked gear, reconnect the trainer in the riding app and pair the Click there. Tap Start Shifting here; the riding app sends gear ratios and Virtual Gears applies and reports the KICKR-confirmed ratio.
+    With hardware: wake the KICKR and complete the physical bike and parked-chain setup. New installs start with "Shift in Zwift or an app that implements the Zwift protocol". Connect to Virtual Gears as the trainer in Zwift, pair a Click there only if using one, tap Start Shifting here and shift in Zwift. For the on-device buttons select "Shift in Virtual Gears", reconnect the riding app, tap Start Shifting and tap Easier or Harder. No Click or Cog is required for that path. Stop shifting before switching modes.
 
     DEVICES AND SYSTEMS TESTED ON (point 2)
     Physically tested: iPhone 17 Pro, iOS 26.6; iPad Air (iPad14,10), iPadOS 26.6.1.
@@ -319,7 +389,7 @@ answers, in order, the seven questions App Review asked when they rejected
     Not a regulated industry. This is exercise-equipment control, not a medical device, and the app makes no health or medical claims. It speaks the public Bluetooth SIG Fitness Machine Service (FTMS) standard, which requires no licence or credential. Wahoo, KICKR, HEADWIND, Zwift and the riding apps are named only to say which hardware and software the app works with. The app is not affiliated with, authorised by or endorsed by those companies, and contains none of their material.
 
     LIMITS WE STATE PLAINLY
-    Shift with Virtual Gears supplies and displays its own gears over ordinary FTMS. Shift with Zwift or a compatible app requires a riding app that recognises the additional Zwift trainer protocol, not simply an app with any virtual-shifting feature. This is not an official Zwift affiliation or certification.
+    Shift in Virtual Gears supplies and displays its own gears over ordinary FTMS. Shifting inside the riding app requires that app to implement the Zwift trainer protocol. Tested in Zwift on a physical KICKR V5, separately from RealVelo on Windows on the V5. This is not an official Zwift affiliation or certification.
     Demo Mode shows the app's interface and local gearing behaviour. It is not a claim that simulated accessories prove physical compatibility.
 
     WHY BLUETOOTH BACKGROUND MODE
@@ -448,8 +518,8 @@ description and screenshots were saved live in the editable App Store version.
 Build 20, uploaded on 8 November 2026, adds the second shifting mode, "Shift
 with Zwift or a compatible app", in which a Zwift-protocol riding app sends the
 gear changes. It also fixes the layout on the folded iPhone Duo's outer screen.
-It replaces build 19 on App Store version 1.0 and is in the `Insiders`
-TestFlight group.
+It replaced build 19 on App Store version 1.0 and was made available to the
+`Insiders` TestFlight group. The released version 1.0 now uses build 21.
 
 Uploading without opening Xcode:
 

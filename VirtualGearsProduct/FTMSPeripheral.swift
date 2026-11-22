@@ -18,7 +18,7 @@ final class FTMSPeripheral: NSObject {
         RidingAppCommandSource
     ) async -> FTMSPeripheralCommandResult)?
     var zwiftCommandHandler: ((ZwiftTrainerRequest, RidingAppCommandSource) async -> [ZwiftTrainerResponse])?
-    private var shiftingMode = ShiftingMode.independent
+    private var shiftingMode: ShiftingMode
     private let zwiftServiceUUID = CBUUID(string: ZwiftTrainerUUID.service)
     private let zwiftNotifyUUID = CBUUID(string: ZwiftTrainerUUID.notify)
     private let zwiftWriteUUID = CBUUID(string: ZwiftTrainerUUID.write)
@@ -126,7 +126,8 @@ final class FTMSPeripheral: NSObject {
     @ObservationIgnored
     private var latestCyclingPowerData = Data([0, 0, 0, 0])
 
-    override init() {
+    init(shiftingMode: ShiftingMode) {
+        self.shiftingMode = shiftingMode
         super.init()
         // Intentionally foreground-only. Supplying a restoration identifier without
         // reconstructing services in willRestoreState can crash during relaunch.

@@ -1,6 +1,8 @@
-# Shifting modes and gearing
-
-![Shift with Virtual Gears: Virtual Gears supplies the gears and changes the wheel size the trainer is running](how-it-works.svg)
+---
+title: Where to shift in Zwift, FulGaz and Virtual Gears
+description: Choose the controls for Zwift or FulGaz, find where to pair a Click, and learn how to reproduce your outdoor bike's gear steps without changing your cassette.
+---
+# Where do I shift in Zwift or FulGaz?
 
 Virtual Gears was built and physically tested with a KICKR V5. Other
 direct-drive KICKR models are expected to work but have not yet been physically
@@ -11,24 +13,20 @@ never fight.
 
 ## Choose who controls the gears
 
-Choose the mode directly on the start screen. The default is **Shift with
-Virtual Gears**: Virtual Gears chooses and displays the gears, and the riding app
-sees an ordinary FTMS trainer. Connect an original Click to Virtual Gears, or
-use the on-screen buttons. The Click handshake is validated before its identity
-is saved; an old saved identity that fails validation is forgotten so discovery
-can resume. The diagram above illustrates this mode.
-
-In **Shift with Zwift or a compatible app**, the riding app chooses the gears and sends
-Virtual Gears a gear ratio over the Zwift trainer protocol. Connect your Click
-to that app instead. Virtual Gears does not connect to the Click in this mode
+For **Zwift**, select **Shift in Zwift or an app that implements the Zwift protocol**. Make your shifts in Zwift and look there for your gear. Pair an optional Click
+to that app. Virtual Gears does not connect to the Click in this mode
 and does not apply its own gear ladder. It displays the ratio confirmed by the
-KICKR, not an invented gear number.
+KICKR, not a gear number.
+
+For **FulGaz**, choose **Shift in Virtual Gears**. Use **Easier** and **Harder** and see the gear on your iPhone or iPad. If you prefer buttons on the handlebars, pair an original Click with Virtual Gears. FulGaz controls the hills; it doesn't need a gear setting. The diagram illustrates this mode.
+
+![The riding app supplies the hill; the iPhone supplies the gear and adjusts the trainer](how-it-works.svg)
 
 The KICKR keeps its configured bike/rider weight: weight fields in the Zwift
 commands are not currently forwarded.
 
 ```text
-Click -> Riding app -> Virtual Gears -> KICKR
+Optional Click -> Zwift or compatible app -> Virtual Gears -> KICKR
                    <-               <-
                    Status, power and cadence
 ```
@@ -36,12 +34,12 @@ Click -> Riding app -> Virtual Gears -> KICKR
 Stop shifting before changing modes. The Bluetooth services are republished
 when the mode changes, so reconnect the trainer in your riding app.
 The Zwift option refers to the protocol, not an affiliation or certification.
-RealVelo on Windows has been ridden this way on a KICKR V5: it recognises the
-trainer's virtual shifting and its gear changes reach the KICKR. Zwift itself
-and other apps that use the same protocol are expected to work but have not
-been tested. The physical iPad check is recorded in DEVELOPMENT.md as completed
-on an iPad Air with a KICKR V5 and original Zwift Click; no separate trace was
-captured.
+Zwift has been ridden this way on a KICKR V5. RealVelo on Windows has also
+been tested separately on that trainer. The physical iPad check is recorded in
+DEVELOPMENT.md as completed on an iPad Air with a KICKR V5 and original Zwift
+Click; no separate trace was captured. See
+[tested models and apps](requirements.md#which-riding-apps-work) before assuming
+another combination works.
 
 Opening Virtual Gears connects this transparent trainer proxy. **Start Shifting**
 adds the gears; **Stop Shifting** removes the virtual gear and restores the
@@ -89,7 +87,7 @@ for whatever you confirm, the parked gear can be chosen purely for quiet.
 
 ### App-controlled ratios
 
-In Shift with Zwift or a compatible app, the effective circumference is:
+When Zwift or another app controls the gears, the effective circumference is:
 
     normal wheel size x app-requested ratio / physical parked ratio
 
@@ -144,6 +142,7 @@ not ask for.
 Measured on a Wahoo KICKR V5, a gear change is confirmed in 59 to 238 ms,
 averaging 138 ms.
 
-The timing measurements above are from Shift with Virtual Gears. The
-Zwift-compatible path has automated codec and coordinator checks and a
-rider-reported RealVelo/KICKR V5 hardware check, recorded in DEVELOPMENT.md.
+The timing measurements above are from Shift in Virtual Gears. The
+Zwift-compatible path has automated codec and coordinator checks plus
+rider-reported Zwift and RealVelo checks on a KICKR V5, recorded in
+DEVELOPMENT.md.

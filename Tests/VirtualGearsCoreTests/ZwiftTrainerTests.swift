@@ -149,7 +149,12 @@ final class ZwiftTrainerCodecTests: XCTestCase {
             AppConfiguration.self, from: Data(#"{"shiftingMode":"future"}"#.utf8)
         ).shiftingMode, .independent)
         var configuration = AppConfiguration()
+        XCTAssertEqual(configuration.shiftingMode, .zwiftCompatible)
+        configuration.shiftingMode = .independent
         configuration.rememberClick(named: "Click", id: UUID())
+        let restored = try JSONDecoder().decode(AppConfiguration.self, from: JSONEncoder().encode(configuration))
+        XCTAssertEqual(restored.shiftingMode, .independent)
+        XCTAssertEqual(restored.clickUUID, configuration.clickUUID)
         XCTAssertTrue(configuration.connectsClick)
         configuration.shiftingMode = .zwiftCompatible
         configuration.parkInSuggestion()
@@ -217,7 +222,6 @@ final class ZwiftTrainerCoordinatorTests: XCTestCase {
         suite = "ZwiftTrainerTests.\(UUID())"
         defaults = UserDefaults(suiteName: suite)!
         configuration = AppConfiguration()
-        configuration.shiftingMode = .zwiftCompatible
         configuration.rememberKickr(named: "KICKR", id: trainer.selectedID!)
         configuration.rememberClick(named: "Click", id: UUID())
         configuration.parkInSuggestion()
@@ -251,6 +255,7 @@ final class ZwiftTrainerCoordinatorTests: XCTestCase {
     }
 
     func testStartRemainsRequiredAndStopKeepsRidingAppConnected() async throws {
+        XCTAssertEqual(link.shiftingMode, .zwiftCompatible)
         XCTAssertTrue(click.didDisconnect)
         let history = trainer.wheelSizeHistory
         let beforeStart = await ratio(30000)

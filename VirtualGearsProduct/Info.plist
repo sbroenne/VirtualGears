@@ -25,7 +25,7 @@
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSBluetoothAlwaysUsageDescription</key>
-	<string>Virtual Gears uses Bluetooth to connect to your trainer, shift buttons and optional fan, and to appear as a trainer to the app you ride with.</string>
+	<string>Virtual Gears uses Bluetooth to connect your KICKR to your riding app. It can also connect to optional handlebar buttons or a fan.</string>
 	<key>NSBluetoothPeripheralUsageDescription</key>
 	<string>Virtual Gears uses Bluetooth to appear as a trainer to the app you ride with.</string>
 	<key>UIApplicationSceneManifest</key>

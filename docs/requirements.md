@@ -1,11 +1,17 @@
-# What you need
+---
+title: Which Wahoo KICKRs and riding apps support virtual shifting?
+description: Check tested KICKR models and riding apps, keep your cassette or fit a Cog, and learn where to pair an optional original Zwift Click before your first ride.
+---
+# Can I use Virtual Gears with my KICKR?
+
+**KICKR V5: yes, including in Zwift.** You can keep your bike and cassette. Other older direct-drive KICKRs are expected to work but haven't been verified model by model.
 
 | | |
 |---|---|
 | **Apple device** | An iPhone or iPad running iOS/iPadOS 17 or later |
 | **Trainer** | A compatible direct-drive Wahoo KICKR. [See below](#which-trainers-work). |
-| **Riding app** | FTMS support for Shift with Virtual Gears; Zwift trainer-protocol support for Shift with Zwift or a compatible app. |
-| **Shifting** | Shift with Virtual Gears: on-screen buttons or original Click paired here. Shift with Zwift or a compatible app: controls in your riding app, with the Click paired there. |
+| **Riding app** | Zwift or another app that implements its trainer protocol for in-app gears; a Bluetooth FTMS riding app for Virtual Gears' own gears. Run the riding app on a separate device. |
+| **Shifting** | No Click or Cog needed to shift on the iPhone or iPad. For gears inside Zwift, use the shift controls supported by Zwift. |
 | **Fan** | Optional. A Wahoo KICKR HEADWIND. |
 
 ## Which trainers work
@@ -39,16 +45,11 @@ riding app, without disconnecting the riding app from Virtual Gears.
 
 ### If your KICKR is not the V5
 
-Try it. Nothing bad happens if it turns out not to work: every gear change has
-to be confirmed by the trainer before the app accepts it, so a trainer that
-ignores the instruction will fail visibly rather than quietly give you the wrong
-gear. If it does work, it would be good to hear about it.
+Finding a trainer over Bluetooth is not a shift test. If you try another direct-drive model, check whether you can feel a change after **Start Shifting**, then [report your model, app and result](support.md).
 
 ### What about Zwift's own virtual shifting?
 
-Zwift has virtual shifting of its own, and where it is available it is the
-better option: Zwift shows the gear on screen, because Zwift is the one choosing
-it. Rouvy supports it too.
+If your trainer already shifts directly in Zwift and that is all you want, you don't need this app. On a V5, Virtual Gears provides that connection instead. On newer KICKRs it can also give you on-screen gears outside Zwift.
 
 It is not available on a KICKR V5, and never will be. Wahoo's own
 [support page][wahoo] lists the trainers that can do it — KICKR MOVE, KICKR V6,
@@ -62,10 +63,10 @@ KICKR CORE 1 and 2 — and then answers the obvious question directly:
 That is a firmware limitation of the trainer itself. Virtual Gears provides a
 separate bridge on your iPhone or iPad, with two modes:
 
-- **Shift with Virtual Gears** supplies and displays its own gears.
+- **Shift in Virtual Gears** supplies and displays its own gears.
   It appears as an ordinary FTMS trainer, bringing gears to compatible apps that
   do not provide their own. FTMS cannot report our gear number to the riding app.
-- **Shift with Zwift or a compatible app** exposes the Zwift trainer protocol. The riding
+- **Shift in Zwift or an app that implements the Zwift protocol** exposes the Zwift trainer protocol. The riding
   app selects and displays the gears; Virtual Gears applies and reports the
   ratio. This requires that app to recognise our trainer service, not merely
   offer virtual shifting for some other hardware.
@@ -88,9 +89,9 @@ idea of the bike and leaves the road alone.
 
 ## Which riding apps work
 
-Virtual Gears appears as an ordinary FTMS trainer, so a riding app needs no
-special support for **Shift with Virtual Gears**. Compatibility still depends on the riding app and
-computer:
+**For gears in your riding app:** Zwift has been tested on a physical KICKR V5. RealVelo on Windows has separately been ridden in this mode on the V5. Other apps that implement the same protocol have not been verified.
+
+**For gears on your iPhone or iPad:** choose **Shift in Virtual Gears**. Your riding app connects to a standard Bluetooth smart trainer (FTMS). These combinations have been ridden:
 
 | Riding app | Status |
 |---|---|
@@ -104,12 +105,10 @@ MyWhoosh ignored FTMS ride data in direct testing and read power and cadence
 from Cycling Power Service instead. Virtual Gears now publishes that service,
 and the complete iPhone-to-Windows path has been ridden end to end.
 
-The table records Shift with Virtual Gears only. **Shift with Zwift or a
-compatible app** has been ridden with RealVelo on Windows and a KICKR V5:
-RealVelo recognises virtual shifting, a phone trace confirms its ratio commands
-and Virtual Gears' replies, and the rider confirmed the shifting on the trainer.
-Zwift itself and other apps that use the same protocol are expected to work but
-have not been tested.
+The table records Shift in Virtual Gears only. Zwift and RealVelo on Windows
+have been ridden with the app-controlled ratio path on a KICKR V5. RealVelo
+recognised virtual shifting, a phone trace confirmed its ratio commands and
+Virtual Gears' replies, and the rider confirmed shifting on the trainer.
 
 The iPad interface is exercised on iPad mini and 13-inch iPad simulators. That
 proves the layouts and navigation, not Bluetooth. DEVELOPMENT.md records the
@@ -121,21 +120,12 @@ hardware evidence.
 
 ## Your first ride
 
-1. Put your bike on the trainer and wake the trainer by turning the pedals.
-2. Open Virtual Gears on your iPhone or iPad. It finds the trainer and connects
-   on its own, then appears as a trainer. If it finds more than one trainer, it
-   asks you which one.
-3. On your computer, open your riding app and pair with the trainer it offers.
-   That will be your Apple device, appearing as a trainer.
-4. Tap **Start Shifting** when you want gears. Shift with the two large buttons
-   on the device.
+1. Wake the KICKR by pedalling. Open Virtual Gears on your iPhone or iPad and allow Bluetooth. If it finds several trainers, choose yours.
+2. Tell the setup guide which chainrings and cassette are fitted (or choose the single sprocket if you use a Cog). Move the chain to the recommended gear and confirm it. Leave it there.
+3. For **Zwift**, choose **Shift in Zwift or an app that implements the Zwift protocol**. If you're using the released 1.0 app, select **Shift with Zwift or a compatible app** yourself. On the device running Zwift, pair **Virtual Gears** as the trainer, not the KICKR directly. If using a Click, pair it in Zwift.
+4. Tap **Start Shifting** in Virtual Gears. Make your first shift in Zwift and look for the gear there. **Stop Shifting** restores normal wheel size without ending your Zwift ride.
 
-The two-step first-run setup is required. It asks what is physically on the bike
-and then confirms the recommended parked chain position. Standard 24 virtual
-gears are selected automatically; other simulated gears can be chosen later in
-Settings. Start and Stop control only virtual shifting. Virtual Gears remains
-connected as a transparent trainer proxy, so stopping shifting does not pause,
-stop or disconnect the ride in your riding app.
+**Want the phone buttons instead?** Select **Shift in Virtual Gears** (called **Shift with Virtual Gears** in 1.0), confirm the recommended gear, and reconnect Virtual Gears as the trainer in your riding app. Tap **Start Shifting**, then **Easier** or **Harder** on your Apple device. You do not need a Click or Cog. To change modes on a ride, stop shifting first.
 
 You can explore the app without any equipment by tapping **Try Demo** while it
 looks for a trainer. The simulated ride does not use Bluetooth or control
@@ -158,12 +148,14 @@ About → Name — but that changes its name everywhere else too.
 
 ## Adding a Zwift Click
 
-In **Shift with Zwift or a compatible app**, pair the Click with your riding app.
+The **original Zwift Click** adds handlebar buttons; the **Zwift Cog** replaces your cassette with one sprocket. Keep your cassette if you want buttons only. Fit a Cog without a Click if you prefer on-screen gears. Neither accessory is needed for **Shift in Virtual Gears**.
+
+In **Shift in Zwift or an app that implements the Zwift protocol**, pair the Click with your riding app.
 Virtual Gears leaves it disconnected, even if a saved Click exists. Switching
-back to Shift with Virtual Gears retains that saved device.
+back to Shift in Virtual Gears retains that saved device.
 
 Wake the Click by pressing a button before opening Virtual Gears. The app finds,
-connects and remembers it automatically in **Shift with Virtual Gears**. It shifts the same gears as the
+connects and remembers it automatically in **Shift in Virtual Gears**. It shifts the same gears as the
 on-screen buttons, and pressing it visibly presses the matching on-screen button.
 Virtual Gears validates the original Click handshake before saving an identity;
 an old saved identity that fails validation is forgotten so discovery can
@@ -194,8 +186,8 @@ confirm it before switching to another Headwind.
 
 ## Choosing your gears
 
-Select **Shift with Virtual Gears** to use the gear choices below. In
-**Shift with Zwift or a compatible app**, select gears in your riding app instead. Confirm
+Select **Shift in Virtual Gears** to use the gear choices below. In
+**Shift in Zwift or an app that implements the Zwift protocol**, select gears in your riding app instead. Confirm
 the parked-gear recommendation again if switching modes changes its safe range.
 Both modes keep **Start Shifting** and **Stop Shifting**.
 

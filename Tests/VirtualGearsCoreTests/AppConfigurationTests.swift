@@ -8,7 +8,7 @@ final class AppConfigurationTests: XCTestCase {
     /// A rider who has chosen a trainer and confirmed which gear the bike is
     /// parked in — the two things a ride genuinely needs.
     private func trainerReady() -> AppConfiguration {
-        var configuration = AppConfiguration()
+        var configuration = AppConfiguration(shiftingMode: .independent)
         configuration.rememberKickr(named: "KICKR CORE", id: UUID())
         configuration.parkInSuggestion()
         return configuration
@@ -103,7 +103,7 @@ final class AppConfigurationTests: XCTestCase {
 
     // MARK: - Gears the trainer can actually copy
 
-    func testTheStartingChoiceIsSafeWithoutTheRiderTouchingAnything() {
+    func testIndependentShiftingStartsWithASafeStandardLadder() {
         let configuration = trainerReady()
         XCTAssertTrue(configuration.usesVirtualGears)
         XCTAssertNotNil(configuration.drivetrain)
@@ -408,6 +408,28 @@ final class AppConfigurationTests: XCTestCase {
     }
 
     // MARK: - Surviving an update
+
+    func testLaunchDistinguishesFreshLegacyAndUnreadableSetups() throws {
+        let suite = "VirtualGearsLaunchTests.\(UUID())"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        XCTAssertEqual(AppConfiguration.load(from: defaults).shiftingMode, .zwiftCompatible)
+        defaults.set(["name": "KICKR"], forKey: "VirtualGears.kickrIdentity")
+        XCTAssertEqual(AppConfiguration.load(from: defaults).shiftingMode, .independent)
+        defaults.removeObject(forKey: "VirtualGears.kickrIdentity")
+        for record in [Data(#"{"kickrName":"My KICKR"}"#.utf8), Data("unreadable".utf8)] {
+            defaults.set(record, forKey: AppConfiguration.storageKey)
+            let loaded = AppConfiguration.load(from: defaults)
+            XCTAssertEqual(loaded.shiftingMode, .independent)
+            XCTAssertEqual(defaults.data(forKey: AppConfiguration.storageKey), record)
+        }
+        var saved = trainerReady()
+        for choice in [ShiftingMode.zwiftCompatible, .independent] {
+            saved.shiftingMode = choice
+            defaults.set(try JSONEncoder().encode(saved), forKey: AppConfiguration.storageKey)
+            XCTAssertEqual(AppConfiguration.load(from: defaults), saved)
+        }
+    }
 
     /// The configuration is stored on the phone between launches, so a rider
     /// who already chose a trainer must not be asked to choose it again.

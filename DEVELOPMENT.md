@@ -44,7 +44,7 @@ a button press, it was saved, connected automatically and appeared in the app.
 
 ### Two shifting modes
 
-`ShiftingMode` is persisted with Shift with Virtual Gears as the migration default.
+New installs start in `.zwiftCompatible`. An explicit stored mode wins. Older saved setups without a mode, unreadable configuration records, and equipment or recovery settings without a configuration use `.independent`. A pre-update install that never saved any app state cannot be distinguished from a fresh install. Demo stays independent and never writes real setup.
 Shift with Zwift or a compatible app publishes an additional trainer service with notify
 (`0002`), write (`0003`) and indicate (`0004`) characteristics under
 `00000001-19CA-4651-86E5-FA29DCDD09D1`. This UUID is also advertised in the
@@ -96,8 +96,7 @@ as Shift with Virtual Gears, which already has physical evidence. Pre-Start
 staging happens inside the app and is covered by core tests. These are not
 repeated on hardware.
 
-The results are recorded below. A separate Zwift app test must be recorded
-before making a Zwift-app compatibility claim.
+**Separate Zwift evidence:** the developer confirmed that virtual shifting in Zwift works on a physical KICKR V5. The Zwift host platform, controller, firmware and build were not recorded. Do not infer those details from the RealVelo run below.
 
 On 7 November 2026, the branch build was installed on an iPhone 17 Pro running
 iOS 27.2. The rider reported that RealVelo connected and offered virtual

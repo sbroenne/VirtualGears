@@ -179,6 +179,7 @@ struct VirtualGearsHomeView: View {
 /// only question ever asked is which trainer, only when that is genuinely
 /// unclear.
 struct StartupView: View {
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Bindable var store: ConfigurationStore
     @Bindable var kickr: KickrCentralService
     @Bindable var click: ClickCentralService
@@ -245,6 +246,10 @@ struct StartupView: View {
                 NavigationStack {
                     SetupWizardView(
                         store: store,
+                        onTryDemo: {
+                            showsSetupWizard = false
+                            onTryDemo()
+                        },
                         onFinish: { showsSetupWizard = false }
                     )
                 }
@@ -408,7 +413,7 @@ struct StartupView: View {
 
     private var shiftingModeSelection: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("How you shift")
+            Text("Where do you want to shift?")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
             VStack(spacing: 0) {
@@ -421,11 +426,14 @@ struct StartupView: View {
                             VStack(alignment: .leading, spacing: 4) {
                                 Text(mode.name)
                                     .font(.headline)
-                                Text(mode.explanation)
-                                    .font(.subheadline)
-                                    .foregroundStyle(.secondary)
+                                if !dynamicTypeSize.isAccessibilitySize {
+                                    Text(mode.explanation)
+                                        .font(.subheadline)
+                                        .foregroundStyle(.secondary)
+                                }
                             }
                             .multilineTextAlignment(.leading)
+                            .fixedSize(horizontal: false, vertical: true)
                             Spacer(minLength: 8)
                             Image(systemName: selected ? "checkmark.circle.fill" : "circle")
                         }
@@ -437,9 +445,19 @@ struct StartupView: View {
                     .buttonStyle(.plain)
                     .foregroundStyle(.primary)
                     .accessibilityIdentifier("startup.mode.\(mode.rawValue)")
+                    .accessibilityLabel(mode.name)
                     .accessibilityAddTraits(selected ? [.isSelected] : [])
                     .accessibilityHint(mode.explanation)
-                    if mode == .independent {
+                    if dynamicTypeSize.isAccessibilitySize {
+                        Text(mode.explanation)
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .padding(.horizontal, 16)
+                            .padding(.bottom, 12)
+                            .accessibilityHidden(true) // Already the button's hint.
+                    }
+                    if mode != ShiftingMode.allCases.last {
                         Divider().padding(.horizontal, 16)
                     }
                 }
@@ -459,7 +477,7 @@ struct StartupView: View {
             Text("Ready to shift")
                 .font(.title3.weight(.semibold))
             if store.configuration.shiftingMode == .zwiftCompatible {
-                Text("Connect your Click to your riding app. Tap Start Shifting here to enable its gears.")
+                Text("Connect to Virtual Gears as a trainer in your riding app. Tap Start Shifting here, then shift in that app.")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
@@ -1547,7 +1565,7 @@ struct ShiftingView: View {
                         .font(.title3.weight(.semibold))
                         .accessibilityIdentifier("ride.appRatioWaiting")
                 }
-                Text("Use your riding app to shift. Connect your Click there, not to Virtual Gears.")
+                Text("Shift in your riding app. If you use a Click, pair it there.")
                     .font(.body)
                     .foregroundStyle(.secondary)
             }
@@ -2298,7 +2316,7 @@ private struct GearPositionRail: View {
         coordinator: ProxyCoordinator(
             kickr: kickr,
             click: click,
-            peripheral: FTMSPeripheral(),
+            peripheral: FTMSPeripheral(shiftingMode: .zwiftCompatible),
             screen: DeviceScreenWake()
         ),
         isDemoMode: .constant(false)
