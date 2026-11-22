@@ -14,28 +14,29 @@ GitHub, so answers stay visible to the next rider with the same question.
 | Suggest a feature | [Ideas discussions][ideas] |
 | Say it works on my trainer | [Show and tell][showandtell] |
 
-Both need a free GitHub account. There is no email address to write to and no
-support desk — everything happens on those pages.
+You can read the answers without an account. To post a question or report,
+sign in with a free GitHub account.
 
 ## Before you write
 
 Most problems have a known answer already:
 
-- **Zwift's gears have no effect.** Select **Shift in Zwift or an app that implements the Zwift protocol**
-  on the start screen, reconnect Virtual Gears in the riding app
-  and tap **Start Shifting** here. The app must support the Zwift trainer
-  protocol. Its generic virtual-shifting feature alone does not prove this.
+- **Zwift's gears have no effect.** Check that Zwift is paired to **Virtual
+  Gears** as the trainer, not directly to the KICKR. Choose Zwift mode on the
+  Virtual Gears start screen, reconnect in Zwift if you changed modes, then
+  tap **Start Shifting** in Virtual Gears. See [the mode names for your
+  version](requirements.md#your-first-ride).
 - **The Click will not connect to the riding app.** With the Zwift option
   selected, Virtual Gears intentionally disconnects it. Pair it in the riding
   app's controller settings. In **Shift in Virtual Gears**, pair the original Click with Virtual Gears instead.
 - **I can't see a gear number in FulGaz.** That's expected: select **Shift in Virtual Gears**, then use the iPhone or iPad for the buttons and gear display. [See how the modes work](how-it-works.md#choose-who-controls-the-gears).
-- **The app ratio is limited.** Confirm the physical chain position and
-  normal wheel size. Ratios outside the supported scaling range are limited;
-  Virtual Gears reports what the KICKR actually applied.
+- **Some gears in Zwift feel the same.** Check that the chain is in the
+  position you confirmed in setup and that the normal wheel size is correct.
+  Virtual Gears shows the ratio the trainer applied, which can be different
+  from the one the riding app requested.
 
 - **The trainer is not found.** Turn the pedals to wake it, and close any other
-  app that may already be connected to it. A trainer can only talk to one thing
-  at a time.
+  app that may already be connected to it, then try again.
 - **The riding app shows your Apple device's name instead of "Virtual Gears".** That
   is normal and it is the right device to pick. See
   [What name to look for](requirements.md#what-name-to-look-for).
@@ -57,9 +58,8 @@ Most problems have a known answer already:
 - **A Windows riding app disconnected mid-ride and won't come back.** A weak
   Bluetooth link can time out, and some riding apps on Windows do not scan for
   your Apple device again on their own afterwards. Restart the riding app to make it
-  look again. This has been confirmed to be the riding app's own reconnect
-  behaviour, not a Virtual Gears fault — the trainer stayed connected and
-  working the whole time.
+  look again. If it still can't find Virtual Gears, leave the iPhone or iPad
+  unlocked while you pair.
 
 ## What to include in a bug report
 
@@ -80,9 +80,8 @@ get answered by other riders before I get there.
 
 ## Trying the app without a trainer
 
-If you are asking whether the app suits you, tap **Try Demo** on the trainer
-search screen. It shows the real shifting behaviour with a simulated trainer,
-without any Bluetooth or hardware. See [See it working](demo.md).
+Tap **Try Demo** while the app looks for a trainer. You can try the on-screen
+gears without connecting anything. See [what you can try in Demo Mode](demo.md).
 
 ## Privacy and safety
 

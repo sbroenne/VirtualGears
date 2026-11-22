@@ -6,11 +6,14 @@ description: Tap Try Demo to shift with on-screen buttons, compare gear steps an
 
 ## Try it without equipment
 
-Tap **Try Demo** while Virtual Gears is looking for a trainer. In the next version, you can also tap **Try Demo** in the first bike setup screen, without confirming a chain position. The
-blue notice and every equipment status make clear that the ride is simulated and
-that no trainer is connected.
+Tap **Try Demo** while Virtual Gears is looking for a trainer. In **1.0.1**,
+you can also tap **Try Demo** on the first bike setup screen without
+confirming a chain position. The blue **Demo Mode – Simulated** notice tells
+you that no trainer is connected.
 
-Demo shows **Shift in Virtual Gears**: tap **Harder**, then **Easier**, and watch the gear change. These are the on-device controls, not Zwift's controls. In Demo Mode you can:
+Demo shows the on-screen controls in **Shift in Virtual Gears**: tap
+**Harder**, then **Easier**, and watch the gear change. It doesn't connect
+to Zwift. In Demo Mode you can:
 
 - shift easier and harder with the same large controls used on a real ride;
 - see the current gear move along the full gear ladder;

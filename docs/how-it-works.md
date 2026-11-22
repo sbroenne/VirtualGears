@@ -4,12 +4,9 @@ description: Choose the controls for Zwift or FulGaz, find where to pair a Click
 ---
 # Where do I shift in Zwift or FulGaz?
 
-Virtual Gears was built and physically tested with a KICKR V5. Other
-direct-drive KICKR models are expected to work but have not yet been physically
-tested. It uses a Wahoo command that changes the trainer's idea of your wheel
-size: a smaller wheel covers less ground per pedal stroke, which feels like an
-easier gear. The riding app's own terrain command is left untouched, so the two
-never fight.
+Your riding app controls the hills in both modes. The difference is where you
+shift and where you see your gear. In either mode, your chain stays in one
+gear while Virtual Gears changes how hard it feels to pedal.
 
 ## Choose who controls the gears
 
@@ -22,17 +19,8 @@ For **FulGaz**, choose **Shift in Virtual Gears**. Use **Easier** and **Harder**
 
 ![The riding app supplies the hill; the iPhone supplies the gear and adjusts the trainer](how-it-works.svg)
 
-The KICKR keeps its configured bike/rider weight: weight fields in the Zwift
-commands are not currently forwarded.
-
-```text
-Optional Click -> Zwift or compatible app -> Virtual Gears -> KICKR
-                   <-               <-
-                   Status, power and cadence
-```
-
-Stop shifting before changing modes. The Bluetooth services are republished
-when the mode changes, so reconnect the trainer in your riding app.
+Stop shifting before changing modes, then reconnect Virtual Gears as the
+trainer in your riding app.
 The Zwift option refers to the protocol, not an affiliation or certification.
 Zwift has been ridden this way on a KICKR V5. RealVelo on Windows has also
 been tested separately on that trainer. The physical iPad check is recorded in
@@ -41,14 +29,13 @@ Click; no separate trace was captured. See
 [tested models and apps](requirements.md#which-riding-apps-work) before assuming
 another combination works.
 
-Opening Virtual Gears connects this transparent trainer proxy. **Start Shifting**
-adds the gears; **Stop Shifting** removes the virtual gear and restores the
-normal wheel circumference. Neither button starts or stops the ride in the
-riding app, and stopping shifting leaves that app connected.
+**Start Shifting** turns on virtual gears. **Stop Shifting** restores the
+trainer's normal wheel size and leaves your riding app connected. Neither
+button starts or ends your ride.
 
-The device screen stays awake for as long as this trainer proxy is available.
-iOS and iPadOS change Bluetooth advertising after the device locks, which can make a
-waiting trainer disappear from riding apps on Windows and other computers.
+Virtual Gears keeps the screen awake while it is available to your riding app.
+If you lock the screen before pairing, Virtual Gears may disappear from the
+trainer list on Windows or other computers.
 
 ## The gear your bike is parked in
 
@@ -57,10 +44,9 @@ gear is half of what your legs feel:
 
     feel  =  parked gear ratio  x  the wheel size we set
 
-Virtual Gears only controls the second half, so it has to be told the first.
-Skipping the question does not make it go away — it just means assuming an
-answer. And "a quiet, straight chain line" is true of a lot of very different
-gears:
+Virtual Gears uses the physical chain position you confirm to calculate how
+each shift should feel. Even two quiet chain positions can feel very different
+if the app assumes the wrong one:
 
 | Parked in | Ratio | If the app had assumed 2.4 |
 |---|---|---|
@@ -78,14 +64,15 @@ the quietest gear that still keeps every gear reachable — the trainer's wheel-
 command tops out at 6553.5 mm, which puts a hard floor under how easy a parked
 gear can be — and recommends that. Confirm it, or say what you actually used.
 
-Indoors the trainer is the loudest thing in the room and its flywheel speed comes
-from the parked ratio, so a middle cog on the small ring runs around half the
-flywheel speed of the big ring on the smallest cog. Because the app compensates
-for whatever you confirm, the parked gear can be chosen purely for quiet.
+Choose a quiet chain position within the recommended range. A position outside
+that range may leave some virtual gears out of reach.
 
 ## Where the gears sit
 
 ### App-controlled ratios
+
+In Zwift mode the KICKR keeps its configured bike and rider weight; Virtual
+Gears does not forward weight fields from Zwift's commands.
 
 When Zwift or another app controls the gears, the effective circumference is:
 
@@ -125,7 +112,7 @@ Wheel size is part of the standard interface available to every riding app.
 Whenever one sets it, Virtual Gears honours it: that size becomes the new
 reference and every gear is rebuilt around it, so the gear you are in keeps
 feeling the way it did. Virtual Gears supports wheel sizes from 1800 mm to
-2400 mm, which covers every real bicycle wheel; anything outside that is
+2400 mm, which covers common road, gravel and mountain-bike sizes. Anything outside that is
 declined and the ride carries on at the size it already had.
 
 If the riding app sends no size, the saved normal circumference is used. If it

@@ -4,7 +4,7 @@
 
 # Virtual Gears
 
-**Shift in Zwift on your KICKR V5 without replacing your trainer.** Keep your cassette and leave the chain in one gear. Virtual Gears connects your KICKR to Zwift through an iPhone or iPad. Change gear in Zwift and feel the change at the pedals; Zwift still controls the hills.
+**Shift in Zwift on your KICKR V5 without replacing your trainer.** Keep your cassette and leave the chain in one gear. Run Virtual Gears on an iPhone or iPad and Zwift on a separate device. Change gear in Zwift and feel the change at the pedals; Zwift still controls the hills.
 
 **[Download on the App Store](https://apps.apple.com/app/virtual-gears/id6798974307)** · [Check my trainer and riding app](docs/requirements.md#which-trainers-work) · [Read the rider guide](https://sbroenne.github.io/VirtualGears/)
 
@@ -41,7 +41,7 @@ but have not been tested.
 ## Your first ride
 
 1. Wake the KICKR and open Virtual Gears on an iPhone or iPad running iOS/iPadOS 17 or later. Tell the setup guide which chainrings and cassette or single sprocket are fitted. Put the chain in the recommended gear and confirm it.
-2. Choose where to shift. **In App Store version 1.0**, select **Shift with Zwift or a compatible app** for Zwift; **Shift with Virtual Gears** is that version's default.
+2. Choose where to shift. **1.0.1** selects Zwift mode on a fresh install and keeps your saved mode when you update. In **1.0**, select **Shift with Zwift or a compatible app** yourself.
 3. On the device running Zwift or your other riding app, connect to **Virtual Gears** as the trainer. It may appear under your Apple device's name.
 4. Tap **Start Shifting** in Virtual Gears, then shift in the app you chose. **Stop Shifting** restores normal wheel size without ending your ride. Stop before changing modes and reconnect the riding app afterwards.
 

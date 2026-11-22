@@ -4,9 +4,8 @@ description: Learn where to shift with VoiceOver, how gear changes are announced
 ---
 # Accessibility
 
-Virtual Gears is designed so the ride can be controlled without having to see
-or precisely tap the screen. The on-screen controls remain available even when
-optional hardware is disconnected.
+You can shift in Virtual Gears with VoiceOver or large on-screen buttons.
+You don't need a handlebar controller to use either option.
 
 The shift-button and adjustable-gear behavior below applies to **Shift in Virtual Gears**. In **Shift in Zwift or an app that implements the Zwift protocol**, the confirmed ratio is a labelled
 readout, not an adjustable control: shift using your riding app and its
@@ -61,8 +60,9 @@ Try these settings with **Try Demo** before a real ride:
    the simulated gear readout.
 2. Choose an Accessibility text size in **Settings > Accessibility > Display &
    Text Size > Larger Text**, then rotate the device.
-3. Turn on **Reduce Motion** and **Differentiate Without Color** in **Settings
-   > Accessibility > Display & Text Size**.
+3. Turn on **Reduce Motion** in **Settings > Accessibility > Motion** and
+   **Differentiate Without Color** in **Settings > Accessibility > Display &
+   Text Size**.
 
 Demo Mode does not connect to Bluetooth equipment or control exercise
 equipment. It lets you check the interface, not the compatibility of a

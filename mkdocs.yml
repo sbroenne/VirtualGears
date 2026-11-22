@@ -45,9 +45,9 @@ theme:
 
 nav:
   - Home: index.md
-  - See it working: demo.md
-  - What you need: requirements.md
-  - Shifting modes and gearing: how-it-works.md
+  - Try Demo: demo.md
+  - Compatibility and setup: requirements.md
+  - Where to shift: how-it-works.md
   - Accessibility: accessibility.md
   - Safety: safety.md
   - Privacy: PRIVACY.md
