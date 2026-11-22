@@ -16,7 +16,7 @@ Run Virtual Gears on an **iPhone or iPad** and Zwift on a **separate device**. T
 
 **In Zwift:** Shift and see your gear in Zwift. In Zwift's pairing screen, choose **Virtual Gears** as the trainer, not the KICKR. Then tap **Start Shifting** in Virtual Gears. If you use an original Zwift Click, pair it with Zwift.
 
-**In Virtual Gears:** Choose **Shift in Virtual Gears** to shift with an original Zwift Click paired to Virtual Gears, or tap **Easier** or **Harder** on your iPhone or iPad. Virtual Gears shows your gear; your riding app still controls the hills.
+**In Virtual Gears:** Choose **Shift in Virtual Gears** and pair an original Zwift Click with Virtual Gears to shift from the handlebars. You can also use the on-screen **Easier** and **Harder** buttons. Virtual Gears shows your gear; your riding app still controls the hills.
 
 <figure>
   <img src="screenshots/zwift-riding.png" width="230" alt="Zwift-controlled ride: Virtual Gears shows a confirmed ratio of 2.40, without gear buttons">
