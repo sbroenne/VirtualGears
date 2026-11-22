@@ -12,16 +12,19 @@ Run Virtual Gears on an **iPhone or iPad** and Zwift on a **separate device**. T
 [Set up your first ride](requirements.md#your-first-ride){ .md-button }
 [Try it without a trainer](demo.md){ .md-button }
 
-## Choose where to shift
+## Choose which app handles shifting { #choose-where-to-shift }
 
-**In Zwift:** Shift and see your gear in Zwift. In Zwift's pairing screen, choose **Virtual Gears** as the trainer, not the KICKR. Then tap **Start Shifting** in Virtual Gears. If you use an original Zwift Click, pair it with Zwift.
+You can shift from the handlebars with an original Zwift Click in either mode. The difference is which app you pair the Click with and where you see your gear.
 
-**In Virtual Gears:** Choose **Shift in Virtual Gears** and pair an original Zwift Click with Virtual Gears to shift from the handlebars. You can also use the on-screen **Easier** and **Harder** buttons. Virtual Gears shows your gear; your riding app still controls the hills.
+- **Zwift handles shifting:** Pair the Click with Zwift. Zwift controls the gears and shows your gear there.
+- **Virtual Gears handles shifting:** Pair the Click with Virtual Gears, or use its **Easier** and **Harder** buttons without a Click. Virtual Gears shows your gear while your riding app still controls the hills.
+
+In either mode, pair **Virtual Gears** as the trainer in your riding app, then tap **Start Shifting** in Virtual Gears.
 
 <figure>
   <img src="screenshots/zwift-riding.png" width="230" alt="Zwift-controlled ride: Virtual Gears shows a confirmed ratio of 2.40, without gear buttons">
   <img src="screenshots/riding.png" width="230" alt="On-device shifting: gear 12 of 24 with Easier and Harder buttons">
-  <figcaption>Left: shift in Zwift. Right: shift with the buttons in Virtual Gears. Both images show the Virtual Gears app in a simulator.</figcaption>
+  <figcaption>Both images show Virtual Gears in a simulator: Zwift handles the gears on the left, and Virtual Gears handles them on the right.</figcaption>
 </figure>
 
 The [first-ride guide](requirements.md#your-first-ride) shows the exact mode names for **1.0** and **1.0.1**. See [which riding apps have been tested](requirements.md#which-riding-apps-work) for more than Zwift.
