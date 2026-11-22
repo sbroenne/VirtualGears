@@ -63,26 +63,22 @@ iPhone and iPad and when advertising itself as a trainer.
 
 ## Stage 4 — Proposed next-version English (U.S.) listing
 
-Read-only comparison on 22 November: App Information shows **Virtual Gears**
-and **Virtual shifting for KICKR**. Live 1.0 and editable 1.0.1 still show
-the previous promotional text and keywords reproduced below. Both description
-fields have 1,562 characters remaining; an equal count does not establish that
-every character matches. The draft review notes still deny support for shifting
-in Zwift: correct that sentence before submitting (see Stage 6).
-No proposed field or asset in this section has been uploaded.
+On 22 November, the previous version of the English listing text and the Zwift
+correction in Stage 6 were saved on the 1.0.1 draft. The promotional text and
+description below are revised proposals. App Information still shows **Virtual Gears**
+and **Virtual shifting for KICKR**. The proposed subtitle and artwork are
+still pending.
 
 | Field | Proposed value |
 |---|---|
 | Name | Virtual Gears |
 | Subtitle | Indoor trainer shifting |
 | Keywords | cycling,bike,cassette,sprocket,drivetrain,handlebar,climbing,turbo,resistance,groupset |
-| Promotional text | Shift in Zwift on your KICKR V5 without replacing your trainer. Keep your cassette, or choose on-screen gears on your iPhone or iPad for rides in FulGaz. |
+| Promotional text | Shift in Zwift on the Wahoo KICKR V5 you already own. For rides in apps like FulGaz, shift with on-screen gears on your iPhone or iPad. |
 
 **Description** (paste the paragraphs below, not the heading):
 
-> Shift in Zwift on your KICKR V5 without replacing your trainer. Keep your cassette, leave the chain in one gear and change how hard it feels to pedal. Virtual Gears connects your trainer to your riding app through an iPhone or iPad.
->
-> You don't need a Zwift Click or Cog to start. Choose Shift in Virtual Gears and tap Easier or Harder on your iPhone or iPad. Prefer buttons on the handlebars? Add an original Zwift Click. Prefer one sprocket to a cassette? Use a Zwift Cog. You can use either accessory on its own.
+> Shift in Zwift on the Wahoo KICKR V5 you already own. Run Virtual Gears on an iPhone or iPad and Zwift on a separate device. Shift in Zwift to change how hard it feels to pedal without moving the chain.
 >
 > SHIFT IN ZWIFT OR AN APP THAT IMPLEMENTS THE ZWIFT PROTOCOL
 >
@@ -91,6 +87,8 @@ No proposed field or asset in this section has been uploaded.
 > SHIFT IN VIRTUAL GEARS
 >
 > Keep riding your favourite routes while your iPhone or iPad handles the gears. Read the gear on your device and tap the buttons, or pair an original Click with Virtual Gears. Tested with FulGaz on macOS and Windows, and RealVelo and MyWhoosh on Windows. Use 24 ready-made gears or copy the gear steps of your outdoor bike.
+>
+> For the best riding experience, we recommend a Zwift Cog and an original Zwift Click: one sprocket and shifting from the handlebars. Both are optional. You can keep your cassette and use the on-screen gears in Shift in Virtual Gears without either accessory.
 >
 > GET READY FOR YOUR FIRST RIDE
 >
@@ -298,9 +296,10 @@ sent to App Review.
 
 ## Stage 6 — Correct the outdated Zwift note
 
-For 1.0.1, keep the existing setup information. Replace the sentence denying
-Zwift support with: **“New installs start in Zwift shifting mode. To test
-without a trainer, tap Try Demo.”** Demo shows on-device shifting, not Zwift.
+For 1.0.1, the existing setup information was kept and the statement denying
+Zwift support was replaced with: **“New installs start in Zwift shifting mode.
+To test without a trainer, tap Try Demo. For on-screen gears with a trainer,
+select Shift in Virtual Gears.”** Demo shows on-device shifting, not Zwift.
 This is a correction to private reviewer instructions, not a new submission
 write-up or a change to the public release notes.
 

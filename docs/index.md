@@ -1,10 +1,10 @@
 ---
 title: Virtual shifting for Wahoo KICKR V5 in Zwift
-description: Add virtual shifting to your Wahoo KICKR V5. Keep your cassette, shift in Zwift, or use iPhone or iPad controls for rides in apps like FulGaz.
+description: Add virtual shifting in Zwift to your Wahoo KICKR V5 without replacing your trainer. For apps like FulGaz, shift on your iPhone or iPad.
 ---
 # Shift in Zwift without replacing your KICKR V5
 
-Virtual Gears adds virtual shifting to your **Wahoo KICKR V5**. Keep your trainer and cassette: the chain stays in one gear while you shift in Zwift to make pedalling easier or harder. Zwift still controls the hills.
+Virtual Gears lets you shift in Zwift on the **Wahoo KICKR V5 you already own**. Change gears in Zwift to make pedalling easier or harder without moving the chain. Zwift still controls the hills.
 
 Run Virtual Gears on an **iPhone or iPad** and Zwift on a **separate device**. This setup has been ridden on the KICKR V5. Other older direct-drive KICKRs are expected to work but haven't been tested model by model. [Check your trainer](requirements.md#which-trainers-work).
 
@@ -26,9 +26,9 @@ Run Virtual Gears on an **iPhone or iPad** and Zwift on a **separate device**. T
 
 The [first-ride guide](requirements.md#your-first-ride) shows the exact mode names for **1.0** and **1.0.1**. See [which riding apps have been tested](requirements.md#which-riding-apps-work) for more than Zwift.
 
-## Do I need a Zwift Click or Cog?
+## Recommended setup: Zwift Cog and Click
 
-**No Click or Cog is needed for on-screen shifting.** An **original Zwift Click** adds handlebar buttons and works with your existing cassette. A **Zwift Cog** replaces the cassette with one sprocket; it doesn't add buttons. [See where to pair a Click and how to choose your setup](requirements.md#adding-a-zwift-click).
+For the best riding experience, we recommend a **Zwift Cog** and an **original Zwift Click**. The Cog gives you a single sprocket, and the Click lets you shift from the handlebars. They're optional: you can keep your cassette and use the on-screen gears in **Shift in Virtual Gears**. [See where to pair your Click](requirements.md#adding-a-zwift-click).
 
 ## Ride with familiar gear steps
 

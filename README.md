@@ -4,7 +4,7 @@
 
 # Virtual Gears
 
-**Shift in Zwift on your KICKR V5 without replacing your trainer.** Keep your cassette and leave the chain in one gear. Run Virtual Gears on an iPhone or iPad and Zwift on a separate device. Change gear in Zwift and feel the change at the pedals; Zwift still controls the hills.
+**Shift in Zwift on your KICKR V5 without replacing your trainer.** Run Virtual Gears on an iPhone or iPad and Zwift on a separate device. Change gear in Zwift and feel the change at the pedals without moving the chain. Zwift still controls the hills.
 
 **[Download on the App Store](https://apps.apple.com/app/virtual-gears/id6798974307)** · [Check my trainer and riding app](docs/requirements.md#which-trainers-work) · [Read the rider guide](https://sbroenne.github.io/VirtualGears/)
 

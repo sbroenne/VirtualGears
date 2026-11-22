@@ -1,10 +1,10 @@
 ---
 title: Which Wahoo KICKRs and riding apps support virtual shifting?
-description: Check tested KICKR models and riding apps, keep your cassette or fit a Cog, and learn where to pair an optional original Zwift Click before your first ride.
+description: Check which KICKR models and riding apps work with Virtual Gears, then set up your first ride in Zwift or shift on your iPhone or iPad.
 ---
 # Can I use Virtual Gears with my KICKR?
 
-**KICKR V5: yes, including in Zwift.** You can keep your bike and cassette. Other older direct-drive KICKRs are expected to work but haven't been verified model by model.
+**KICKR V5: yes, including virtual shifting in Zwift.** Other older direct-drive KICKRs are expected to work but haven't been verified model by model.
 
 | | |
 |---|---|
@@ -119,7 +119,11 @@ running Virtual Gears, not the KICKR.
 
 ## Adding a Zwift Click
 
-The **original Zwift Click** adds handlebar buttons; the **Zwift Cog** replaces your cassette with one sprocket. Keep your cassette if you want buttons only. Fit a Cog without a Click if you prefer on-screen gears. Neither accessory is needed for **Shift in Virtual Gears**.
+For the best riding experience, we recommend a **Zwift Cog** and an **original
+Zwift Click**: the Cog gives you a single sprocket, and the Click lets you
+shift from the handlebars. You can also use either on its own. If you prefer
+to keep your cassette and shift on screen, neither accessory is needed for
+**Shift in Virtual Gears**.
 
 In **Shift in Zwift or an app that implements the Zwift protocol**, pair the Click with your riding app.
 Virtual Gears leaves it disconnected, even if a saved Click exists. Switching
