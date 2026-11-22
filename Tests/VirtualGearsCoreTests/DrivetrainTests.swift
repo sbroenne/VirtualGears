@@ -392,7 +392,7 @@ final class DrivetrainTests: XCTestCase {
     }
 
     /// 2200 mm is not a guess. FulGaz was watched sending exactly this, twice,
-    /// as part of starting a ride; the capture is docs/fulgaz-app-tap-run.log.
+    /// as part of starting a ride; DEVELOPMENT.md links to the FulGaz capture.
     /// It was refused at the time, which meant Virtual Gears and FulGaz could
     /// not work together at all.
     ///

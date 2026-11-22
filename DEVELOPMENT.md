@@ -401,7 +401,7 @@ tested range and a 4800 mm upper safety margin.
 A second run covered the easy end of the ladder, which the first did not reach:
 517.5, 525, 550, 575, 600, 625 and 647 mm. The trainer confirmed every one, in
 60 to 180 ms, resetting to 2070 mm between each and again at the end. The full
-output is in `docs/kickr-wheel-size-sweep.log`, and the run can be repeated with
+output is in the [archived sweep](https://github.com/sbroenne/VirtualGears/blob/58f665ee0cd5d72af5ce0f4cc3094f9a363db804/docs/kickr-wheel-size-sweep.log), and the run can be repeated with
 `Tools/KickrProbe/run.sh sweep`.
 
 Between the two runs, both ends of the 517.5–4735.1 mm span the 24 virtual gears
@@ -411,12 +411,12 @@ A third run closed a gap the first two left: `TrainerSafety` declared an
 operating range starting at 500 mm, but nothing below 517.5 mm had ever been
 sent to a trainer. Eight values from 500 mm to 517.5 mm in 2.5 mm steps were all
 confirmed, in 58 to 181 ms, with the reference reset between each and again at
-the end. The output is in `docs/kickr-wheel-size-sweep-low-end.log`.
+the end. See the [low-end sweep](https://github.com/sbroenne/VirtualGears/blob/58f665ee0cd5d72af5ce0f4cc3094f9a363db804/docs/kickr-wheel-size-sweep-low-end.log).
 
 Two further runs pushed the top to 5350 mm and then covered both ends at once,
 425 to 500 mm and 5350 to 5525 mm. Every value was confirmed. They are in
-`docs/kickr-wheel-size-sweep-fulgaz.log` and
-`docs/kickr-wheel-size-sweep-full-window.log`.
+the [FulGaz sweep](https://github.com/sbroenne/VirtualGears/blob/58f665ee0cd5d72af5ce0f4cc3094f9a363db804/docs/kickr-wheel-size-sweep-fulgaz.log) and
+the [full-window sweep](https://github.com/sbroenne/VirtualGears/blob/58f665ee0cd5d72af5ce0f4cc3094f9a363db804/docs/kickr-wheel-size-sweep-full-window.log).
 
 ### The range these runs were measuring did not exist
 
@@ -524,7 +524,7 @@ process. Run straight from a terminal, the terminal is judged, and it never
 declared that it wants Bluetooth, so the tool is killed the moment it asks.
 Output therefore goes to `/tmp/click-trace.log`, which the script tails.
 
-`docs/zwift-click-button-trace.log` is a recording made this way. What it shows:
+The [original Click button trace](https://github.com/sbroenne/VirtualGears/blob/58f665ee0cd5d72af5ce0f4cc3094f9a363db804/docs/zwift-click-button-trace.log) was recorded this way. What it shows:
 
 - This Click advertised only the generic name `Zwift Click`; a unique suffix is
   not guaranteed. Button state is available only after connection, not in the
@@ -699,7 +699,7 @@ that is implausible or that changes mid-ride, command bytes it does not
 recognise, and writes to characteristics that are not the control point.
 
 FulGaz was observed for five minutes across two rides. The full capture is in
-`docs/fulgaz-app-tap-run.log`. It starts a ride with the same four commands in
+the [FulGaz trace](https://github.com/sbroenne/VirtualGears/blob/58f665ee0cd5d72af5ce0f4cc3094f9a363db804/docs/fulgaz-app-tap-run.log). It starts a ride with the same four commands in
 the same order:
 
 ```
@@ -773,7 +773,7 @@ visible while a computer is still trying to connect.
 
 RealVelo was watched the same way on 2026-08-14, over a five-minute ride the
 rider stopped and restarted part-way through. The capture is in
-`docs/realvelo-app-tap-run.log`. It behaves nothing like FulGaz:
+the [RealVelo trace](https://github.com/sbroenne/VirtualGears/blob/58f665ee0cd5d72af5ce0f4cc3094f9a363db804/docs/realvelo-app-tap-run.log). It behaves nothing like FulGaz:
 
 ```
     1.7s  0x00 request control
@@ -786,7 +786,7 @@ That first run advertised as "AppTap" so the rider could tell it apart from the
 real thing, which is a deviation worth ruling out: a riding app may treat a
 trainer name it does not recognise differently. It was run again under the
 shipping name "Virtual Gears" and behaved identically, down to the order and the
-timing — `docs/realvelo-app-tap-run-shipping-name.log`:
+timing — see the [shipping-name capture](https://github.com/sbroenne/VirtualGears/blob/58f665ee0cd5d72af5ce0f4cc3094f9a363db804/docs/realvelo-app-tap-run-shipping-name.log):
 
 ```
     1.3s  0x00 request control
@@ -864,7 +864,7 @@ Keep ride logs out of the repository. Read the `Timeout detail` lines this way:
 
 Measured on a real KICKR V5 on 2026-08-14, because the answer decides whether
 Virtual Gears may keep passing resets through to the trainer while it is
-shifting. `docs/kickr-reset-test.log`:
+shifting. From the [KICKR reset test](https://github.com/sbroenne/VirtualGears/blob/58f665ee0cd5d72af5ce0f4cc3094f9a363db804/docs/kickr-reset-test.log):
 
 ```
 ./Tools/KickrProbe/run.sh reset-test
@@ -893,7 +893,7 @@ runs with the plug pulled in between:
 ./Tools/KickrProbe/run.sh read         # work out what it is using now
 ```
 
-Measured on 2026-08-14 in `docs/kickr-power-cut-read.log`: roughly 2967 mm
+Measured on 2026-08-14 in the [power-cut test](https://github.com/sbroenne/VirtualGears/blob/58f665ee0cd5d72af5ce0f4cc3094f9a363db804/docs/kickr-power-cut-read.log): roughly 2967 mm
 against the 3105 mm left behind, within a few percent and nowhere near the
 2096 mm default. **The odd wheel size survived the power cut.** So putting the
 wheel size back after a crash genuinely matters — nothing else will do it, and a
@@ -914,7 +914,7 @@ on an iPad, and once with the shipping app on the phone driving the real KICKR.
 Both showed **0 W and 0 rpm** in MyWhoosh. FulGaz and RealVelo both work, so
 this is specific to MyWhoosh.
 
-The tap capture is in `docs/mywhoosh-app-tap-run.log`. What MyWhoosh did:
+See the [MyWhoosh capture](https://github.com/sbroenne/VirtualGears/blob/58f665ee0cd5d72af5ce0f4cc3094f9a363db804/docs/mywhoosh-app-tap-run.log). What MyWhoosh did:
 
 - subscribed to all three channels — bike data, control point and status
 - sent `0x00 request control` at 0.4 s

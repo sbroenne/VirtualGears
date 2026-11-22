@@ -9,16 +9,13 @@ copyright: Copyright &copy; 2026 Stefan Broenner. All rights reserved.
 
 docs_dir: docs
 
-# These are notes for whoever builds and ships the app, not for riders, so they
-# stay in the repository rather than going up on the website. The trace log is
-# raw evidence and would only confuse a visitor.
+# Publish rider guides and their images, not release materials or diagnostic captures.
 exclude_docs: |
   APP_STORE.md
   DEMO_VIDEO.md
-  app-store/next/**
+  app-store/**
   requirements.txt
-  zwift-click-button-trace.log
-  kickr-wheel-size-sweep.log
+  *.log
 
 theme:
   name: material

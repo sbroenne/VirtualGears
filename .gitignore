@@ -5,3 +5,6 @@ DerivedData/
 xcuserdata/
 
 site/
+
+# Local diagnostic captures are not source or test fixtures.
+/docs/*.log

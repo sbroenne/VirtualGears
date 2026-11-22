@@ -68,7 +68,7 @@ and **Virtual shifting for KICKR**. Live 1.0 and editable 1.0.1 still show
 the previous promotional text and keywords reproduced below. Both description
 fields have 1,562 characters remaining; an equal count does not establish that
 every character matches. The draft review notes still deny support for shifting
-in Zwift: replace them with the Stage 6 notes **before** submitting.
+in Zwift: correct that sentence before submitting (see Stage 6).
 No proposed field or asset in this section has been uploaded.
 
 | Field | Proposed value |
@@ -115,8 +115,8 @@ and screenshots help riders decide; promotional text is editable separately
 and isn't a search-ranking field. Keep the remaining edits for a reviewed
 version. [Apple's search guidance](https://developer.apple.com/app-store/search/).
 
-**Local screenshot drafts:** `docs/app-store/next/` holds the proposed artwork;
-the older sibling folders document what was uploaded for 1.0. Use the numbered
+**Local screenshot drafts:** `docs/app-store/next/` holds the proposed artwork.
+The [1.0 artwork is archived in Git][v1-artwork]. Use the numbered
 order in each next-version device folder: (1) shift in Zwift and keep the V5,
 (2) keep the cassette, (3) choose on-screen buttons instead, (4) fit a Cog if
 preferred, (5) choose familiar gear steps, (6) try Demo. These are app-owned
@@ -221,74 +221,15 @@ Issues and Discussions must stay enabled on the repository.
   Shared Location and Dating and Relationships. Leave Age Categories and
   Override as **Not Applicable**; this is not a Made for Kids app.
 
-### Screenshots
+### Version 1.0 screenshots and artwork
 
-Apple's required iPhone size changed (checked 8 November 2026): App Store
-Connect now requires **iPhone with Dynamic Island (medium display)**, 1206 × 2622
-or 1179 × 2556 (iPhone 17 Pro, iPhone 18 Pro). The 1320 × 2868 set in
-`docs/screenshots/` is the optional large-display size. Both sets are kept:
+The [1.0 archive][v1-artwork] contains the six screenshots uploaded for each
+of the medium iPhone, folded iPhone Duo and 13-inch iPad, plus the header and
+search image. The [large iPhone captures][v1-large] are archived separately.
+Use the **next-version** assets above for 1.0.1, not these historical files.
 
-- **Medium display (required):** `docs/app-store/iphone-medium/`, 1206 × 2622,
-  captured on an iPhone 18 Pro simulator. Uploaded on 8 November 2026.
-- **Large display (optional):** `docs/screenshots/`, 1320 × 2868, captured on an
-  iPhone 17 Pro Max simulator. The two landscape images there are 2868 × 1320
-  documentation views, not part of the upload set.
-
-Both iPhone folders hold the same six scenes. Upload them in this order:
-
-1. `riding.png` — the ride screen, which is what the app is for.
-2. `setup.png` — required first-run setup for the physical chainrings and
-   cassette.
-3. `bike-setup.png` — the directly visible Zwift Cog/other single-sprocket
-   choice and tooth count.
-4. `parked-gear.png` — the exact quiet, reachable chain position the app
-   recommends.
-5. `gears.png` — the 24 virtual gears drawn as bars.
-6. `headwind-control.png` — optional Automatic/Manual Headwind control with
-   one-tap speeds.
-
-Required iPad set: **13-inch iPad**. The matching portrait images under
-`docs/app-store/ipad-13/` are 2064 × 2752 simulator captures:
-
-1. `riding.png`
-2. `setup.png`
-3. `bike-setup.png`
-4. `parked-gear.png`
-5. `gears.png`
-6. `headwind-control.png`
-
-These assets prove the app-owned layout at App Store dimensions. They do not
-prove Bluetooth behavior. All six were uploaded to the 13-inch iPad screenshot
-set with build 19 after the physical iPad gate below passed.
-
-iPhone Duo set (optional now): the same six scenes under
-`docs/app-store/iphone-duo/` are 1398 × 2034 captures of the folded Duo's outer
-screen on the iPhone Duo simulator. On the folded Duo, iOS shows the clock and
-battery in a side column, which is why they sit to the right of the content.
-Uploading them adds a "made for iPhone Duo" badge to the product page. Apple
-will require Duo screenshots from April 2027 for apps built with the iOS 27.1
-SDK or later. The inner (unfolded) screen, 2007 × 2853, has not been captured or
-checked. Uploaded on 8 November 2026.
-
-### Product page header and search image
-
-App Store Connect now also accepts a custom product page header and a search
-results image ("New Ways to Market Apps"). Neither is required; both are
-uploaded for version 1.0 (8 November 2026) and live in
-`docs/app-store/creative/`:
-
-- `header.png`, **3840 × 1646** (21:9), the custom product page header. The
-  app-icon blue background with the 24-bar gear ladder, the headline "Your
-  KICKR has no gears. / Now it does." in the centre, and the gear-picker and
-  ride screenshots either side.
-- `search-result.png`, **3840 × 2560** (3:2), the search results image. The same
-  background with the bike-setup, ride and gear-picker screenshots and no text,
-  because App Store search crops the edges.
-
-Both are built from the medium iPhone screenshots in `docs/app-store/iphone-medium/`.
-They show only the app itself, with no Wahoo or Zwift logos and no claim of
-affiliation. Regenerate them whenever those screenshots change. If the search
-image is removed, the App Store falls back to the screenshots.
+[v1-artwork]: https://github.com/sbroenne/VirtualGears/tree/58f665ee0cd5d72af5ce0f4cc3094f9a363db804/docs/app-store
+[v1-large]: https://github.com/sbroenne/VirtualGears/tree/58f665ee0cd5d72af5ce0f4cc3094f9a363db804/docs/screenshots
 
 ### App preview video
 
@@ -355,14 +296,18 @@ The build appears in App Store Connect after processing. Attach it to the
 version, then use **Add for Review** → **Submit** only when the release should be
 sent to App Review.
 
-## Stage 6 — The review notes (do not skip this)
+## Stage 6 — Correct the outdated Zwift note
 
-The reviewer does not need a smart trainer to inspect the app, but App Review
-still asked for a screen recording. Both matter.
+For 1.0.1, keep the existing setup information. Replace the sentence denying
+Zwift support with: **“New installs start in Zwift shifting mode. To test
+without a trainer, tap Try Demo.”** Demo shows on-device shifting, not Zwift.
+This is a correction to private reviewer instructions, not a new submission
+write-up or a change to the public release notes.
 
-This note block was saved live with build 19 after the physical iPad gate. It
-answers, in order, the seven questions App Review asked when they rejected
-1.0 (5) under Guideline 2.1:
+### Reference if App Review asks for more detail
+
+These details address the earlier Guideline 2.1 review of 1.0 (5); there is no
+need to paste them all again for a change of default.
 
     VIRTUAL GEARS - APP REVIEW NOTES
 
@@ -395,9 +340,9 @@ answers, in order, the seven questions App Review asked when they rejected
     WHY BLUETOOTH BACKGROUND MODE
     A ride is a continuous Bluetooth session that has to survive an incoming call or a notification. Losing it mid-ride would disconnect the rider's trainer.
 
-A screen recording is **required**, not optional. App Review asked for one
-explicitly. `DEMO_VIDEO.md` has the shot list, what Apple demands of the
-recording, and the reply to send with it.
+Apple explicitly requested a physical-device recording for **1.0** and it was
+supplied. See `DEMO_VIDEO.md` for that request and the reply. No new recording
+has been requested for this update.
 
 
 ## Likely rejection reasons, and what to say

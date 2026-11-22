@@ -46,11 +46,8 @@ sixty-four more values — 425 to 500 mm, 500 to 647 mm, 647 to 4800 mm, 4800 to
 5350 mm, and 5350 to 5525 mm — with the 2070 mm reference reset between every
 probe. Not one was refused, and replies came back in 58 to 268 ms.
 
-The runs are recorded in `docs/kickr-wheel-size-sweep.log`,
-`docs/kickr-wheel-size-sweep-low-end.log`,
-`docs/kickr-wheel-size-sweep-high-end.log`,
-`docs/kickr-wheel-size-sweep-fulgaz.log` and
-`docs/kickr-wheel-size-sweep-full-window.log`.
+The [original KICKR test recordings](https://github.com/sbroenne/VirtualGears/tree/58f665ee0cd5d72af5ce0f4cc3094f9a363db804/docs)
+are available in the project history as `kickr-wheel-size-sweep*.log`.
 
 So there is exactly one hard limit, and it belongs to the protocol rather than
 the trainer: a wheel size larger than 6553.5 mm cannot be expressed at all.
@@ -93,8 +90,8 @@ It kept costing real riders, one at a time. A 700x25c wheel at 2105 mm — an
 ordinary road wheel — was refused. So was a 650b. FulGaz was then watched
 directly, by having a Mac pretend to be the trainer it connects to, and the
 wheel size it sent was refused as well, which meant Virtual Gears and FulGaz
-could not have worked together at all. The capture is in
-`docs/fulgaz-app-tap-run.log`.
+could not have worked together at all. See the
+[original FulGaz recording](https://github.com/sbroenne/VirtualGears/blob/58f665ee0cd5d72af5ce0f4cc3094f9a363db804/docs/fulgaz-app-tap-run.log).
 
 That last one also settled how riding apps behave here. The wheel size is
 whatever the rider has typed into the riding app's own settings, so there is no
