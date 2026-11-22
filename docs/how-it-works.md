@@ -1,8 +1,8 @@
 ---
-title: Where to shift in Zwift, FulGaz and Virtual Gears
-description: Choose the controls for Zwift or FulGaz, find where to pair a Click, and learn how to reproduce your outdoor bike's gear steps without changing your cassette.
+title: How shifting works in Zwift and Virtual Gears
+description: See which app controls your gears, why your chain stays in one gear, and how to match the gear steps of your outdoor bike.
 ---
-# Where do I shift in Zwift or FulGaz?
+# How shifting works in Zwift and Virtual Gears
 
 Your riding app controls the hills in both modes. The difference is where you
 shift and where you see your gear. In either mode, your chain stays in one
@@ -10,14 +10,18 @@ gear while Virtual Gears changes how hard it feels to pedal.
 
 ## Choose who controls the gears
 
-For **Zwift**, select **Shift in Zwift or an app that implements the Zwift protocol**. Make your shifts in Zwift and look there for your gear. Pair an optional Click
-to that app. Virtual Gears does not connect to the Click in this mode
-and does not apply its own gear ladder. It displays the ratio confirmed by the
-KICKR, not a gear number.
+For **Zwift**, select **Shift in Zwift or an app that implements the Zwift protocol**.
+Use Zwift's shift controls and check your gear in Zwift. Virtual Gears applies
+the gear Zwift requests and shows the ratio the KICKR confirms, not Zwift's
+gear number.
 
-Choose **Shift in Virtual Gears** to let Virtual Gears handle shifting. Pair an original Zwift Click with Virtual Gears to shift from the handlebars, or use **Easier** and **Harder** on your iPhone or iPad. Your gear appears in Virtual Gears, and your riding app still controls the hills. The diagram illustrates this mode.
+Choose **Shift in Virtual Gears** to use the on-screen **Easier** and
+**Harder** buttons and see your gear in Virtual Gears. Your riding app still
+controls the hills. The diagram illustrates this mode.
 
 ![The riding app supplies the hill; the iPhone supplies the gear and adjusts the trainer](how-it-works.svg)
+
+If you use optional handlebar buttons, see [where to pair the original Zwift Click](requirements.md#adding-a-zwift-click).
 
 Stop shifting before changing modes, then reconnect Virtual Gears as the
 trainer in your riding app.

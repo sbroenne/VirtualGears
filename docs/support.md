@@ -26,17 +26,17 @@ Most problems have a known answer already:
   Virtual Gears start screen, reconnect in Zwift if you changed modes, then
   tap **Start Shifting** in Virtual Gears. See [the mode names for your
   version](requirements.md#your-first-ride).
-- **The Click will not connect to the riding app.** With the Zwift option
-  selected, Virtual Gears intentionally disconnects it. Pair it in the riding
-  app's controller settings. In **Shift in Virtual Gears**, pair the original Click with Virtual Gears instead.
+- **My optional Zwift Click won't shift.** Pair it with the app that handles
+  your gears: use Zwift's controller settings in Zwift mode, or connect the
+  original Click in Virtual Gears if **Shift in Virtual Gears** is selected.
 - **I can't see a gear number in FulGaz.** That's expected: select **Shift in Virtual Gears**, then use the iPhone or iPad for the buttons and gear display. [See how the modes work](how-it-works.md#choose-who-controls-the-gears).
 - **Some gears in Zwift feel the same.** Check that the chain is in the
   position you confirmed in setup and that the normal wheel size is correct.
   Virtual Gears shows the ratio the trainer applied, which can be different
   from the one the riding app requested.
 
-- **The trainer is not found.** Turn the pedals to wake it, and close any other
-  app that may already be connected to it, then try again.
+- **Virtual Gears can't find the KICKR.** Turn the pedals to wake it and
+  disconnect it from any other app, then try again.
 - **The riding app shows your Apple device's name instead of "Virtual Gears".** That
   is normal and it is the right device to pick. See
   [What name to look for](requirements.md#what-name-to-look-for).
@@ -67,10 +67,10 @@ The more of this you can give, the better the odds of a fix:
 
 - Your trainer model, Apple device model, and iOS or iPadOS version
 - The riding app you were using, and on what computer
-- Which shifting mode was selected, and where the Click was paired
+- Which shifting mode was selected
 - What you did, what you expected, and what happened instead
 - Whether the app showed an error, and its exact wording
-- Whether a Zwift Click or Headwind was connected
+- If you used a Zwift Click or Headwind, which app it was connected to
 
 ## What to expect
 

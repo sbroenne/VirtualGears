@@ -10,8 +10,7 @@ description: Check which KICKR models and riding apps work with Virtual Gears, t
 |---|---|
 | **Apple device** | An iPhone or iPad running iOS/iPadOS 17 or later |
 | **Trainer** | A compatible direct-drive Wahoo KICKR. [See below](#which-trainers-work). |
-| **Riding app** | Zwift or another app that implements its trainer protocol for in-app gears; a Bluetooth FTMS riding app for Virtual Gears' own gears. Run the riding app on a separate device. |
-| **Shifting** | No Click or Cog needed to shift on the iPhone or iPad. For gears inside Zwift, use the shift controls supported by Zwift. |
+| **Riding app** | Run Zwift or another [compatible riding app](#which-riding-apps-work) on a separate device. |
 | **Fan** | Optional. A Wahoo KICKR HEADWIND. |
 
 ## Which trainers work
@@ -76,7 +75,7 @@ compatibility alone does not make other brands supported.
 | FulGaz on Windows | Works, including power and cadence |
 | RealVelo on Windows | Works |
 | MyWhoosh on Windows | Works, including power and cadence |
-| Others | Expected to work, not tested |
+| Other riding apps that support Bluetooth FTMS trainers | May work; not verified |
 
 MyWhoosh ignored FTMS ride data in direct testing and read power and cadence
 from Cycling Power Service instead. Virtual Gears now publishes that service,
@@ -119,11 +118,10 @@ running Virtual Gears, not the KICKR.
 
 ## Adding a Zwift Click
 
-For the best riding experience, we recommend a **Zwift Cog** and an **original
-Zwift Click**: the Cog gives you a single sprocket, and the Click lets you
-shift from the handlebars. You can also use either on its own. If you prefer
-to keep your cassette and shift on screen, neither accessory is needed for
-**Shift in Virtual Gears**.
+The **original Zwift Click** adds handlebar buttons; the **Zwift Cog** gives
+you a single sprocket. They're a good combination if you want both, but you
+can use either on its own, or keep your cassette and use **Shift in Virtual
+Gears** without either accessory.
 
 In **Shift in Zwift or an app that implements the Zwift protocol**, pair the Click with your riding app.
 Virtual Gears leaves it disconnected, even if a saved Click exists. Switching

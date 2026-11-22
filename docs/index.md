@@ -1,16 +1,18 @@
 ---
 title: Virtual shifting for Wahoo KICKR V5 in Zwift
-description: Add virtual shifting in Zwift to your Wahoo KICKR V5 without replacing your trainer. See the recommended setup and how to get started.
+description: Add virtual shifting in Zwift to the Wahoo KICKR V5 you already own. Check compatibility, set up your first ride or try the app without a trainer.
 ---
 # Shift in Zwift without replacing your KICKR V5
 
 Virtual Gears lets you shift in Zwift on the **Wahoo KICKR V5 you already own**. Change gears in Zwift to make pedalling easier or harder without moving the chain. Zwift still controls the hills.
 
-Run Virtual Gears on an **iPhone or iPad** and Zwift on a **separate device**. This setup has been ridden on the KICKR V5. Other older direct-drive KICKRs are expected to work but haven't been tested model by model. [Check your trainer](requirements.md#which-trainers-work).
+Run Virtual Gears on an **iPhone or iPad** and Zwift on a **separate device**. Tested on a physical KICKR V5. If you have another model, [check compatibility](requirements.md#which-trainers-work) before you set up.
 
 [Download on the App Store](https://apps.apple.com/app/virtual-gears/id6798974307){ .md-button .md-button--primary }
 [Set up your first ride](requirements.md#your-first-ride){ .md-button }
 [Try it without a trainer](demo.md){ .md-button }
+
+<span id="choose-how-you-shift"></span>
 
 ## Choose which app handles shifting { #choose-where-to-shift }
 
@@ -25,11 +27,11 @@ In either mode, pair **Virtual Gears** as the trainer in your riding app, then t
   <figcaption>Both images show Virtual Gears in a simulator: Zwift handles the gears on the left, and Virtual Gears handles them on the right.</figcaption>
 </figure>
 
-The [first-ride guide](requirements.md#your-first-ride) shows the exact mode names for **1.0** and **1.0.1**. See [which riding apps have been tested](requirements.md#which-riding-apps-work) for more than Zwift.
+The [first-ride guide](requirements.md#your-first-ride) shows the exact mode names for **1.0** and **1.0.1**. If you ride in another app, [check which apps were tested and in which mode](requirements.md#which-riding-apps-work).
 
 ## Optional accessories
 
-An **original Zwift Click** adds handlebar buttons. A **Zwift Cog** replaces your cassette with a single sprocket. We recommend pairing them if you want that setup, but neither is required by Virtual Gears. [See accessory setup](requirements.md#adding-a-zwift-click).
+An **original Zwift Click** adds handlebar buttons. A **Zwift Cog** replaces your cassette with a single sprocket. They're a good combination if you want a single sprocket and handlebar shifting, but neither is required by Virtual Gears. [See accessory setup](requirements.md#adding-a-zwift-click).
 
 ## Ride with familiar gear steps
 
