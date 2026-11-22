@@ -14,10 +14,8 @@ Run Virtual Gears on an **iPhone or iPad** and Zwift on a **separate device**. T
 
 ## Choose which app handles shifting { #choose-where-to-shift }
 
-You can shift from the handlebars with an original Zwift Click in either mode. The difference is which app you pair the Click with and where you see your gear.
-
-- **Zwift handles shifting:** Pair the Click with Zwift. Zwift controls the gears and shows your gear there.
-- **Virtual Gears handles shifting:** Pair the Click with Virtual Gears, or use its **Easier** and **Harder** buttons without a Click. Virtual Gears shows your gear while your riding app still controls the hills.
+- **Zwift handles shifting:** Use Zwift's shift controls and see your gear in Zwift.
+- **Virtual Gears handles shifting:** Use **Easier** and **Harder** in Virtual Gears and see your gear there. Your riding app still controls the hills.
 
 In either mode, pair **Virtual Gears** as the trainer in your riding app, then tap **Start Shifting** in Virtual Gears.
 
@@ -29,9 +27,9 @@ In either mode, pair **Virtual Gears** as the trainer in your riding app, then t
 
 The [first-ride guide](requirements.md#your-first-ride) shows the exact mode names for **1.0** and **1.0.1**. See [which riding apps have been tested](requirements.md#which-riding-apps-work) for more than Zwift.
 
-## Recommended setup: Zwift Cog and Click
+## Optional accessories
 
-For the best riding experience, we recommend a **Zwift Cog** and an **original Zwift Click**. The Cog gives you a single sprocket, and the Click lets you shift from the handlebars. They're optional: you can keep your cassette and use the on-screen gears in **Shift in Virtual Gears**. [See where to pair your Click](requirements.md#adding-a-zwift-click).
+An **original Zwift Click** adds handlebar buttons. A **Zwift Cog** replaces your cassette with a single sprocket. We recommend pairing them if you want that setup, but neither is required by Virtual Gears. [See accessory setup](requirements.md#adding-a-zwift-click).
 
 ## Ride with familiar gear steps
 

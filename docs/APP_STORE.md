@@ -74,7 +74,7 @@ still pending.
 | Name | Virtual Gears |
 | Subtitle | Indoor trainer shifting |
 | Keywords | cycling,bike,cassette,sprocket,drivetrain,handlebar,climbing,turbo,resistance,groupset |
-| Promotional text | Shift in Zwift on the Wahoo KICKR V5 you already own. For the best riding experience, we recommend a Zwift Cog and an original Zwift Click. |
+| Promotional text | Shift in Zwift on the Wahoo KICKR V5 you already own. Change gears without replacing your trainer. |
 
 **Description** (paste the paragraphs below, not the heading):
 
@@ -82,19 +82,19 @@ still pending.
 >
 > SHIFT IN ZWIFT OR AN APP THAT IMPLEMENTS THE ZWIFT PROTOCOL
 >
-> Choose and see your gear in Zwift. Connect to Virtual Gears as the trainer in Zwift, pair a Click there if you use one, then tap Start Shifting in Virtual Gears. This mode has been ridden in Zwift on a KICKR V5, and separately in RealVelo on Windows with the V5.
+> Choose and see your gear in Zwift. Connect to Virtual Gears as the trainer in Zwift, then tap Start Shifting in Virtual Gears. This mode has been ridden in Zwift on a KICKR V5, and separately in RealVelo on Windows with the V5.
 >
 > SHIFT IN VIRTUAL GEARS
 >
-> Pair an original Zwift Click with Virtual Gears to shift from the handlebars, or tap Easier or Harder on your iPhone or iPad. Virtual Gears shows your gear; your riding app still controls the hills. Use 24 ready-made gears or copy the gear steps of your outdoor bike.
->
-> For the best riding experience, we recommend a Zwift Cog and an original Zwift Click: one sprocket and shifting from the handlebars. Both are optional. You can keep your cassette and use the on-screen gears in Shift in Virtual Gears without either accessory.
+> Tap Easier or Harder to shift in Virtual Gears. Virtual Gears shows your gear; your riding app still controls the hills. Use 24 ready-made gears or copy the gear steps of your outdoor bike.
 >
 > GET READY FOR YOUR FIRST RIDE
 >
 > Tell Virtual Gears what is fitted to your bike and confirm where to leave the chain. Open your riding app on a separate device and connect to Virtual Gears. Tap Start Shifting when you're ready; Stop Shifting restores normal gearing without ending your ride.
 >
 > No trainer nearby? Tap Try Demo to try the on-screen gears without connecting any equipment. No account, advertising or tracking.
+>
+> Optional accessories: an original Zwift Click adds handlebar buttons, and a Zwift Cog replaces your cassette with a single sprocket.
 >
 > COMPATIBILITY
 >

@@ -99,10 +99,10 @@ hardware evidence.
 
 1. Wake the KICKR by pedalling. Open Virtual Gears on your iPhone or iPad and allow Bluetooth. If it finds several trainers, choose yours.
 2. Tell the setup guide which chainrings and cassette are fitted (or choose the single sprocket if you use a Cog). Move the chain to the recommended gear and confirm it. Leave it there.
-3. For **Zwift**, use the Zwift mode. It's selected on a fresh install of **1.0.1**, where it's called **Shift in Zwift or an app that implements the Zwift protocol**. In **1.0**, select **Shift with Zwift or a compatible app** yourself. If you've already saved a mode, check what's selected. In Zwift, pair **Virtual Gears** as the trainer, not the KICKR directly. If using a Click, pair it in Zwift.
+3. For **Zwift**, use the Zwift mode. It's selected on a fresh install of **1.0.1**, where it's called **Shift in Zwift or an app that implements the Zwift protocol**. In **1.0**, select **Shift with Zwift or a compatible app** yourself. If you've already saved a mode, check what's selected. In Zwift, pair **Virtual Gears** as the trainer, not the KICKR directly.
 4. Tap **Start Shifting** in Virtual Gears. Make your first shift in Zwift and look for the gear there. **Stop Shifting** restores normal wheel size without ending your Zwift ride.
 
-**Want Virtual Gears to handle shifting?** Select **Shift in Virtual Gears** (called **Shift with Virtual Gears** in 1.0), confirm the recommended gear, and reconnect Virtual Gears as the trainer in your riding app. Tap **Start Shifting**, then shift with an original Zwift Click paired with Virtual Gears or with the on-screen **Easier** and **Harder** buttons. To change modes on a ride, stop shifting first.
+**Want Virtual Gears to handle shifting?** Select **Shift in Virtual Gears** (called **Shift with Virtual Gears** in 1.0), confirm the recommended gear, and reconnect Virtual Gears as the trainer in your riding app. Tap **Start Shifting**, then use the on-screen **Easier** and **Harder** buttons. To change modes on a ride, stop shifting first.
 
 You can explore the app without any equipment by tapping **Try Demo** while it
 looks for a trainer. The simulated ride does not use Bluetooth or control

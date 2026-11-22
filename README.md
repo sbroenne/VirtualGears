@@ -12,8 +12,8 @@
 
 | Choose | Shift here |
 |---|---|
-| **Shift in Zwift or an app that implements the Zwift protocol** | Choose and see your gear in Zwift. If you use an original Zwift Click, pair it with Zwift. Tested on a physical KICKR V5; RealVelo on Windows has been ridden separately on the V5. |
-| **Shift in Virtual Gears** | Shift with an original Zwift Click paired to Virtual Gears, or tap **Easier** or **Harder** on your iPhone or iPad. Virtual Gears shows your gear. [See tested riding apps](docs/requirements.md#which-riding-apps-work). |
+| **Shift in Zwift or an app that implements the Zwift protocol** | Use your riding app's shift controls and see your gear there. Tested in Zwift and, separately, in RealVelo on Windows, both on a physical KICKR V5. |
+| **Shift in Virtual Gears** | Tap **Easier** or **Harder** in Virtual Gears and see your gear there. [See tested riding apps](docs/requirements.md#which-riding-apps-work). |
 
 Virtual Gears was built and physically tested with a KICKR V5. Other
 direct-drive KICKR models are expected to work but have not yet been physically
@@ -36,7 +36,7 @@ but have not been tested.
 
 [Detailed compatibility information](https://sbroenne.github.io/VirtualGears/requirements/#which-trainers-work)
 
-**No Click or Cog?** Keep your cassette and choose **Shift in Virtual Gears** for on-screen buttons. Prefer handlebar buttons? Add an original Zwift Click and pair it with the app that chooses the gears. Prefer one sprocket to a cassette? Fit a Zwift Cog. You do not have to buy them together.
+**Optional accessories:** An original Zwift Click adds handlebar buttons, and a Zwift Cog replaces the cassette with a single sprocket. [See accessory setup](docs/requirements.md#adding-a-zwift-click).
 
 ## Your first ride
 
