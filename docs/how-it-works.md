@@ -15,7 +15,7 @@ to that app. Virtual Gears does not connect to the Click in this mode
 and does not apply its own gear ladder. It displays the ratio confirmed by the
 KICKR, not a gear number.
 
-For **FulGaz**, choose **Shift in Virtual Gears**. Use **Easier** and **Harder** and see the gear on your iPhone or iPad. If you prefer buttons on the handlebars, pair an original Click with Virtual Gears. FulGaz controls the hills; it doesn't need a gear setting. The diagram illustrates this mode.
+Choose **Shift in Virtual Gears** to let Virtual Gears handle shifting. Pair an original Zwift Click with Virtual Gears to shift from the handlebars, or use **Easier** and **Harder** on your iPhone or iPad. Your gear appears in Virtual Gears, and your riding app still controls the hills. The diagram illustrates this mode.
 
 ![The riding app supplies the hill; the iPhone supplies the gear and adjusts the trainer](how-it-works.svg)
 

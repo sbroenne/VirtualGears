@@ -74,7 +74,7 @@ still pending.
 | Name | Virtual Gears |
 | Subtitle | Indoor trainer shifting |
 | Keywords | cycling,bike,cassette,sprocket,drivetrain,handlebar,climbing,turbo,resistance,groupset |
-| Promotional text | Shift in Zwift on the Wahoo KICKR V5 you already own. For rides in apps like FulGaz, shift with on-screen gears on your iPhone or iPad. |
+| Promotional text | Shift in Zwift on the Wahoo KICKR V5 you already own. For the best riding experience, we recommend a Zwift Cog and an original Zwift Click. |
 
 **Description** (paste the paragraphs below, not the heading):
 
@@ -86,7 +86,7 @@ still pending.
 >
 > SHIFT IN VIRTUAL GEARS
 >
-> Keep riding your favourite routes while your iPhone or iPad handles the gears. Read the gear on your device and tap the buttons, or pair an original Click with Virtual Gears. Tested with FulGaz on macOS and Windows, and RealVelo and MyWhoosh on Windows. Use 24 ready-made gears or copy the gear steps of your outdoor bike.
+> Pair an original Zwift Click with Virtual Gears to shift from the handlebars, or tap Easier or Harder on your iPhone or iPad. Virtual Gears shows your gear; your riding app still controls the hills. Use 24 ready-made gears or copy the gear steps of your outdoor bike.
 >
 > For the best riding experience, we recommend a Zwift Cog and an original Zwift Click: one sprocket and shifting from the handlebars. Both are optional. You can keep your cassette and use the on-screen gears in Shift in Virtual Gears without either accessory.
 >
@@ -99,6 +99,8 @@ still pending.
 > COMPATIBILITY
 >
 > Built and ridden on a Wahoo KICKR V5. Other direct-drive KICKRs are expected to work, not verified model by model. KICKR ROLLR is unverified; SNAP and KICKR BIKE are unsupported. For route riding, not fixed-power ERG workouts. Check your trainer and riding app at https://sbroenne.github.io/VirtualGears/requirements/.
+>
+> Shift in Virtual Gears was tested with FulGaz on macOS and Windows, and RealVelo and MyWhoosh on Windows.
 >
 > Virtual Gears is an independent app, not affiliated with Wahoo or Zwift.
 

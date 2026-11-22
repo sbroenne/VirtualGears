@@ -13,7 +13,7 @@
 | Choose | Shift here |
 |---|---|
 | **Shift in Zwift or an app that implements the Zwift protocol** | Choose and see your gear in Zwift. If you use an original Zwift Click, pair it with Zwift. Tested on a physical KICKR V5; RealVelo on Windows has been ridden separately on the V5. |
-| **Shift in Virtual Gears** | Tap **Easier** or **Harder** on your iPhone or iPad. The gear appears there, not in your riding app. Use this for FulGaz (macOS or Windows), RealVelo or MyWhoosh (Windows). |
+| **Shift in Virtual Gears** | Shift with an original Zwift Click paired to Virtual Gears, or tap **Easier** or **Harder** on your iPhone or iPad. Virtual Gears shows your gear. [See tested riding apps](docs/requirements.md#which-riding-apps-work). |
 
 Virtual Gears was built and physically tested with a KICKR V5. Other
 direct-drive KICKR models are expected to work but have not yet been physically
