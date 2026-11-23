@@ -9,7 +9,7 @@ Virtual Gears lets you shift in Zwift on the **Wahoo KICKR V5 you already own**.
 Run Virtual Gears on an **iPhone or iPad** and Zwift on a **separate device**. Tested on a physical KICKR V5. If you have another model, [check compatibility](requirements.md#which-trainers-work) before you set up.
 
 [Download on the App Store](https://apps.apple.com/app/virtual-gears/id6798974307){ .md-button .md-button--primary }
-[Set up your first ride](requirements.md#your-first-ride){ .md-button }
+[Set up your first ride](first-ride.md){ .md-button }
 [Try it without a trainer](demo.md){ .md-button }
 
 <span id="choose-how-you-shift"></span>
@@ -27,14 +27,14 @@ In either mode, pair **Virtual Gears** as the trainer in your riding app, then t
   <figcaption>Both images show Virtual Gears in a simulator: Zwift handles the gears on the left, and Virtual Gears handles them on the right.</figcaption>
 </figure>
 
-The [first-ride guide](requirements.md#your-first-ride) shows the exact mode names for **1.0** and **1.0.1**. If you ride in another app, [check which apps were tested and in which mode](requirements.md#which-riding-apps-work).
+The [first-ride guide](first-ride.md) walks you through pairing and your first shift. If you ride in another app, [check which apps were tested and in which mode](requirements.md#which-riding-apps-work).
 
 ## Optional accessories
 
-An **original Zwift Click** adds handlebar buttons. A **Zwift Cog** replaces your cassette with a single sprocket. They're a good combination if you want a single sprocket and handlebar shifting, but neither is required by Virtual Gears. [See accessory setup](requirements.md#adding-a-zwift-click).
+An **original Zwift Click** adds handlebar buttons. A **Zwift Cog** replaces your cassette with a single sprocket. They're a good combination if you want a single sprocket and handlebar shifting, but neither is required by Virtual Gears. [See accessory setup](first-ride.md#optional-equipment).
 
 ## Ride with familiar gear steps
 
-In **Shift in Virtual Gears**, start with 24 ready-made gears or [match the gear steps of your outdoor bike](requirements.md#choosing-your-gears). Want to try before connecting anything? [Demo Mode](demo.md) lets you shift and compare the gears without changing your saved setup.
+In **Shift in Virtual Gears**, start with 24 ready-made gears or [match the gear steps of your outdoor bike](first-ride.md#choosing-your-gears). Want to try before connecting anything? [Demo Mode](demo.md) lets you shift and compare the gears without changing your saved setup.
 
 For route riding, not fixed-power ERG workouts. [Safety](safety.md) · [Accessibility](accessibility.md) · [Pairing help](support.md).

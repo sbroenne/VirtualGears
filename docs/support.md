@@ -25,7 +25,7 @@ Most problems have a known answer already:
   Gears** as the trainer, not directly to the KICKR. Choose Zwift mode on the
   Virtual Gears start screen, reconnect in Zwift if you changed modes, then
   tap **Start Shifting** in Virtual Gears. See [the mode names for your
-  version](requirements.md#your-first-ride).
+  version](first-ride.md).
 - **My optional Zwift Click won't shift.** Pair it with the app that handles
   your gears: use Zwift's controller settings in Zwift mode, or connect the
   original Click in Virtual Gears if **Shift in Virtual Gears** is selected.
@@ -39,7 +39,7 @@ Most problems have a known answer already:
   disconnect it from any other app, then try again.
 - **The riding app shows your Apple device's name instead of "Virtual Gears".** That
   is normal and it is the right device to pick. See
-  [What name to look for](requirements.md#what-name-to-look-for).
+  [how to pair your riding app](first-ride.md).
 - **Your trainer is not a KICKR V5.** Check
   [which trainers work](requirements.md#which-trainers-work) first. Several
   models cannot work at all, and the page says which.
@@ -54,7 +54,7 @@ Most problems have a known answer already:
 - **Gears feel wrong after using the app.** Set **Wheel circumference**
   in Virtual Gears Settings to the value you use in the Wahoo app. Virtual
   Gears uses 2105 mm (700×25 road) by default. See
-  [If you set a custom wheel circumference](requirements.md#if-you-set-a-custom-wheel-circumference).
+  [If you set a custom wheel circumference](safety.md#if-you-set-a-custom-wheel-circumference).
 - **A Windows riding app disconnected mid-ride and won't come back.** A weak
   Bluetooth link can time out, and some riding apps on Windows do not scan for
   your Apple device again on their own afterwards. Restart the riding app to make it

@@ -21,7 +21,7 @@ controls the hills. The diagram illustrates this mode.
 
 ![The riding app supplies the hill; the iPhone supplies the gear and adjusts the trainer](how-it-works.svg)
 
-If you use optional handlebar buttons, see [where to pair the original Zwift Click](requirements.md#adding-a-zwift-click).
+If you use optional handlebar buttons, see [where to pair the original Zwift Click](first-ride.md#adding-a-zwift-click).
 
 Stop shifting before changing modes, then reconnect Virtual Gears as the
 trainer in your riding app.

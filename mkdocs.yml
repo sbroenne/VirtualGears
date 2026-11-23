@@ -46,7 +46,8 @@ theme:
 nav:
   - Home: index.md
   - Try Demo: demo.md
-  - Compatibility and setup: requirements.md
+  - Compatible trainers and apps: requirements.md
+  - Your first ride: first-ride.md
   - Where to shift: how-it-works.md
   - Accessibility: accessibility.md
   - Safety: safety.md

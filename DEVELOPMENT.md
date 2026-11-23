@@ -961,7 +961,7 @@ cannot publish its own 0x1800 service to override it. A riding app that reads
 that instead of the advertised local name will always show the phone.
 
 There is no code fix. The ride screen now names both possibilities while
-waiting to be found, and `docs/requirements.md` explains it. A rider who
+waiting to be found, and `docs/first-ride.md` explains it. A rider who
 minds can rename the phone in Settings.
 
 Note that macOS keeps 0x1800 to itself, so the tool cannot read 0x2A00

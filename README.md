@@ -6,7 +6,7 @@
 
 **Shift in Zwift on your KICKR V5 without replacing your trainer.** Run Virtual Gears on an iPhone or iPad and Zwift on a separate device. Change gear in Zwift and feel the change at the pedals without moving the chain. Zwift still controls the hills.
 
-**[Download on the App Store](https://apps.apple.com/app/virtual-gears/id6798974307)** · [Check my trainer and riding app](docs/requirements.md#which-trainers-work) · [Read the rider guide](https://sbroenne.github.io/VirtualGears/)
+**[Download on the App Store](https://apps.apple.com/app/virtual-gears/id6798974307)** · [See compatible trainers and riding apps](docs/requirements.md) · [Read the rider guide](https://sbroenne.github.io/VirtualGears/)
 
 ## Where do you want to shift?
 
@@ -36,24 +36,21 @@ but have not been tested.
 
 [Detailed compatibility information](https://sbroenne.github.io/VirtualGears/requirements/#which-trainers-work)
 
-**Optional accessories:** An original Zwift Click adds handlebar buttons, and a Zwift Cog replaces the cassette with a single sprocket. [See accessory setup](docs/requirements.md#adding-a-zwift-click).
+**Optional accessories:** An original Zwift Click adds handlebar buttons, and a Zwift Cog replaces the cassette with a single sprocket. [See accessory setup](docs/first-ride.md#optional-equipment).
 
 ## Your first ride
 
-1. Wake the KICKR and open Virtual Gears on an iPhone or iPad running iOS/iPadOS 17 or later. Tell the setup guide which chainrings and cassette or single sprocket are fitted. Put the chain in the recommended gear and confirm it.
-2. Choose where to shift. **1.0.1** selects Zwift mode on a fresh install and keeps your saved mode when you update. In **1.0**, select **Shift with Zwift or a compatible app** yourself.
-3. On the device running Zwift or your other riding app, connect to **Virtual Gears** as the trainer. It may appear under your Apple device's name.
-4. Tap **Start Shifting** in Virtual Gears, then shift in the app you chose. **Stop Shifting** restores normal wheel size without ending your ride. Stop before changing modes and reconnect the riding app afterwards.
+[Set up your first ride](docs/first-ride.md): connect the KICKR, pair your riding app and make your first shift.
 
 ## What else can I do?
 
 - **Keep riding my favourite routes:** [choose the mode for my riding app](docs/how-it-works.md#choose-who-controls-the-gears).
-- **Practise with my outdoor bike's gear steps:** select **Shift in Virtual Gears** and [pick a groupset or enter your own gearing](docs/requirements.md#choosing-your-gears). This changes what you feel, not what is fitted to the trainer.
+- **Practise with my outdoor bike's gear steps:** select **Shift in Virtual Gears** and [pick a groupset or enter your own gearing](docs/first-ride.md#choosing-your-gears). This changes what you feel, not what is fitted to the trainer.
 - **Try without a trainer:** tap [**Try Demo**](docs/demo.md) while the app looks for a trainer. Shift, explore gear choices or try the optional fan controls. Demo does not use Bluetooth or change your saved setup.
 
 ## Before you ride
 
-The **KICKR V5** has been physically tested. Other direct-drive KICKRs are expected to work but haven't been checked model by model. ROLLR is unknown; SNAP, KICKR BIKE and other brands are unsupported. If your trainer already shifts directly in Zwift, you don't need Virtual Gears for that. Neither mode supports fixed-power ERG workouts. If you use a custom wheel circumference in the Wahoo app, [enter the same value before shifting](docs/requirements.md#if-you-set-a-custom-wheel-circumference).
+Virtual Gears is for route riding, not fixed-power ERG workouts. If you use a custom wheel circumference in the Wahoo app, [enter the same value before shifting](docs/safety.md#if-you-set-a-custom-wheel-circumference).
 
 [Ride screenshots](docs/demo.md#what-a-ride-looks-like) · [Pairing help](docs/support.md) · [Accessibility](docs/accessibility.md) · [Safety](docs/safety.md) · [Privacy](docs/PRIVACY.md)
 
