@@ -4,13 +4,7 @@ description: Learn where to shift with VoiceOver, how gear changes are announced
 ---
 # Accessibility
 
-You can shift in Virtual Gears with VoiceOver or large on-screen buttons.
-You don't need a handlebar controller to use either option.
-
-The shift-button and adjustable-gear behavior below applies to **Shift in Virtual Gears**. In **Shift in Zwift or an app that implements the Zwift protocol**, the confirmed ratio is a labelled
-readout, not an adjustable control: shift using your riding app and its
-accessibility controls instead. Waiting for a ratio and connection states are
-expressed in text, and the readout scrolls to accommodate larger text.
+Choose **Shift in Virtual Gears** to change gears with VoiceOver or large on-screen buttons. If you shift in Zwift, use Zwift's accessibility controls instead. Virtual Gears reads out the confirmed ratio in that mode.
 
 Both mode choices are visible rows on the start screen. The selected mode
 has a checkmark and a spoken selected state; selection does not rely on colour.
@@ -28,10 +22,6 @@ say which direction they shift, and their hints explain that holding the
 button continues shifting. Equipment, connection problems, battery warnings
 and Bluetooth errors have spoken descriptions rather than relying only on
 icons or colour.
-
-Pressing the optional Zwift Click visibly presses the matching on-screen
-button. This visual acknowledgement is separate from the gear announcement
-and haptic, which occur only after the trainer confirms the shift.
 
 ## Display and motion
 

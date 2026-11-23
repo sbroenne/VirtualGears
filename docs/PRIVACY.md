@@ -44,7 +44,7 @@ The app asks for Bluetooth permission because that is how it works: it connects 
 your trainer, optional shift buttons and optional fan, and it appears as a trainer
 to the app you ride with on your computer. When Zwift or another compatible app controls shifting, your riding app sends trainer commands and gear
 ratios to Virtual Gears, which reports the confirmed ratio and live readings
-back locally. If you use a Click, pair it with the riding app in this mode.
+back locally.
 
 Diagnostic messages can include requested trainer settings, gear ratios and
 command failures. They are not a recording of measured power, speed or cadence,

@@ -15,9 +15,6 @@ again. If you set a custom size in the Wahoo app,
 [enter it in Virtual Gears](#if-you-set-a-custom-wheel-circumference)
 before riding.
 
-Your riding app controls the hills. Neither shifting mode supports fixed-power
-ERG workouts. **Try Demo** does not connect to or control a trainer.
-
 ## Which wheel sizes work
 
 Virtual Gears accepts a normal wheel circumference from **1800 mm to 2400 mm**.
@@ -42,9 +39,7 @@ Virtual Gears recommends a position based on your bike and the shifting mode,
 rather than giving everyone the same chainring and sprocket.
 
 When a riding app asks for a gear outside that range, Virtual Gears shows
-the ratio the KICKR actually applied, not the one the app requested. For the
-measurements behind these limits, see the
-[KICKR V5 test recordings](https://github.com/sbroenne/VirtualGears/tree/58f665ee0cd5d72af5ce0f4cc3094f9a363db804/docs).
+the ratio the KICKR actually applied, not the one the app requested.
 
 ## If you set a custom wheel circumference
 

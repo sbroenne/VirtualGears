@@ -1,40 +1,27 @@
 ---
 title: Virtual shifting for Wahoo KICKR V5 in Zwift
-description: Add virtual shifting in Zwift to the Wahoo KICKR V5 you already own. Check compatibility, set up your first ride or try the app without a trainer.
+description: Shift in Zwift on the Wahoo KICKR V5 you already own. Pick an easier gear for the climb or a harder one for the flat without moving the chain.
 ---
-# Shift in Zwift without replacing your KICKR V5
+<span id="virtual-gears"></span><span id="what-it-is"></span>
 
-Virtual Gears lets you shift in Zwift on the **Wahoo KICKR V5 you already own**. Change gears in Zwift to make pedalling easier or harder without moving the chain. Zwift still controls the hills.
+# Shift in Zwift on the KICKR V5 you already own
 
-Run Virtual Gears on an **iPhone or iPad** and Zwift on a **separate device**. Tested on a physical KICKR V5. If you have another model, [check compatibility](requirements.md#which-trainers-work) before you set up.
+Pick an easier gear for the climb or a harder one for the flat. You see the gear change in Zwift and feel it at the pedals. Your chain stays put.
+
+Run Virtual Gears on your **iPhone or iPad** and Zwift on a **separate device**.
+
+<span id="start-with-the-bike"></span><span id="the-physical-fact-it-cannot-guess"></span><span id="optional-accessories"></span><span id="headwind-control"></span>
 
 [Download on the App Store](https://apps.apple.com/app/virtual-gears/id6798974307){ .md-button .md-button--primary }
-[Set up your first ride](first-ride.md){ .md-button }
-[Try it without a trainer](demo.md){ .md-button }
 
-<span id="choose-how-you-shift"></span>
+[Set up your first ride](first-ride.md)
 
-## Choose which app handles shifting { #choose-where-to-shift }
+<span id="choose-how-you-shift"></span><span id="what-you-get"></span><span id="ride-with-familiar-gear-steps"></span><span id="gears-you-can-see"></span><span id="how-the-ladder-is-built"></span><span id="gears-drawn-not-listed"></span><span id="shifting"></span><span id="a-trainer-proxy-with-shifting-when-you-want-it"></span><span id="everything-changeable-mid-ride"></span>
 
-- **Zwift handles shifting:** Use Zwift's shift controls and see your gear in Zwift.
-- **Virtual Gears handles shifting:** Use **Easier** and **Harder** in Virtual Gears and see your gear there. Your riding app still controls the hills.
+## Ride in another app? { #choose-where-to-shift }
 
-In either mode, pair **Virtual Gears** as the trainer in your riding app, then tap **Start Shifting** in Virtual Gears.
+[Shift in Virtual Gears](how-it-works.md#choose-who-controls-the-gears) while your riding app controls the hills. You can even [match the gear steps of your outdoor bike](first-ride.md#choosing-your-gears).
 
-<figure>
-  <img src="screenshots/zwift-riding.png" width="230" alt="Zwift-controlled ride: Virtual Gears shows a confirmed ratio of 2.40, without gear buttons">
-  <img src="screenshots/riding.png" width="230" alt="On-device shifting: gear 12 of 24 with Easier and Harder buttons">
-  <figcaption>Both images show Virtual Gears in a simulator: Zwift handles the gears on the left, and Virtual Gears handles them on the right.</figcaption>
-</figure>
+<span id="what-it-does-not-do"></span><span id="questions-or-problems"></span><span id="a-ride-survives-an-interruption"></span>
 
-The [first-ride guide](first-ride.md) walks you through pairing and your first shift. If you ride in another app, [check which apps were tested and in which mode](requirements.md#which-riding-apps-work).
-
-## Optional accessories
-
-An **original Zwift Click** adds handlebar buttons. A **Zwift Cog** replaces your cassette with a single sprocket. They're a good combination if you want a single sprocket and handlebar shifting, but neither is required by Virtual Gears. [See accessory setup](first-ride.md#optional-equipment).
-
-## Ride with familiar gear steps
-
-In **Shift in Virtual Gears**, start with 24 ready-made gears or [match the gear steps of your outdoor bike](first-ride.md#choosing-your-gears). Want to try before connecting anything? [Demo Mode](demo.md) lets you shift and compare the gears without changing your saved setup.
-
-For route riding, not fixed-power ERG workouts. [Safety](safety.md) · [Accessibility](accessibility.md) · [Pairing help](support.md).
+[See compatible trainers and apps](requirements.md) · [Try a shift without a trainer](demo.md) · [Pairing help](support.md)

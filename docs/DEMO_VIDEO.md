@@ -1,13 +1,13 @@
-# Recording the demo video
+# App Review recording for version 1.0
 
-Apple asked for this recording. It is not optional.
+Apple received the physical-iPhone recording on 8 November 2026. This page preserves the recording instructions and reply for that review. It is not a new recording request for 1.0.1. For the public YouTube video, see the [rider video shot list](../Tools/RiderVideo/README.md).
 
 The first submission of 1.0 (build 5) was rejected on 14 August 2026 under
 **Guideline 2.1 — Information Needed**, and the first thing App Review asked for
 was "a screen recording captured on a physical device, running the latest
 operating system, demonstrating the app's functionality". Demo Mode lets a
 reviewer navigate the product without a trainer, but it did not spare us the
-recording. Nothing can be resubmitted until this exists.
+recording.
 
 Aim for **two minutes**. Longer and the reviewer stops watching.
 

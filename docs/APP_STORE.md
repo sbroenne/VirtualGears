@@ -72,35 +72,27 @@ still pending.
 | Field | Proposed value |
 |---|---|
 | Name | Virtual Gears |
-| Subtitle | Indoor trainer shifting |
+| Subtitle | Shift on the trainer you own |
 | Keywords | cycling,bike,turbo,climbing,resistance,road,gradient,simulator,drivetrain |
-| Promotional text | Add virtual shifting in Zwift to the Wahoo KICKR V5 you already own. No new trainer needed. |
+| Promotional text | Ride your next Zwift climb on your KICKR V5. When the gradient kicks up, shift into an easier gear. |
 
 **Description** (paste the paragraphs below, not the heading):
 
-> Add virtual shifting in Zwift to the Wahoo KICKR V5 you already own. Run Virtual Gears on an iPhone or iPad and Zwift on a separate device. Change gears in Zwift to make pedaling easier or harder without moving the chain.
+> Shift in Zwift on the Wahoo KICKR V5 you already own. Choose an easier gear for the climb or a harder one for the flat. You see your gear in Zwift and feel the change at the pedals. Your chain stays put.
 >
-> LET ZWIFT HANDLE THE GEARS
+> YOUR FIRST RIDE
 >
-> Use Zwift's shift controls and see your gear in Zwift. This mode also works with apps that implement the Zwift trainer protocol. It was tested in Zwift and, separately, in RealVelo on Windows, both on a KICKR V5.
+> Run Virtual Gears on your iPhone or iPad and Zwift on a separate device. Pair Virtual Gears as the trainer in Zwift, then tap Start Shifting in Virtual Gears. Zwift handles the gears and the hills.
 >
 > SHIFT IN VIRTUAL GEARS
 >
 > Use the on-screen Easier and Harder buttons and see your gear in Virtual Gears. Your riding app still controls the hills. Use 24 ready-made gears or match the gear steps of your outdoor bike.
 >
-> GET READY FOR YOUR FIRST RIDE
->
-> Tell Virtual Gears what's fitted to your bike and confirm where to leave the chain. In your riding app, pair Virtual Gears as the trainer, not the KICKR. Tap Start Shifting in Virtual Gears when you're ready. Stop Shifting restores the trainer's normal wheel size without ending your ride.
->
-> No trainer nearby? Tap Try Demo to try the on-screen gears without connecting any equipment. No account, advertising or tracking.
->
-> Optional accessories: an original Zwift Click adds handlebar buttons, and a Zwift Cog replaces your cassette with a single sprocket.
+> No trainer nearby? Tap Try Demo to explore the on-screen gears without connecting any equipment.
 >
 > COMPATIBILITY
 >
-> Built and ridden on a Wahoo KICKR V5. Other direct-drive KICKRs are expected to work, not verified model by model. KICKR ROLLR is unverified; SNAP and KICKR BIKE are unsupported. For route riding, not fixed-power ERG workouts. Check your trainer and riding app at https://sbroenne.github.io/VirtualGears/requirements/.
->
-> Shift in Virtual Gears was tested with FulGaz on macOS and Windows, and RealVelo and MyWhoosh on Windows.
+> For route rides on a KICKR V5, not fixed-power ERG workouts. Ride in FulGaz, MyWhoosh or RealVelo? See compatible setups at https://sbroenne.github.io/VirtualGears/requirements/.
 >
 > Virtual Gears is an independent app, not affiliated with Wahoo or Zwift.
 
@@ -121,7 +113,7 @@ each next-version device folder: (1) shift in Zwift and keep the V5,
 (2) shift in Virtual Gears, (3) choose familiar gear steps, (4) try Demo,
 (5) keep the cassette if you prefer, (6) use a Cog if you have one. These are app-owned
 simulator screens, not photos of a physical ride or of Zwift. The proposed
-header says “Keep your KICKR. Shift virtually.” The search image has no overlaid
+header says “Shift in Zwift. Keep your KICKR V5.” The search image has no overlaid
 text so it can be cropped. Review in Apple's preview before any upload.
 
 ### Historical reference — 1.0 listing copy and uploaded assets

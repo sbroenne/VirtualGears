@@ -40,9 +40,6 @@ Most problems have a known answer already:
 - **The riding app shows your Apple device's name instead of "Virtual Gears".** That
   is normal and it is the right device to pick. See
   [how to pair your riding app](first-ride.md).
-- **Your trainer is not a KICKR V5.** Check
-  [which trainers work](requirements.md#which-trainers-work) first. Several
-  models cannot work at all, and the page says which.
 - **Every gear feels too hard, or too easy, by about the same amount.** Check
   the **Gear the bike is in** setting matches the gear the chain is actually
   parked in. Every virtual gear is scaled from that ratio, so if it is wrong the
@@ -78,15 +75,7 @@ This is a spare-time project, so there is no guaranteed response time. Bugs that
 affect safety or make the app unusable come first. Questions in the open often
 get answered by other riders before I get there.
 
-## Trying the app without a trainer
-
-Tap **Try Demo** while the app looks for a trainer. You can try the on-screen
-gears without connecting anything. See [what you can try in Demo Mode](demo.md).
-
-## Privacy and safety
-
-Virtual Gears collects no data at all — see [Privacy](PRIVACY.md). For what the
-app does and does not do to your trainer, see [Safety](safety.md).
+[See compatible trainers and apps](requirements.md) · [Try Demo](demo.md) · [Safety](safety.md) · [Privacy](PRIVACY.md)
 
   [qa]: https://github.com/sbroenne/VirtualGears/discussions/categories/q-a
   [issues]: https://github.com/sbroenne/VirtualGears/issues/new/choose

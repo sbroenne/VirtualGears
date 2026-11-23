@@ -1,139 +1,27 @@
 ---
-title: How shifting works in Zwift and Virtual Gears
-description: See which app controls your gears, why your chain stays in one gear, and how to match the gear steps of your outdoor bike.
+title: Where to shift — Zwift or Virtual Gears
+description: Choose where you change gear and see your gear number. Your riding app controls the hills either way.
 ---
-# How shifting works in Zwift and Virtual Gears
+<span id="shifting-modes-and-gearing"></span>
 
-Your riding app controls the hills in both modes. The difference is where you
-shift and where you see your gear. In either mode, your chain stays in one
-gear while Virtual Gears changes how hard it feels to pedal.
+# Where to shift
 
 ## Choose who controls the gears
 
-For **Zwift**, select **Shift in Zwift or an app that implements the Zwift protocol**.
-Use Zwift's shift controls and check your gear in Zwift. Virtual Gears applies
-the gear Zwift requests and shows the ratio the KICKR confirms, not Zwift's
-gear number.
+**Want the gear number in Zwift?** Choose **Shift in Zwift or an app that implements the Zwift protocol**. Use Zwift's shift controls. Zwift shows your gear number; Virtual Gears shows the gear ratio your trainer applied.
 
-Choose **Shift in Virtual Gears** to use the on-screen **Easier** and
-**Harder** buttons and see your gear in Virtual Gears. Your riding app still
-controls the hills. The diagram illustrates this mode.
+<span id="independent-gear-ladders"></span><span id="where-the-gears-sit"></span>
 
-![The riding app supplies the hill; the iPhone supplies the gear and adjusts the trainer](how-it-works.svg)
+**Want your outdoor bike's gearing, or riding in an app such as FulGaz?** Choose **Shift in Virtual Gears**. Tap **Easier** or **Harder** and read the gear number in Virtual Gears. Use the standard 24 gears or [choose your own gear steps](first-ride.md#choosing-your-gears).
 
-If you use optional handlebar buttons, see [where to pair the original Zwift Click](first-ride.md#adding-a-zwift-click).
+Your riding app controls the hills in both modes. To switch modes, tap **Stop Shifting**, change your choice, then reconnect your riding app and tap **Start Shifting**.
 
-Stop shifting before changing modes, then reconnect Virtual Gears as the
-trainer in your riding app.
-The Zwift option refers to the protocol, not an affiliation or certification.
-Zwift has been ridden this way on a KICKR V5. RealVelo on Windows has also
-been tested separately on that trainer. The physical iPad check is recorded in
-DEVELOPMENT.md as completed on an iPad Air with a KICKR V5 and original Zwift
-Click; no separate trace was captured. See
-[tested models and apps](requirements.md#which-riding-apps-work) before assuming
-another combination works.
+<figure markdown>
+  ![Virtual Gears displaying a trainer-confirmed ratio of 2.40](screenshots/zwift-riding.png){ width="230" }
+  ![Virtual Gears displaying gear 12 of 24 above its two shift buttons](screenshots/riding.png){ width="230" }
+  <figcaption>Two simulator views of Virtual Gears: a ratio when Zwift shifts, a gear number and buttons when Virtual Gears shifts.</figcaption>
+</figure>
 
-**Start Shifting** turns on virtual gears. **Stop Shifting** restores the
-trainer's normal wheel size and leaves your riding app connected. Neither
-button starts or ends your ride.
+<span id="the-gear-your-bike-is-parked-in"></span><span id="app-controlled-ratios"></span><span id="when-the-riding-app-has-its-own-idea"></span><span id="shifting-waits-for-the-trainer"></span>
 
-Virtual Gears keeps the screen awake while it is available to your riding app.
-If you lock the screen before pairing, Virtual Gears may disappear from the
-trainer list on Windows or other computers.
-
-## The gear your bike is parked in
-
-Your bike does not shift at all. It sits in one gear for the whole ride, and that
-gear is half of what your legs feel:
-
-    feel  =  parked gear ratio  x  the wheel size we set
-
-Virtual Gears uses the physical chain position you confirm to calculate how
-each shift should feel. Even two quiet chain positions can feel very different
-if the app assumes the wrong one:
-
-| Parked in | Ratio | If the app had assumed 2.4 |
-|---|---|---|
-| 31-tooth ring, Zwift Cog | 2.21 | about 8% easier than shown |
-| Small ring, middle cog | 2.43 | almost exactly right |
-| Big ring, middle cog | 3.33 | about 39% harder than shown |
-| Big ring, smallest cog | 4.55 | 90% harder — the easy half of the ladder would not exist |
-
-The step *sizes* stay right either way, because the scaling is relative. What
-moves is the whole ladder, which is why this would never look like a bug: the
-shifting feels fine, the gears are simply not the ones on screen.
-
-So Virtual Gears asks once, and makes the good answer the default. It works out
-the quietest gear that still keeps every gear reachable — the trainer's wheel-size
-command tops out at 6553.5 mm, which puts a hard floor under how easy a parked
-gear can be — and recommends that. Confirm it, or say what you actually used.
-
-Choose a quiet chain position within the recommended range. A position outside
-that range may leave some virtual gears out of reach.
-
-## Where the gears sit
-
-### App-controlled ratios
-
-In Zwift mode the KICKR keeps its configured bike and rider weight; Virtual
-Gears does not forward weight fields from Zwift's commands.
-
-When Zwift or another app controls the gears, the effective circumference is:
-
-    normal wheel size x app-requested ratio / physical parked ratio
-
-The normal wheel size is 2105 mm unless changed in Settings or supplied by the
-riding app. A ratio received before Start is remembered but not applied. Queries
-report the normal physical ratio until Start, never an unconfirmed requested
-ratio. After Start, replies report the actual ratio derived from the
-KICKR-confirmed, tenth-millimetre wheel size. Out-of-range ratios are limited
-to the existing supported scaling window, with the limit recorded in the log.
-
-The usual Zwift ratio range is approximately 0.75-5.49. Parked-gear advice
-uses that range in this mode, rather than whichever independent gear ladder is
-saved. Stop and interruption recovery restore the normal wheel size.
-
-Terrain parameters are translated to FTMS for the KICKR. ERG power targets
-are refused in this mode too; use a riding app's own ERG connection without
-Virtual Gears for structured power workouts.
-
-### Independent gear ladders
-
-Every gear is scaled away from the optional **Wheel circumference** in Settings,
-2105 mm (700×25 road) by default, and from the gear the bike is parked in. The
-default ladder reaches about four times easier and 2.3 times harder while
-keeping gear 12 as the starting point. A drivetrain too wide to fit, or a parked
-gear that would put part of the ladder out of the trainer's reach, is refused at
-setup rather than mid-ride.
-
-The starting gear is a declared number rather than one derived from the safety
-limits, so editing an unrelated limit cannot quietly move which gear you begin
-in.
-
-## When the riding app has its own idea
-
-Wheel size is part of the standard interface available to every riding app.
-Whenever one sets it, Virtual Gears honours it: that size becomes the new
-reference and every gear is rebuilt around it, so the gear you are in keeps
-feeling the way it did. Virtual Gears supports wheel sizes from 1800 mm to
-2400 mm, which covers common road, gravel and mountain-bike sizes. Anything outside that is
-declined and the ride carries on at the size it already had.
-
-If the riding app sends no size, the saved normal circumference is used. If it
-does send one, its value takes precedence and is restored when shifting stops.
-
-## Shifting waits for the trainer
-
-Asking for a gear and getting it are not the same thing. Virtual Gears asks for
-the next gear only once the trainer has confirmed the last one, so holding a
-shift button sweeps through gears at whatever pace the trainer can really manage
-and stops the moment you let go. It cannot run ahead and hand you gears you did
-not ask for.
-
-Measured on a Wahoo KICKR V5, a gear change is confirmed in 59 to 238 ms,
-averaging 138 ms.
-
-The timing measurements above are from Shift in Virtual Gears. The
-Zwift-compatible path has automated codec and coordinator checks plus
-rider-reported Zwift and RealVelo checks on a KICKR V5, recorded in
-DEVELOPMENT.md.
+[Set up your first ride](first-ride.md) · [See which riding apps work](requirements.md#which-riding-apps-work) · [How the trainer applies a shift](https://github.com/sbroenne/VirtualGears/blob/main/DEVELOPMENT.md)

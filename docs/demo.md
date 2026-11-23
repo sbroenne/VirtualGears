@@ -4,42 +4,20 @@ description: Tap Try Demo to shift with on-screen buttons, compare gear steps an
 ---
 # Try virtual shifting without a trainer
 
-## Try it without equipment
-
 Tap **Try Demo** while Virtual Gears is looking for a trainer. In **1.0.1**,
 you can also tap **Try Demo** on the first bike setup screen without
 confirming a chain position. The blue **Demo Mode – Simulated** notice tells
 you that no trainer is connected.
 
-Demo shows the on-screen controls in **Shift in Virtual Gears**: tap
-**Harder**, then **Easier**, and watch the gear change. It doesn't connect
-to Zwift. In Demo Mode you can:
+Tap **Harder**, then **Easier**, and watch the gear number change. Open the gear picker to compare the standard 24 gears with your outdoor bike's gearing, or try the fan controls.
 
-- shift easier and harder with the same large controls used on a real ride;
-- see the current gear move along the full gear ladder;
-- see a gear appear only after the simulated trainer confirms it, which is the
-  rule a real ride follows;
-- watch a simulated riding app work its way over hills on its own channel,
-  without ever disturbing the gears;
-- switch between the 24 virtual gears and a real-bike drivetrain;
-- open Settings and inspect the simulated trainer, Click, Headwind and riding-app
-  status; and
-- try simulated Headwind Automatic and Manual controls.
-
-Tap **Exit Demo** to return to normal trainer discovery. Demo choices stay only
-inside that demo and are discarded when it closes. Demo Mode does not scan,
-advertise, connect or send Bluetooth commands.
-
-To find out whether your equipment works, [check tested trainers and apps](requirements.md#which-trainers-work). Demo is a preview, not a compatibility test.
+Tap **Exit Demo** to return to your own setup. Demo uses no Bluetooth, doesn't connect to Zwift and doesn't change your saved choices.
 
 ## What a ride looks like
 
 <figure markdown>
   ![The saved trainer connecting while the Zwift Click and Headwind are connected](screenshots/starting.png){ width="280" }
-  <figcaption>Open the app and it goes looking for your trainer. Once connected,
-  Start Shifting applies the gears; the riding app remains responsible for the
-  ride itself. Try Demo is available when no trainer is nearby. Optional
-  equipment reconnects by itself.</figcaption>
+  <figcaption>The start screen looks for a trainer.</figcaption>
 </figure>
 
 <figure markdown>
