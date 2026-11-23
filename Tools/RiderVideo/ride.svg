@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="img" aria-label="Illustrated route: downshift from gear 12 to 11 at the foot of the climb">
+  <defs>
+    <linearGradient id="slope" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#377ca0"/><stop offset="1" stop-color="#162f4a"/>
+    </linearGradient>
+  </defs>
+  <path d="M780 720l260-145 100 51 160-111 112 48 253-216 155 94v290H780z" fill="#213e57"/>
+  <path d="M660 756h535l560-235 65-9v255H660z" fill="url(#slope)"/>
+  <path d="M660 756h535l560-235 65-9" fill="none" stroke="#77c8ff" stroke-width="9" stroke-linecap="round"/>
+  <g transform="translate(765 756)">
+    <g id="marker">
+      <circle r="30" fill="#102540" stroke="#fff" stroke-width="5"/>
+      <circle r="14" fill="#ffd16b"/>
+    </g>
+  </g>
+  <g font-family="Helvetica Neue, sans-serif" text-anchor="middle">
+    <rect x="1435" y="95" width="350" height="210" rx="35" fill="#193653"/>
+    <text x="1610" y="158" fill="#a6dfff" font-size="46" font-weight="bold">GEAR</text>
+    <g fill="white" font-size="120" font-weight="bold">
+      <text id="gear12" x="1610" y="274">12</text>
+      <text id="gear11" opacity="0" x="1610" y="274">11</text>
+    </g>
+  </g>
+</svg>

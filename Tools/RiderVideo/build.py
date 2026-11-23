@@ -84,22 +84,31 @@ def build(out, shots):
             card = Image.new("RGBA", SIZE, (0, 0, 0, 0))
             ImageDraw.Draw(card).rectangle((0, 843, 1919, 1079), fill=INK)
             text(card, (72, 875), title, 75)
-        elif name:
-            text(card, (100, 88), "VIRTUAL GEARS   /   STORYBOARD", 41, BLUE)
-            text(card, (100, 304), title, 104)
-            details = {
-                "shift.mp4": ("Real ride shot needed", "A gear change in Zwift, with the V5 and chain in view."),
-                "connect.mp4": ("Setup shot needed", "Show the phone next to the trainer as it connects."),
-                "pair.mp4": ("Pairing shot needed", "Show the Zwift trainer selection, then Start Shifting."),
-            }
-            label, note = details[name]
-            text(card, (102, 644), label, 50, BLUE)
-            text(card, (102, 726), note, 51, bold=False)
-            if i == 1:
-                screen = Image.open(DOCS / "screenshots/zwift-riding.png").convert("RGB")
-                screen.thumbnail((350, 770), Image.Resampling.LANCZOS)
-                card.paste(screen, (1490, 100))
-                text(card, (1665, 910), "APP VIEW / SIMULATOR", 27, BLUE, anchor="mm")
+        elif i == 1:
+            text(card, (96, 82), "VIRTUAL GEARS   /   ILLUSTRATED RIDE", 44, BLUE)
+            text(card, (96, 200), title, 126)
+            text(card, (100, 395), "An easier gear for the climb.", 65, bold=False)
+            text(card, (100, 815), "Keep your KICKR V5.", 81)
+            text(card, (100, 920), "Your chain stays put.", 56, BLUE, bold=False)
+            ride = (Path(__file__).with_name("ride.svg")).read_text()
+            clips.append(f'<div id="illustration" class="clip" style="z-index:2" data-start="{t}" '
+                         f'data-duration="{length}" data-track-index="2">{ride}</div>')
+        elif i == 2:
+            text(card, (96, 94), "01   /   ON YOUR iPHONE OR iPAD", 45, BLUE)
+            text(card, (96, 285), title, 90)
+            text(card, (98, 496), "Open Virtual Gears and choose", 63, bold=False)
+            text(card, (98, 575), "the Zwift shifting option.", 63, bold=False)
+            with Image.open(DOCS / "screenshots/zwift-riding.png") as screen:
+                screen.thumbnail((430, 835), Image.Resampling.LANCZOS)
+                card.paste(screen, (1510 - screen.width // 2, 66))
+            text(card, (1510, 961), "App screen from simulator", 40, BLUE, anchor="mm")
+        elif i == 3:
+            text(card, (96, 94), "02   /   ON YOUR ZWIFT DEVICE", 45, BLUE)
+            text(card, (96, 250), title, 119)
+            text(card, (98, 438), "Choose Virtual Gears as the trainer.", 78, bold=False)
+            ImageDraw.Draw(card).line((100, 625, 1818, 625), fill="#396180", width=3)
+            text(card, (96, 705), "BACK IN VIRTUAL GEARS", 45, BLUE)
+            text(card, (96, 810), "Tap Start Shifting. Then ride.", 88)
         else:
             card = brand_card(SIZE)
             text(card, (125, 920), "On the App Store for iPhone and iPad", 55, BLUE)
@@ -109,7 +118,7 @@ def build(out, shots):
         cues.append(f"{stamp(t)} --> {stamp(t + length)}\n{caption}\n")
         t += length
     (out / "index.html").write_text(f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
-<title>Virtual Gears channel {'edit' if shots else 'storyboard'}</title>
+<title>Virtual Gears channel {'ride' if shots else 'illustrated ride'}</title>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
 <style>*{{margin:0}}body{{background:{NAVY}}}#ride,.clip{{width:1920px;height:1080px}}
 #ride{{position:relative;overflow:hidden}}.clip{{position:absolute;inset:0}}</style></head>
@@ -117,14 +126,27 @@ def build(out, shots):
 {chr(10).join(clips)}</main>
 <script>window.__timelines = window.__timelines || {{}};
 const edit = gsap.timeline({{paused:true}});
+{'' if shots else RIDE_MOTION}
 edit.fromTo("#card4", {{opacity:0}}, {{opacity:1, duration:0.25, immediateRender:false}}, 21);
 edit.to({{}}, {{duration:0.01}}, {t} - 0.01);
 window.__timelines["ride"] = edit;</script></body></html>""")
     (out / "captions.vtt").write_text("\n".join(cues))
     (out / "youtube.txt").write_text(
         f"Virtual shifting in Zwift on a Wahoo KICKR V5 | Virtual Gears\n\n"
-        f"Shift in Zwift on the KICKR V5 you already own. Here's how to connect your trainer and make the first shift.\n\n"
+        f"Shift in Zwift on the KICKR V5 you already own. "
+        + ("See how to make your first shift." if shots else
+           "An illustrated climb and a look at the Virtual Gears app show how it works.")
+        + f"\n\n"
         f"Get Virtual Gears: {STORE}\nFirst ride: {GUIDE}\n")
+
+
+# The route marker follows the two straight sections of the illustrated elevation profile.
+RIDE_MOTION = """
+edit.to("#marker", {x:430, duration:2.5, ease:"none"}, 0);
+edit.to("#marker", {x:990, y:-235, duration:3.5, ease:"none"}, 2.5);
+edit.set("#gear12", {opacity:0}, 2.5);
+edit.set("#gear11", {opacity:1}, 2.5);
+"""
 
 
 if __name__ == "__main__":
