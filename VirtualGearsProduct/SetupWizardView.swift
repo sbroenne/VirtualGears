@@ -96,7 +96,7 @@ private struct WizardBikeSetupStep: View {
                 .foregroundStyle(.secondary)
 
                 if store.configuration.shiftingMode == .zwiftCompatible {
-                    Text("Your riding app chooses the gears. Prefer buttons on this device? Choose Shift in Virtual Gears on the start screen.")
+                    Text("Riding in an app without virtual shifting? Choose Shift in Virtual Gears on the start screen.")
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                 } else {

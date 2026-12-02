@@ -18,10 +18,10 @@ STORE = "https://apps.apple.com/app/virtual-gears/id6798974307"
 GUIDE = "https://sbroenne.github.io/VirtualGears/first-ride/"
 # Length, headline, caption, trimmed physical shot (none for the end card).
 SCENES = [
-    (6, "Shift in Zwift.", "Pick an easier gear for the climb. Your chain stays put.", "shift.mp4"),
-    (7, "Connect your KICKR V5.", "Open Virtual Gears on your iPhone or iPad. Connect the trainer and choose Zwift shifting.", "connect.mp4"),
+    (6, "Add Zwift virtual shifting.", "Add Zwift virtual shifting to your older Wahoo KICKR. Tested on the KICKR V5.", "shift.mp4"),
+    (7, "Keep your cassette.", "A Zwift Cog and Click are optional. Use the on-screen buttons or your existing cassette.", "connect.mp4"),
     (8, "Pair in Zwift.", "On the device running Zwift, pair Virtual Gears as the trainer. Tap Start Shifting in Virtual Gears.", "pair.mp4"),
-    (5, "Keep your KICKR V5.", "Get Virtual Gears on the App Store. The first-ride guide is in the description.", None),
+    (5, "Add shifting to more apps.", "Add virtual shifting to riding apps that don't offer it themselves.", None),
 ]
 
 
@@ -35,22 +35,41 @@ def brand_card(size):
     im = Image.new("RGB", size, NAVY)
     scale = w / 1280
     left = int(w * .065)
-    text(im, (left, h * .20), "VIRTUAL GEARS", int(40 * scale), BLUE)
-    text(im, (left, h * .38), "Shift in Zwift.", int(100 * scale))
-    text(im, (left, h * .62), "Keep your KICKR V5.", int(90 * scale))
+    text(im, (left, h * .12), "VIRTUAL GEARS", int(31 * scale), BLUE)
+    text(im, (left, h * .28), "Add Zwift virtual shifting", int(48 * scale))
+    text(im, (left, h * .42), "to your older Wahoo KICKR.", int(48 * scale))
+    text(im, (left, h * .61), "And add virtual shifting to riding apps that don't offer it themselves.",
+         int(27 * scale), bold=False)
+    text(im, (left, h * .78), "Use a Zwift Cog and Click, or keep the cassette you already have.",
+         int(24 * scale), BLUE, bold=False)
     return im
 
 
 def brand_art():
     brand_card((1280, 480)).save(DOCS / "banner.png")
-    # Keep the two native app captures; update the headline inside the existing gutter.
     path = DOCS / "app-store/next/creative/header.png"
     im = Image.open(path).convert("RGB")
     ImageDraw.Draw(im).rectangle((940, 220, 2880, 1420), fill=NAVY)
-    for y, line, size, color in [(495, "VIRTUAL GEARS", 65, BLUE),
-                                 (775, "Shift in Zwift.", 181, WHITE),
-                                 (1020, "Keep your KICKR V5.", 154, WHITE)]:
-        text(im, (1920, y), line, size, color, anchor="mm")
+    # Keep the simulator screens current while preserving the approved creative layout.
+    screen_frame = (105, 427, 1101, 2592)
+    panels = [
+        (DOCS / "app-store/next/iphone-medium/01-zwift.png", (235, 165, 840, 1481)),
+        (DOCS / "app-store/next/iphone-medium/02-buttons.png", (2923, 165, 3528, 1481)),
+    ]
+    for source, (left, top, right, bottom) in panels:
+        with Image.open(source) as screenshot:
+            screen = screenshot.crop(screen_frame).convert("RGB")
+            screen = screen.resize((right - left, bottom - top), Image.Resampling.LANCZOS)
+        im.paste(screen, (left, top))
+    for y, line, size, color, bold in [
+        (410, "VIRTUAL GEARS", 65, BLUE, True),
+        (610, "Add Zwift virtual shifting", 118, WHITE, True),
+        (755, "to your older Wahoo KICKR.", 118, WHITE, True),
+        (940, "And add virtual shifting to riding apps", 58, WHITE, False),
+        (1015, "that don't offer it themselves.", 58, WHITE, False),
+        (1120, "Use a Zwift Cog and Click, or keep the cassette you already have.", 47, BLUE, False),
+    ]:
+        text(im, (1920, y), line, size, color, bold=bold, anchor="mm")
     im.save(path)
 
 
@@ -88,7 +107,7 @@ def build(out, shots):
             text(card, (96, 82), "VIRTUAL GEARS   /   ILLUSTRATED RIDE", 44, BLUE)
             text(card, (96, 200), title, 126)
             text(card, (100, 395), "An easier gear for the climb.", 65, bold=False)
-            text(card, (100, 815), "Keep your KICKR V5.", 81)
+            text(card, (100, 815), "Tested on the KICKR V5.", 72)
             text(card, (100, 920), "Your chain stays put.", 56, BLUE, bold=False)
             ride = (Path(__file__).with_name("ride.svg")).read_text()
             clips.append(f'<div id="illustration" class="clip" style="z-index:2" data-start="{t}" '
@@ -97,7 +116,7 @@ def build(out, shots):
             text(card, (96, 94), "01   /   ON YOUR iPHONE OR iPAD", 45, BLUE)
             text(card, (96, 285), title, 90)
             text(card, (98, 496), "Open Virtual Gears and choose", 63, bold=False)
-            text(card, (98, 575), "the Zwift shifting option.", 63, bold=False)
+            text(card, (98, 575), "Shift in Zwift.", 63, bold=False)
             with Image.open(DOCS / "screenshots/zwift-riding.png") as screen:
                 screen.thumbnail((430, 835), Image.Resampling.LANCZOS)
                 card.paste(screen, (1510 - screen.width // 2, 66))
@@ -125,28 +144,21 @@ def build(out, shots):
 <body><main id="ride" data-composition-id="ride" data-start="0" data-duration="{t}" data-width="1920" data-height="1080">
 {chr(10).join(clips)}</main>
 <script>window.__timelines = window.__timelines || {{}};
+{'' if shots else Path(__file__).with_name("ride-motion.js").read_text()}
 const edit = gsap.timeline({{paused:true}});
-{'' if shots else RIDE_MOTION}
+{'' if shots else 'animateRide(edit, 6, 2.5);'}
 edit.fromTo("#card4", {{opacity:0}}, {{opacity:1, duration:0.25, immediateRender:false}}, 21);
 edit.to({{}}, {{duration:0.01}}, {t} - 0.01);
 window.__timelines["ride"] = edit;</script></body></html>""")
     (out / "captions.vtt").write_text("\n".join(cues))
     (out / "youtube.txt").write_text(
-        f"Virtual shifting in Zwift on a Wahoo KICKR V5 | Virtual Gears\n\n"
-        f"Shift in Zwift on the KICKR V5 you already own. "
+        f"Virtual shifting for older Wahoo KICKR trainers | Virtual Gears\n\n"
+        f"Add Zwift virtual shifting to your older Wahoo KICKR. "
         + ("See how to make your first shift." if shots else
-           "An illustrated climb and a look at the Virtual Gears app show how it works.")
+           "Add virtual shifting to riding apps that don't offer it themselves. "
+           "Use a Zwift Cog and Click, or keep the cassette you already have.")
         + f"\n\n"
         f"Get Virtual Gears: {STORE}\nFirst ride: {GUIDE}\n")
-
-
-# The route marker follows the two straight sections of the illustrated elevation profile.
-RIDE_MOTION = """
-edit.to("#marker", {x:430, duration:2.5, ease:"none"}, 0);
-edit.to("#marker", {x:990, y:-235, duration:3.5, ease:"none"}, 2.5);
-edit.set("#gear12", {opacity:0}, 2.5);
-edit.set("#gear11", {opacity:1}, 2.5);
-"""
 
 
 if __name__ == "__main__":

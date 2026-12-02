@@ -8,11 +8,11 @@ description: Choose where you change gear and see your gear number. Your riding 
 
 ## Choose who controls the gears
 
-**Want the gear number in Zwift?** Choose **Shift in Zwift or an app that implements the Zwift protocol**. Use Zwift's shift controls. Zwift shows your gear number; Virtual Gears shows the gear ratio your trainer applied.
+**Want the gear number in Zwift?** Choose **Shift in Zwift**. Use Zwift's shift controls. Zwift shows your gear number; Virtual Gears shows the gear ratio your trainer applied. Other riding apps can control shifting in this mode only if they support Zwift virtual shifting.
 
 <span id="independent-gear-ladders"></span><span id="where-the-gears-sit"></span>
 
-**Want your outdoor bike's gearing, or riding in an app such as FulGaz?** Choose **Shift in Virtual Gears**. Tap **Easier** or **Harder** and read the gear number in Virtual Gears. Use the standard 24 gears or [choose your own gear steps](first-ride.md#choosing-your-gears).
+**Want to add virtual shifting to an app that doesn't offer its own?** Choose **Shift in Virtual Gears**. Tap **Easier** or **Harder** and read the gear number in Virtual Gears. Use the standard 24 gears or [choose your own gear steps](first-ride.md#choosing-your-gears).
 
 Your riding app controls the hills in both modes. To switch modes, tap **Stop Shifting**, change your choice, then reconnect your riding app and tap **Start Shifting**.
 
@@ -24,4 +24,4 @@ Your riding app controls the hills in both modes. To switch modes, tap **Stop Sh
 
 <span id="the-gear-your-bike-is-parked-in"></span><span id="app-controlled-ratios"></span><span id="when-the-riding-app-has-its-own-idea"></span><span id="shifting-waits-for-the-trainer"></span>
 
-[Set up your first ride](first-ride.md) · [See which riding apps work](requirements.md#which-riding-apps-work) · [How the trainer applies a shift](https://github.com/sbroenne/VirtualGears/blob/main/DEVELOPMENT.md)
+[Set up your first ride](first-ride.md) · [See which riding apps have been tested](requirements.md#which-riding-apps-have-been-tested) · [How the trainer applies a shift](https://github.com/sbroenne/VirtualGears/blob/main/DEVELOPMENT.md)

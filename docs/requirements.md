@@ -1,10 +1,10 @@
 ---
-title: Compatible trainers and riding apps for Virtual Gears
-description: See which Wahoo KICKR models work with Virtual Gears and which riding apps have been tested, including Zwift, FulGaz, RealVelo and MyWhoosh.
+title: KICKR models and riding apps for Virtual Gears
+description: See which Wahoo KICKR models and riding apps have been tested with Virtual Gears, including Zwift, FulGaz, RealVelo and MyWhoosh.
 ---
-# Will Virtual Gears work with my setup?
+# Which KICKR models and riding apps work?
 
-**Yes, if you ride a Wahoo KICKR V5 in Zwift.** Run Virtual Gears on an iPhone or iPad with iOS or iPadOS 17 or later, and run Zwift on a separate device. For other setups, check your trainer and riding app below.
+Add Zwift virtual shifting to your older Wahoo KICKR, and add virtual shifting to riding apps that don't offer it themselves. The Wahoo KICKR V5 is physically tested. Other direct-drive KICKR models are expected to work, but have not been verified model by model. Run Virtual Gears on an iPhone or iPad with iOS or iPadOS 17 or later, and your riding app on a separate device.
 
 <span id="what-you-need"></span>
 <span id="if-your-kickr-is-not-the-v5"></span>
@@ -23,9 +23,9 @@ description: See which Wahoo KICKR models work with Virtual Gears and which ridi
 
 If your trainer already shifts directly in Zwift and that's all you want to do, you don't need Virtual Gears.
 
-## Which riding apps work
+## Which riding apps have been tested
 
-These combinations have been tested on the KICKR V5. Windows and macOS refer to the device running the riding app.
+These combinations have been tested on the KICKR V5. Windows and macOS refer to the device running the riding app. To add shifting in an app that has no virtual shifting of its own, choose **Shift in Virtual Gears**. The app only needs to connect to a Bluetooth smart trainer; it does not need its own shifting feature.
 
 | Your riding app | Where you shift and see your gear |
 |---|---|
@@ -34,7 +34,7 @@ These combinations have been tested on the KICKR V5. Windows and macOS refer to 
 | **FulGaz** on macOS or Windows | In Virtual Gears |
 | **MyWhoosh** on Windows | In Virtual Gears |
 
-**App not listed?** If it supports Bluetooth smart trainers (FTMS), shifting in Virtual Gears may work, but hasn’t been verified. For gears *inside* the riding app, that app must support the Zwift trainer protocol. Neither mode supports fixed-power ERG workouts.
+For gears inside a riding app, that app must support Zwift virtual shifting. Other apps that connect to Bluetooth smart trainers (FTMS) are expected to work with **Shift in Virtual Gears**, but haven't been verified. Neither mode supports fixed-power ERG workouts.
 
 <span id="your-first-ride"></span>
 <span id="what-name-to-look-for"></span>

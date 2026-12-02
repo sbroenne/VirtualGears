@@ -1,7 +1,7 @@
 site_name: Virtual Gears
 site_description: >-
-  Shift in Zwift on your Wahoo KICKR V5 without replacing your trainer.
-  Check your model, set up your first ride or try the demo.
+  Add Zwift virtual shifting to your older Wahoo KICKR, and add virtual
+  shifting to riding apps that don't offer it themselves.
 site_url: https://sbroenne.github.io/VirtualGears/
 repo_url: https://github.com/sbroenne/VirtualGears
 repo_name: sbroenne/VirtualGears
@@ -46,7 +46,7 @@ theme:
 nav:
   - Home: index.md
   - Try Demo: demo.md
-  - Compatible trainers and apps: requirements.md
+  - KICKR models and riding apps: requirements.md
   - Your first ride: first-ride.md
   - Where to shift: how-it-works.md
   - Accessibility: accessibility.md

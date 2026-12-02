@@ -179,7 +179,6 @@ final class VirtualGearsUITests: XCTestCase {
 
         launch("-shotZwiftRide")
         assertVisible("ride.appRatio")
-        XCTAssertTrue(app.staticTexts["Ratio set by your riding app"].exists)
         XCTAssertFalse(app.buttons["Easier"].exists)
         XCTAssertFalse(app.descendants(matching: .any)["status.click"].exists)
         capture(.zwiftRatio)
@@ -200,7 +199,7 @@ final class VirtualGearsUITests: XCTestCase {
         capture(.zwiftSettings)
         app.buttons["settings.shiftingMode"].tap()
         assertVisibleElement(app.buttons["Shift in Virtual Gears"])
-        assertVisibleElement(app.buttons["Shift in Zwift or an app that implements the Zwift protocol"])
+        assertVisibleElement(app.buttons["Shift in Zwift"])
         assertJourneyCoverage()
     }
 
@@ -235,7 +234,7 @@ final class VirtualGearsUITests: XCTestCase {
     func testModeChoicesCanBeReadAndSelectedAtLargestTextSize() {
         launch("-shotZwiftReady", extraArguments: ["-shotLargestText"])
         for (key, label) in [
-            ("zwiftCompatible", "Shift in Zwift or an app that implements the Zwift protocol"),
+            ("zwiftCompatible", "Shift in Zwift"),
             ("independent", "Shift in Virtual Gears"),
         ] {
             let row = app.buttons["startup.mode.\(key)"]
@@ -602,7 +601,7 @@ final class VirtualGearsUITests: XCTestCase {
             app.navigationBars["Set up Virtual Gears"].waitForExistence(timeout: 2)
         )
         assertVisibleElement(app.descendants(matching: .any).matching(
-            NSPredicate(format: "label CONTAINS %@", "Your riding app chooses the gears")
+            NSPredicate(format: "label CONTAINS %@", "Riding in an app without virtual shifting?")
         ).firstMatch)
         XCTAssertFalse(app.buttons["Set up later"].exists)
         app.buttons["wizard.useBikeSetup"].tap()

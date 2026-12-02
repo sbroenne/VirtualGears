@@ -1,24 +1,70 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="img" aria-label="Illustrated route: downshift from gear 12 to 11 at the foot of the climb">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
   <defs>
-    <linearGradient id="slope" x2="0" y2="1" gradientUnits="objectBoundingBox">
-      <stop stop-color="#377ca0"/><stop offset="1" stop-color="#162f4a"/>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#132f4d"/><stop offset="1" stop-color="#081b31"/>
+    </linearGradient>
+    <linearGradient id="mountain" x2="0" y2="1">
+      <stop stop-color="#28506e"/><stop offset="1" stop-color="#102941"/>
+    </linearGradient>
+    <linearGradient id="ascent" x2="0" y2="1">
+      <stop stop-color="#7bd6ff"/><stop offset="1" stop-color="#2589bf"/>
     </linearGradient>
   </defs>
-  <path d="M780 720l260-145 100 51 160-111 112 48 253-216 155 94v290H780z" fill="#213e57"/>
-  <path d="M660 756h535l560-235 65-9v255H660z" fill="url(#slope)"/>
-  <path d="M660 756h535l560-235 65-9" fill="none" stroke="#77c8ff" stroke-width="9" stroke-linecap="round"/>
-  <g transform="translate(765 756)">
-    <g id="marker">
-      <circle r="30" fill="#102540" stroke="#fff" stroke-width="5"/>
-      <circle r="14" fill="#ffd16b"/>
-    </g>
+  <path fill="url(#sky)" d="M0 0h1920v1080H0z"/>
+  <circle cx="1580" cy="210" r="118" fill="#204866" opacity=".34"/>
+  <circle cx="1580" cy="210" r="72" fill="#78d8f6" opacity=".4"/>
+  <path fill="#18354e" d="M650 770 890 525l150 162 188-238 202 209 206-241 284 349v314H650z"/>
+  <path fill="url(#mountain)" d="m980 796 254-368 197 248 178-228 311 348v284H980z"/>
+  <path fill="#162e45" d="M0 1000h600l1320-396v476H0z"/>
+  <path fill="#10263a" d="M0 1040h600l1320-396v436H0z"/>
+  <path d="M0 1020h600l1320-396" fill="none" stroke="#77c8ff" stroke-width="8" opacity=".72"/>
+  <path d="M0 1020h600l1320-396" fill="none" stroke="#eaf9ff" stroke-width="3"
+        stroke-dasharray="3 33" stroke-linecap="round" opacity=".84"/>
+  <g id="speed" fill="none" stroke="#a8e7ff" stroke-linecap="round" opacity=".46">
+    <path d="M1020 318h205" stroke-width="7"/>
+    <path d="M1150 364h285" stroke-width="5"/>
+    <path d="M910 405h190" stroke-width="4"/>
   </g>
-  <g font-family="Helvetica Neue, sans-serif" text-anchor="middle">
-    <rect x="1435" y="95" width="350" height="210" rx="35" fill="#193653"/>
-    <text x="1610" y="158" fill="#a6dfff" font-size="46" font-weight="bold">GEAR</text>
-    <g fill="white" font-size="120" font-weight="bold">
-      <text id="gear12" x="1610" y="274">12</text>
-      <text id="gear11" opacity="0" x="1610" y="274">11</text>
+  <g id="cyclist" transform="translate(1010 802) rotate(-16.7)">
+    <g transform="translate(0 0)">
+      <circle r="94" fill="#0b1c2b" stroke="#d9edfa" stroke-width="8"/>
+      <g id="rear-spokes" fill="none" stroke="#83a6bf" stroke-width="3">
+        <path d="M0-87V87M-87 0h174M-61-61 61 61M61-61-61 61"/>
+      </g>
+      <circle r="8" fill="#d9edfa"/>
     </g>
+    <g transform="translate(360 0)">
+      <circle r="94" fill="#0b1c2b" stroke="#d9edfa" stroke-width="8"/>
+      <g id="front-spokes" fill="none" stroke="#83a6bf" stroke-width="3">
+        <path d="M0-87V87M-87 0h174M-61-61 61 61M61-61-61 61"/>
+      </g>
+      <circle r="8" fill="#d9edfa"/>
+    </g>
+    <path id="back-leg" d="M116 -165 L176 -98 L165 -67" fill="none" stroke="#8baec1" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/>
+    <g fill="none" stroke="#7bd6ff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M0 0 L125 -145 L165 -25 Z M125 -145 L275 -145 L165 -25 M275 -145 L360 0"/>
+      <path d="M125 -145 L120 -165 M102 -165 H137 M275 -145 L268 -169 H291 Q311 -169 310 -151"/>
+    </g>
+    <path d="M0 -12 L165 -55 A30 30 0 0 1 165 5 L0 12 A12 12 0 0 1 0 -12 Z" fill="none" stroke="#ffd681" stroke-width="4"/>
+    <circle cx="165" cy="-25" r="30" fill="none" stroke="#ffd681" stroke-width="5"/>
+    <circle cx="0" cy="0" r="12" fill="none" stroke="#ffd681" stroke-width="4"/>
+    <path id="crank-arms" d="M165 -25 L207 -25 M165 -25 L123 -25" fill="none" stroke="#ffd681" stroke-width="8" stroke-linecap="round"/>
+    <path id="front-leg" d="M116 -165 L190 -90 L207 -25" fill="none" stroke="#f4fbff" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+    <path id="back-foot" d="M123 -25 h22" fill="none" stroke="#ffd681" stroke-width="8" stroke-linecap="round"/>
+    <path id="front-foot" d="M207 -25 h22" fill="none" stroke="#ffd681" stroke-width="8" stroke-linecap="round"/>
+    <path d="M116 -165 L148 -205 L190 -229" fill="none" stroke="#7bd6ff" stroke-width="27" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M190 -229 L225 -196 L273 -170" fill="none" stroke="#f4fbff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M190 -229 L199 -249" fill="none" stroke="#ffd681" stroke-width="14" stroke-linecap="round"/>
+    <circle cx="204" cy="-265" r="22" fill="#ffd681"/>
+    <path d="M181 -270 Q200 -293 226 -273" fill="none" stroke="#7bd6ff" stroke-width="10" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(1550 352)">
+    <rect width="260" height="152" rx="26" fill="#102840" stroke="#5d88a6" stroke-width="3"/>
+    <text x="130" y="46" text-anchor="middle" fill="#a8e7ff" font-family="sans-serif"
+      font-size="28" font-weight="700" letter-spacing="1">VIRTUAL GEAR</text>
+    <text id="gear12" x="130" y="126" text-anchor="middle" fill="#fff"
+      font-family="sans-serif" font-size="88" font-weight="700">12</text>
+    <text id="gear11" x="130" y="126" text-anchor="middle" fill="#fff"
+      font-family="sans-serif" font-size="88" font-weight="700" opacity="0">11</text>
   </g>
 </svg>

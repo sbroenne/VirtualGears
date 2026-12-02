@@ -7,16 +7,16 @@ public enum ShiftingMode: String, Codable, CaseIterable, Sendable {
     public var name: String {
         switch self {
         case .independent: "Shift in Virtual Gears"
-        case .zwiftCompatible: "Shift in Zwift or an app that implements the Zwift protocol"
+        case .zwiftCompatible: "Shift in Zwift"
         }
     }
 
     public var explanation: String {
         switch self {
         case .independent:
-            "Tap Easier or Harder here, or pair an original Zwift Click here for handlebar buttons."
+            "Add virtual shifting to apps without their own. Tap Easier or Harder here, or pair an original Zwift Click."
         case .zwiftCompatible:
-            "Shift and see your gear in your riding app. If you use a Click, pair it there."
+            "Use Zwift's controls and see your gear there. Other apps can shift in this mode only if they support Zwift virtual shifting."
         }
     }
 

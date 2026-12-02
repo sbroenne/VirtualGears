@@ -1,14 +1,18 @@
 <p align="center">
-  <img src="docs/banner.png" alt="Virtual Gears: Shift in Zwift. Keep your KICKR V5.">
+  <img src="docs/banner.png" alt="Add Zwift virtual shifting to your older Wahoo KICKR, and add virtual shifting to riding apps that don't offer it themselves. Use a Zwift Cog and Click, or keep the cassette you already have.">
 </p>
 
 # Virtual Gears
 
-Change gear in Zwift and feel the difference at the pedals on your **Wahoo KICKR V5**. Run Virtual Gears on your iPhone or iPad and Zwift on a separate device.
+Add Zwift virtual shifting to your older Wahoo KICKR.
+And add virtual shifting to riding apps that don't offer it themselves.
+Use a Zwift Cog and Click, or keep the cassette you already have.
 
-**[Download on the App Store](https://apps.apple.com/app/virtual-gears/id6798974307)** · [Set up your first ride](docs/first-ride.md) · [See compatible trainers and apps](docs/requirements.md)
+The Wahoo KICKR V5 is physically tested; other direct-drive KICKR models are expected to work but have not been verified model by model. The Cog and Click are optional: keep your cassette and use the on-screen buttons.
 
-Ride in another app? [Shift in Virtual Gears](docs/how-it-works.md#choose-who-controls-the-gears) and use the gear steps of your outdoor bike. To try the controls before connecting a trainer, [start with Demo](docs/demo.md).
+**[Download on the App Store](https://apps.apple.com/app/virtual-gears/id6798974307)** · [Set up your first ride](docs/first-ride.md) · [See tested KICKR models and riding apps](docs/requirements.md)
+
+To add virtual shifting in an app without its own, choose [Shift in Virtual Gears](docs/how-it-works.md#choose-who-controls-the-gears). To try the controls before connecting a trainer, [start with Demo](docs/demo.md).
 
 ## Independent project
 

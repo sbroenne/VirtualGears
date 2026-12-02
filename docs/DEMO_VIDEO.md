@@ -1,6 +1,6 @@
 # App Review recording for version 1.0
 
-Apple received the physical-iPhone recording on 8 November 2026. This page preserves the recording instructions and reply for that review. It is not a new recording request for 1.0.1. For the separate public YouTube video, see the [illustrated ride](../Tools/RiderVideo/README.md).
+Apple received the physical-iPhone recording on 8 November 2026. This page preserves the recording instructions and reply for that review. It is not a new recording request for 1.0.1. For the separate, narrated YouTube video and verified App Store QR code, see the [rider video guide](../Tools/RiderVideo/README.md).
 
 The first submission of 1.0 (build 5) was rejected on 14 August 2026 under
 **Guideline 2.1 — Information Needed**, and the first thing App Review asked for

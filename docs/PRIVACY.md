@@ -18,7 +18,7 @@ again each ride:
 
 - Which trainer you last used, so it can reconnect on its own.
 - Which gears you chose.
-- Whether you shift in Virtual Gears or in Zwift or another app that implements the Zwift protocol.
+- Whether Virtual Gears or the riding app controls the gears.
 - Which optional shift controller or Headwind fan it should reconnect to.
 
 These stay on your iPhone or iPad. Deleting the app deletes them.
@@ -42,7 +42,7 @@ equipment or gears saved for real rides.
 
 The app asks for Bluetooth permission because that is how it works: it connects to
 your trainer, optional shift buttons and optional fan, and it appears as a trainer
-to the app you ride with on your computer. When Zwift or another compatible app controls shifting, your riding app sends trainer commands and gear
+to the app you ride with on your computer. When Zwift controls shifting, your riding app sends trainer commands and gear
 ratios to Virtual Gears, which reports the confirmed ratio and live readings
 back locally.
 

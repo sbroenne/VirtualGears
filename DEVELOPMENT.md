@@ -45,7 +45,7 @@ a button press, it was saved, connected automatically and appeared in the app.
 ### Two shifting modes
 
 New installs start in `.zwiftCompatible`. An explicit stored mode wins. Older saved setups without a mode, unreadable configuration records, and equipment or recovery settings without a configuration use `.independent`. A pre-update install that never saved any app state cannot be distinguished from a fresh install. Demo stays independent and never writes real setup.
-Shift with Zwift or a compatible app publishes an additional trainer service with notify
+Shift in Zwift publishes an additional trainer service with notify
 (`0002`), write (`0003`) and indicate (`0004`) characteristics under
 `00000001-19CA-4651-86E5-FA29DCDD09D1`. This UUID is also advertised in the
 Zwift option, alongside FTMS and Cycling Power, so a scanner can identify the
@@ -74,10 +74,10 @@ both modes: FTMS Set Target Power returns "op code not supported", and a Zwift
 power target is ignored and logged (a command carrying only a power target is
 rejected).
 The Click stays disconnected here; its saved identity is retained for
-Shift with Virtual Gears. The mode and physical gear cannot be changed on the live
+Shift in Virtual Gears. The mode and physical gear cannot be changed on the live
 Zwift-compatible ride screen.
 
-### RealVelo hardware check for Shift with Zwift or a compatible app
+### Zwift-style shifting test in RealVelo
 
 Existing RealVelo FTMS evidence is for Shift with Virtual Gears only.
 The new mode was accepted after this physical check:
@@ -85,7 +85,7 @@ The new mode was accepted after this physical check:
 1. Install this branch's signed development build on the connected iPhone 17 Pro.
 2. Cover Shift with Virtual Gears regressions with the core and simulator tests;
    retain the existing physical evidence rather than repeat the hardware test.
-3. Choose Shift with Zwift or a compatible app on the start screen and confirm its parked-gear advice.
+3. Choose Shift in Zwift on the start screen and confirm its parked-gear advice.
 4. In RealVelo, reconnect Virtual Gears as the trainer and pair the Click there.
 5. Confirm RealVelo offers virtual shifting and shifting is visible after Start.
 6. Disconnect and reconnect the trainer in RealVelo; confirm virtual shifting

@@ -1341,7 +1341,10 @@ struct ShiftingView: View {
                 .frame(maxWidth: 1_100, maxHeight: .infinity)
                 .frame(maxWidth: .infinity)
             }
-            .navigationTitle(configuration.drivetrainName)
+            .navigationTitle(
+                configuration.shiftingMode == .zwiftCompatible
+                    ? "Zwift" : configuration.drivetrainName
+            )
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 // Stopping is deliberate and still asks for confirmation. It
@@ -1562,35 +1565,61 @@ struct ShiftingView: View {
 
     private var appRatioControls: some View {
         ScrollView {
-            VStack(spacing: 20) {
+            VStack(spacing: 24) {
                 if showsRideStatus { rideStatus }
-                Text(ShiftingMode.zwiftCompatible.name)
-                    .font(.title2.bold())
-                    .multilineTextAlignment(.center)
-                if let ratio = coordinator.confirmedAppRatio {
-                    Text(ratio, format: .number.precision(.fractionLength(2)))
-                        .font(.system(size: 88, weight: .black, design: .rounded).monospacedDigit())
-                        .minimumScaleFactor(0.5)
-                        .lineLimit(1)
-                        .accessibilityLabel("Confirmed gear ratio")
-                        .accessibilityValue(ratio.formatted(.number.precision(.fractionLength(2))))
-                        .accessibilityIdentifier("ride.appRatio")
-                    Text("Ratio set by your riding app")
-                        .font(.headline)
-                } else {
-                    Text("Waiting for a gear ratio from your riding app")
-                        .font(.title3.weight(.semibold))
-                        .accessibilityIdentifier("ride.appRatioWaiting")
-                }
-                Text("Shift in your riding app. If you use a Click, pair it there.")
-                    .font(.body)
-                    .foregroundStyle(.secondary)
+                appRatioReadout
             }
             .multilineTextAlignment(.center)
-            .padding(24)
+            .padding(.horizontal, 24)
+            .padding(.vertical, 28)
             .frame(maxWidth: .infinity)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+
+    @ViewBuilder
+    private var appRatioReadout: some View {
+        if let ratio = coordinator.confirmedAppRatio {
+            VStack(spacing: 14) {
+                Text("Gear ratio")
+                    .font(.title2.weight(.semibold))
+                    .foregroundStyle(.secondary)
+                Text(ratio, format: .number.precision(.fractionLength(2)))
+                    .font(.system(size: 128, weight: .bold, design: .rounded))
+                    .monospacedDigit()
+                    .minimumScaleFactor(0.5)
+                    .lineLimit(1)
+                    .accessibilityLabel("Confirmed gear ratio")
+                    .accessibilityValue(
+                        ratio.formatted(.number.precision(.fractionLength(2)))
+                    )
+                    .accessibilityIdentifier("ride.appRatio")
+            }
+            .padding(.horizontal, 24)
+            .padding(.vertical, 40)
+            .frame(maxWidth: 560)
+            .background(
+                Color(.secondarySystemGroupedBackground),
+                in: RoundedRectangle(cornerRadius: 28, style: .continuous)
+            )
+            .accessibilityElement(children: .contain)
+        } else {
+            VStack(spacing: 18) {
+                ProgressView()
+                    .controlSize(.large)
+                Text("Waiting for a gear ratio from your riding app")
+                    .font(.title3.weight(.semibold))
+                    .frame(maxWidth: 320)
+                    .accessibilityIdentifier("ride.appRatioWaiting")
+            }
+            .padding(.horizontal, 24)
+            .padding(.vertical, 40)
+            .frame(maxWidth: 560)
+            .background(
+                Color(.secondarySystemGroupedBackground),
+                in: RoundedRectangle(cornerRadius: 28, style: .continuous)
+            )
+        }
     }
 
     private func landscapeControls(_ geometry: GeometryProxy) -> some View {
@@ -1734,8 +1763,9 @@ struct ShiftingView: View {
         _ item: EquipmentItem,
         expands: Bool = false
     ) -> some View {
-        HStack(spacing: 5) {
+        HStack(spacing: 8) {
             Image(systemName: item.state.symbol)
+                .font(.title.weight(.bold))
                 .foregroundStyle(item.state.tint)
                 .accessibilityIdentifier("status.\(item.id).icon")
             Text(
@@ -1746,9 +1776,9 @@ struct ShiftingView: View {
                 .minimumScaleFactor(0.75)
                 .accessibilityIdentifier("status.\(item.id).label")
         }
-        .font(.footnote.weight(.medium))
+        .font(.headline.weight(.semibold))
         .foregroundStyle(.secondary)
-        .padding(.vertical, expands ? 4 : 0)
+        .padding(.vertical, expands ? 6 : 4)
         .frame(maxWidth: expands ? .infinity : nil)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("\(item.title), \(item.detail)")

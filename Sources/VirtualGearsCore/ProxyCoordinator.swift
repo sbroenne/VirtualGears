@@ -523,7 +523,7 @@ public final class ProxyCoordinator {
         if let confirmedAppRatio {
             peripheral.sendZwiftResponse(.ratio(UInt32((confirmedAppRatio * 10_000).rounded())))
         }
-        log("Shift with Zwift or a compatible app started; gears are controlled by the riding app")
+        log("Shift in Zwift started; gears are controlled by the riding app")
     }
 
     private func applyAppRatio(_ ratio: Double, shiftingID id: UUID) async throws {

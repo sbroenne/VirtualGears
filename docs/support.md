@@ -22,10 +22,13 @@ sign in with a free GitHub account.
 Most problems have a known answer already:
 
 - **Zwift's gears have no effect.** Check that Zwift is paired to **Virtual
-  Gears** as the trainer, not directly to the KICKR. Choose Zwift mode on the
+  Gears** as the trainer, not directly to the KICKR. Choose **Shift in Zwift** on the
   Virtual Gears start screen, reconnect in Zwift if you changed modes, then
   tap **Start Shifting** in Virtual Gears. See [the mode names for your
   version](first-ride.md).
+- **My riding app has no virtual shifting.** Choose **Shift in Virtual Gears**.
+  Pair Virtual Gears as the trainer, then use the on-screen **Easier** and
+  **Harder** buttons. Your riding app still controls the hills.
 - **My optional Zwift Click won't shift.** Pair it with the app that handles
   your gears: use Zwift's controller settings in Zwift mode, or connect the
   original Click in Virtual Gears if **Shift in Virtual Gears** is selected.
@@ -75,7 +78,7 @@ This is a spare-time project, so there is no guaranteed response time. Bugs that
 affect safety or make the app unusable come first. Questions in the open often
 get answered by other riders before I get there.
 
-[See compatible trainers and apps](requirements.md) · [Try Demo](demo.md) · [Safety](safety.md) · [Privacy](PRIVACY.md)
+[See tested KICKR models and riding apps](requirements.md) · [Try Demo](demo.md) · [Safety](safety.md) · [Privacy](PRIVACY.md)
 
   [qa]: https://github.com/sbroenne/VirtualGears/discussions/categories/q-a
   [issues]: https://github.com/sbroenne/VirtualGears/issues/new/choose
