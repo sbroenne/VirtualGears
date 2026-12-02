@@ -1,3 +1,7 @@
+---
+title: Virtual Gears privacy policy
+description: See which setup choices stay on your device and which live readings pass to your riding app over local Bluetooth. No accounts or analytics.
+---
 # Privacy Policy for Virtual Gears
 
 Last updated: 7 November 2026
@@ -14,7 +18,7 @@ again each ride:
 
 - Which trainer you last used, so it can reconnect on its own.
 - Which gears you chose.
-- Whether Shift with Virtual Gears or Shift with Zwift or a compatible app is selected.
+- Whether Virtual Gears or the riding app controls the gears.
 - Which optional shift controller or Headwind fan it should reconnect to.
 
 These stay on your iPhone or iPad. Deleting the app deletes them.
@@ -38,10 +42,9 @@ equipment or gears saved for real rides.
 
 The app asks for Bluetooth permission because that is how it works: it connects to
 your trainer, optional shift buttons and optional fan, and it appears as a trainer
-to the app you ride with on your computer. Bluetooth is used only for that. iOS
-In Shift with Zwift or a compatible app, your riding app sends trainer commands and gear
+to the app you ride with on your computer. When Zwift controls shifting, your riding app sends trainer commands and gear
 ratios to Virtual Gears, which reports the confirmed ratio and live readings
-back locally. Pair the Click with the riding app in this mode.
+back locally.
 
 Diagnostic messages can include requested trainer settings, gear ratios and
 command failures. They are not a recording of measured power, speed or cadence,

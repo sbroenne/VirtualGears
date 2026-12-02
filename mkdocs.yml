@@ -1,7 +1,7 @@
 site_name: Virtual Gears
 site_description: >-
-  Virtual gears for a smart trainer. An iPhone and iPad app that sits between your
-  riding app and a Wahoo KICKR V5 and gives you gears the trainer does not have.
+  Add Zwift virtual shifting to your older Wahoo KICKR, and add virtual
+  shifting to riding apps that don't offer it themselves.
 site_url: https://sbroenne.github.io/VirtualGears/
 repo_url: https://github.com/sbroenne/VirtualGears
 repo_name: sbroenne/VirtualGears
@@ -9,15 +9,13 @@ copyright: Copyright &copy; 2026 Stefan Broenner. All rights reserved.
 
 docs_dir: docs
 
-# These are notes for whoever builds and ships the app, not for riders, so they
-# stay in the repository rather than going up on the website. The trace log is
-# raw evidence and would only confuse a visitor.
+# Publish rider guides and their images, not release materials or diagnostic captures.
 exclude_docs: |
   APP_STORE.md
   DEMO_VIDEO.md
+  app-store/**
   requirements.txt
-  zwift-click-button-trace.log
-  kickr-wheel-size-sweep.log
+  *.log
 
 theme:
   name: material
@@ -47,9 +45,10 @@ theme:
 
 nav:
   - Home: index.md
-  - See it working: demo.md
-  - What you need: requirements.md
-  - Shifting modes and gearing: how-it-works.md
+  - Try Demo: demo.md
+  - KICKR models and riding apps: requirements.md
+  - Your first ride: first-ride.md
+  - Where to shift: how-it-works.md
   - Accessibility: accessibility.md
   - Safety: safety.md
   - Privacy: PRIVACY.md

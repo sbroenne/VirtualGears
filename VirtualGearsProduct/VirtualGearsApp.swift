@@ -15,8 +15,13 @@ struct VirtualGearsApp: App {
     init() {
         let defaults: UserDefaults
 #if DEBUG
-        defaults = ScreenshotFixture.current == nil
-            ? .standard : ScreenshotFixture.makeDefaults()
+        if let suite = ProcessInfo.processInfo.environment["VG_LAUNCH_TEST_SUITE"],
+           suite.hasPrefix("VirtualGears.LaunchTest.") {
+            defaults = UserDefaults(suiteName: suite)!
+        } else {
+            defaults = ScreenshotFixture.current == nil
+                ? .standard : ScreenshotFixture.makeDefaults()
+        }
 #else
         defaults = .standard
 #endif
@@ -31,7 +36,7 @@ struct VirtualGearsApp: App {
         _coordinator = State(initialValue: ProxyCoordinator(
             kickr: kickr,
             click: click,
-            peripheral: FTMSPeripheral(),
+            peripheral: FTMSPeripheral(shiftingMode: configurationStore.configuration.shiftingMode),
             screen: DeviceScreenWake(),
             defaults: defaults,
             configuration: configurationStore.configuration
@@ -226,7 +231,7 @@ private struct ScreenshotFixtureView: View {
                 }
             case .setupWizard, .setupWizardAccessibility:
                 NavigationStack {
-                    SetupWizardView(store: store, onFinish: {})
+                    SetupWizardView(store: store, onTryDemo: {}, onFinish: {})
                 }
             case .gears, .realGears:
                 NavigationStack {
@@ -241,7 +246,8 @@ private struct ScreenshotFixtureView: View {
             }
         }
         .dynamicTypeSize(
-            scenario == .rideAccessibility
+            ProcessInfo.processInfo.arguments.contains("-shotLargestText")
+                || scenario == .rideAccessibility
                 || scenario == .setupWizardAccessibility
                 || scenario == .settingsAccessibility
                 ? .accessibility5 : .large
@@ -258,10 +264,9 @@ private struct ScreenshotFixtureView: View {
 
     private func stage() {
         guard scenario != .demo else { return }
-        var configuration = AppConfiguration()
-        if [.zwiftReady, .zwiftRide, .zwiftWaiting, .zwiftSettings].contains(scenario) {
-            configuration.shiftingMode = .zwiftCompatible
-        }
+        let usesZwift = [.zwiftReady, .zwiftRide, .zwiftWaiting, .zwiftSettings,
+                         .setupWizard, .setupWizardAccessibility].contains(scenario)
+        var configuration = AppConfiguration(shiftingMode: usesZwift ? .zwiftCompatible : .independent)
         configuration.parkInSuggestion()
         // Every fixture here represents a rider who has already been through
         // setup once, not a first launch — so the guide should not pop up

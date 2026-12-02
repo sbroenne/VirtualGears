@@ -193,7 +193,7 @@ public extension AppConfiguration {
     /// The app keeps this value in memory only. These stable identifiers exist
     /// solely so ordinary configuration descriptions can be reused.
     static var demo: Self {
-        var configuration = Self()
+        var configuration = Self(shiftingMode: .independent)
         configuration.rememberKickr(
             named: "Simulated trainer",
             id: UUID(uuidString: "D3000000-0000-0000-0000-000000000001")!

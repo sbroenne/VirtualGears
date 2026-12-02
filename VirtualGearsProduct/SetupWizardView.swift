@@ -7,6 +7,7 @@ import VirtualGearsCore
 struct SetupWizardView: View {
     @Bindable var store: ConfigurationStore
     var onFinish: () -> Void
+    let onTryDemo: () -> Void
 
     @State private var step: WizardStep = .bike
     @State private var chainringTeeth: [Int]
@@ -17,8 +18,9 @@ struct SetupWizardView: View {
         case bike, parkedGear
     }
 
-    init(store: ConfigurationStore, onFinish: @escaping () -> Void) {
+    init(store: ConfigurationStore, onTryDemo: @escaping () -> Void, onFinish: @escaping () -> Void) {
         self.store = store
+        self.onTryDemo = onTryDemo
         self.onFinish = onFinish
         let physical = store.configuration.physical
         _chainringTeeth = State(initialValue: physical.chainringTeeth)
@@ -46,6 +48,12 @@ struct SetupWizardView: View {
         }
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
+            if step == .bike {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button("Try Demo", action: onTryDemo)
+                        .accessibilityHint("Try on-screen shifting without setting up a trainer")
+                }
+            }
             if step == .parkedGear {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Back") { step = .bike }
@@ -87,10 +95,16 @@ private struct WizardBikeSetupStep: View {
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
 
-                LabeledContent("Virtual gears", value: "Standard 24")
-                Text("Choose other virtual gears later in Settings.")
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                if store.configuration.shiftingMode == .zwiftCompatible {
+                    Text("Riding in an app without virtual shifting? Choose Shift in Virtual Gears on the start screen.")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                } else {
+                    LabeledContent("Virtual gears", value: "Standard 24")
+                    Text("Choose other virtual gears later in Settings.")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                }
             } header: {
                 Text("Your bike")
             }
@@ -98,6 +112,7 @@ private struct WizardBikeSetupStep: View {
             Section {
                 ChoiceRow(
                     title: "Cassette",
+                    note: "Keep the cassette you already ride. You don’t need a Zwift Cog.",
                     selected: !isSingleSprocket
                 ) {
                     cogTeeth = cassetteCogs

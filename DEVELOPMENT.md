@@ -44,8 +44,8 @@ a button press, it was saved, connected automatically and appeared in the app.
 
 ### Two shifting modes
 
-`ShiftingMode` is persisted with Shift with Virtual Gears as the migration default.
-Shift with Zwift or a compatible app publishes an additional trainer service with notify
+New installs start in `.zwiftCompatible`. An explicit stored mode wins. Older saved setups without a mode, unreadable configuration records, and equipment or recovery settings without a configuration use `.independent`. A pre-update install that never saved any app state cannot be distinguished from a fresh install. Demo stays independent and never writes real setup.
+Shift in Zwift publishes an additional trainer service with notify
 (`0002`), write (`0003`) and indicate (`0004`) characteristics under
 `00000001-19CA-4651-86E5-FA29DCDD09D1`. This UUID is also advertised in the
 Zwift option, alongside FTMS and Cycling Power, so a scanner can identify the
@@ -74,10 +74,10 @@ both modes: FTMS Set Target Power returns "op code not supported", and a Zwift
 power target is ignored and logged (a command carrying only a power target is
 rejected).
 The Click stays disconnected here; its saved identity is retained for
-Shift with Virtual Gears. The mode and physical gear cannot be changed on the live
+Shift in Virtual Gears. The mode and physical gear cannot be changed on the live
 Zwift-compatible ride screen.
 
-### RealVelo hardware check for Shift with Zwift or a compatible app
+### Zwift-style shifting test in RealVelo
 
 Existing RealVelo FTMS evidence is for Shift with Virtual Gears only.
 The new mode was accepted after this physical check:
@@ -85,7 +85,7 @@ The new mode was accepted after this physical check:
 1. Install this branch's signed development build on the connected iPhone 17 Pro.
 2. Cover Shift with Virtual Gears regressions with the core and simulator tests;
    retain the existing physical evidence rather than repeat the hardware test.
-3. Choose Shift with Zwift or a compatible app on the start screen and confirm its parked-gear advice.
+3. Choose Shift in Zwift on the start screen and confirm its parked-gear advice.
 4. In RealVelo, reconnect Virtual Gears as the trainer and pair the Click there.
 5. Confirm RealVelo offers virtual shifting and shifting is visible after Start.
 6. Disconnect and reconnect the trainer in RealVelo; confirm virtual shifting
@@ -96,8 +96,7 @@ as Shift with Virtual Gears, which already has physical evidence. Pre-Start
 staging happens inside the app and is covered by core tests. These are not
 repeated on hardware.
 
-The results are recorded below. A separate Zwift app test must be recorded
-before making a Zwift-app compatibility claim.
+**Separate Zwift evidence:** the developer confirmed that virtual shifting in Zwift works on a physical KICKR V5. The Zwift host platform, controller, firmware and build were not recorded. Do not infer those details from the RealVelo run below.
 
 On 7 November 2026, the branch build was installed on an iPhone 17 Pro running
 iOS 27.2. The rider reported that RealVelo connected and offered virtual
@@ -175,16 +174,38 @@ xcodebuild test \
   -parallel-testing-enabled NO
 ```
 
-Run the same suite on the representative iPads used by CI:
+Normal CI runs the full suite only on the iPhone:
 
 ```bash
-for destination in 'iPad mini (A17 Pro)' 'iPad Pro 13-inch (M5)'; do
-  xcodebuild test \
-    -project VirtualGears.xcodeproj \
-    -scheme VirtualGears \
-    -destination "platform=iOS Simulator,name=$destination" \
-    -parallel-testing-enabled NO
-done
+xcodebuild test \
+  -project VirtualGears.xcodeproj \
+  -scheme VirtualGears \
+  -destination 'platform=iOS Simulator,name=iPhone 17 Pro' \
+  -parallel-testing-enabled NO
+```
+
+The app still supports iPad, but normal PR and `main` runs do not repeat the
+same behavior suite there. Enable the `run_ipad_ui` input when manually running
+the GitHub Actions workflow for a release or iPad-specific change. The compact
+iPad then runs the ready/ride/rotation check plus the dense setup and Settings
+journeys; the large iPad runs only the ready/ride/rotation check:
+
+```bash
+xcodebuild test \
+  -project VirtualGears.xcodeproj \
+  -scheme VirtualGears \
+  -destination 'platform=iOS Simulator,name=iPad mini (A17 Pro)' \
+  -parallel-testing-enabled NO \
+  -only-testing:VirtualGearsUITests/VirtualGearsUITests/testIPadReadyAndRideFlowsRemainUsableAcrossOrientations \
+  -only-testing:VirtualGearsUITests/VirtualGearsUITests/testUXCoverageSetupWizardStates \
+  -only-testing:VirtualGearsUITests/VirtualGearsUITests/testUXCoverageSettingsAndEquipmentStates
+
+xcodebuild test \
+  -project VirtualGears.xcodeproj \
+  -scheme VirtualGears \
+  -destination 'platform=iOS Simulator,name=iPad Pro 13-inch (M5)' \
+  -parallel-testing-enabled NO \
+  -only-testing:VirtualGearsUITests/VirtualGearsUITests/testIPadReadyAndRideFlowsRemainUsableAcrossOrientations
 ```
 
 Run the same suite on the folded iPhone Duo simulator (Xcode with the iOS 27.2
@@ -226,9 +247,11 @@ The matrix includes the setup guide, startup, ride, Settings, every equipment
 destination, virtual and physical gearing, Headwind and Demo Mode. It also
 includes Accessibility Dynamic Type for the wizard, Settings and ride;
 landscape ride and Headwind layouts; dark-mode ride and Headwind controls; and
-the dense wizard and Settings journeys on the smaller iPhone 17e. The full suite
-also runs on an iPad mini and 13-inch iPad, with iPad-specific ready/ride,
-sheet, landscape and upside-down assertions. Assertions
+the dense wizard and Settings journeys on the smaller iPhone 17e. CI runs the
+full behavior suite once on an iPhone. The iPad mini runs the dense setup and
+Settings journeys plus the iPad-specific ready/ride checks; the 13-inch iPad
+runs only the large-layout ready/ride, landscape and upside-down assertions.
+Assertions
 check the state-specific message and action, plus important layout and visual
 invariants. Whole-screen pixel comparisons are deliberately avoided; pixel
 sampling is used only when XCTest cannot expose a meaningful property such as
@@ -331,6 +354,15 @@ after the Click was woken, the startup screen found and selected the sole
 original Click automatically. Physical sole-device discovery is therefore
 validated.
 
+On 9 November 2026 a rider found the eight-second "Checking for others" wait
+pointless when only one Click is ever nearby. Click discovery, both at startup
+and in Settings, now connects the first Click as soon as it is seen; only
+several Clicks seen together still wait for the full window and the
+choose-or-identify flow. The KICKR and HEADWIND searches are unchanged. The start
+screen also lists the Click as "Looking…" or "Not set up" until one is saved,
+instead of hiding the row. Simulator UI tests pass; the faster connection has
+not yet been checked with the physical Click.
+
 The complete required Bluetooth gate was then checked manually on the same iPad
 Air with the physically validated KICKR V5 and original Zwift Click: KICKR
 discovery and connection, FTMS advertising to a riding app, Start Shifting,
@@ -393,7 +425,7 @@ tested range and a 4800 mm upper safety margin.
 A second run covered the easy end of the ladder, which the first did not reach:
 517.5, 525, 550, 575, 600, 625 and 647 mm. The trainer confirmed every one, in
 60 to 180 ms, resetting to 2070 mm between each and again at the end. The full
-output is in `docs/kickr-wheel-size-sweep.log`, and the run can be repeated with
+output is in the [archived sweep](https://github.com/sbroenne/VirtualGears/blob/58f665ee0cd5d72af5ce0f4cc3094f9a363db804/docs/kickr-wheel-size-sweep.log), and the run can be repeated with
 `Tools/KickrProbe/run.sh sweep`.
 
 Between the two runs, both ends of the 517.5–4735.1 mm span the 24 virtual gears
@@ -403,12 +435,12 @@ A third run closed a gap the first two left: `TrainerSafety` declared an
 operating range starting at 500 mm, but nothing below 517.5 mm had ever been
 sent to a trainer. Eight values from 500 mm to 517.5 mm in 2.5 mm steps were all
 confirmed, in 58 to 181 ms, with the reference reset between each and again at
-the end. The output is in `docs/kickr-wheel-size-sweep-low-end.log`.
+the end. See the [low-end sweep](https://github.com/sbroenne/VirtualGears/blob/58f665ee0cd5d72af5ce0f4cc3094f9a363db804/docs/kickr-wheel-size-sweep-low-end.log).
 
 Two further runs pushed the top to 5350 mm and then covered both ends at once,
 425 to 500 mm and 5350 to 5525 mm. Every value was confirmed. They are in
-`docs/kickr-wheel-size-sweep-fulgaz.log` and
-`docs/kickr-wheel-size-sweep-full-window.log`.
+the [FulGaz sweep](https://github.com/sbroenne/VirtualGears/blob/58f665ee0cd5d72af5ce0f4cc3094f9a363db804/docs/kickr-wheel-size-sweep-fulgaz.log) and
+the [full-window sweep](https://github.com/sbroenne/VirtualGears/blob/58f665ee0cd5d72af5ce0f4cc3094f9a363db804/docs/kickr-wheel-size-sweep-full-window.log).
 
 ### The range these runs were measuring did not exist
 
@@ -516,7 +548,7 @@ process. Run straight from a terminal, the terminal is judged, and it never
 declared that it wants Bluetooth, so the tool is killed the moment it asks.
 Output therefore goes to `/tmp/click-trace.log`, which the script tails.
 
-`docs/zwift-click-button-trace.log` is a recording made this way. What it shows:
+The [original Click button trace](https://github.com/sbroenne/VirtualGears/blob/58f665ee0cd5d72af5ce0f4cc3094f9a363db804/docs/zwift-click-button-trace.log) was recorded this way. What it shows:
 
 - This Click advertised only the generic name `Zwift Click`; a unique suffix is
   not guaranteed. Button state is available only after connection, not in the
@@ -691,7 +723,7 @@ that is implausible or that changes mid-ride, command bytes it does not
 recognise, and writes to characteristics that are not the control point.
 
 FulGaz was observed for five minutes across two rides. The full capture is in
-`docs/fulgaz-app-tap-run.log`. It starts a ride with the same four commands in
+the [FulGaz trace](https://github.com/sbroenne/VirtualGears/blob/58f665ee0cd5d72af5ce0f4cc3094f9a363db804/docs/fulgaz-app-tap-run.log). It starts a ride with the same four commands in
 the same order:
 
 ```
@@ -765,7 +797,7 @@ visible while a computer is still trying to connect.
 
 RealVelo was watched the same way on 2026-08-14, over a five-minute ride the
 rider stopped and restarted part-way through. The capture is in
-`docs/realvelo-app-tap-run.log`. It behaves nothing like FulGaz:
+the [RealVelo trace](https://github.com/sbroenne/VirtualGears/blob/58f665ee0cd5d72af5ce0f4cc3094f9a363db804/docs/realvelo-app-tap-run.log). It behaves nothing like FulGaz:
 
 ```
     1.7s  0x00 request control
@@ -778,7 +810,7 @@ That first run advertised as "AppTap" so the rider could tell it apart from the
 real thing, which is a deviation worth ruling out: a riding app may treat a
 trainer name it does not recognise differently. It was run again under the
 shipping name "Virtual Gears" and behaved identically, down to the order and the
-timing — `docs/realvelo-app-tap-run-shipping-name.log`:
+timing — see the [shipping-name capture](https://github.com/sbroenne/VirtualGears/blob/58f665ee0cd5d72af5ce0f4cc3094f9a363db804/docs/realvelo-app-tap-run-shipping-name.log):
 
 ```
     1.3s  0x00 request control
@@ -856,7 +888,7 @@ Keep ride logs out of the repository. Read the `Timeout detail` lines this way:
 
 Measured on a real KICKR V5 on 2026-08-14, because the answer decides whether
 Virtual Gears may keep passing resets through to the trainer while it is
-shifting. `docs/kickr-reset-test.log`:
+shifting. From the [KICKR reset test](https://github.com/sbroenne/VirtualGears/blob/58f665ee0cd5d72af5ce0f4cc3094f9a363db804/docs/kickr-reset-test.log):
 
 ```
 ./Tools/KickrProbe/run.sh reset-test
@@ -885,7 +917,7 @@ runs with the plug pulled in between:
 ./Tools/KickrProbe/run.sh read         # work out what it is using now
 ```
 
-Measured on 2026-08-14 in `docs/kickr-power-cut-read.log`: roughly 2967 mm
+Measured on 2026-08-14 in the [power-cut test](https://github.com/sbroenne/VirtualGears/blob/58f665ee0cd5d72af5ce0f4cc3094f9a363db804/docs/kickr-power-cut-read.log): roughly 2967 mm
 against the 3105 mm left behind, within a few percent and nowhere near the
 2096 mm default. **The odd wheel size survived the power cut.** So putting the
 wheel size back after a crash genuinely matters — nothing else will do it, and a
@@ -906,7 +938,7 @@ on an iPad, and once with the shipping app on the phone driving the real KICKR.
 Both showed **0 W and 0 rpm** in MyWhoosh. FulGaz and RealVelo both work, so
 this is specific to MyWhoosh.
 
-The tap capture is in `docs/mywhoosh-app-tap-run.log`. What MyWhoosh did:
+See the [MyWhoosh capture](https://github.com/sbroenne/VirtualGears/blob/58f665ee0cd5d72af5ce0f4cc3094f9a363db804/docs/mywhoosh-app-tap-run.log). What MyWhoosh did:
 
 - subscribed to all three channels — bike data, control point and status
 - sent `0x00 request control` at 0.4 s
@@ -953,7 +985,7 @@ cannot publish its own 0x1800 service to override it. A riding app that reads
 that instead of the advertised local name will always show the phone.
 
 There is no code fix. The ride screen now names both possibilities while
-waiting to be found, and `docs/requirements.md` explains it. A rider who
+waiting to be found, and `docs/first-ride.md` explains it. A rider who
 minds can rename the phone in Settings.
 
 Note that macOS keeps 0x1800 to itself, so the tool cannot read 0x2A00

@@ -1,13 +1,13 @@
-# Recording the demo video
+# App Review recording for version 1.0
 
-Apple asked for this recording. It is not optional.
+Apple received the physical-iPhone recording on 8 November 2026. This page preserves the recording instructions and reply for that review. It is not a new recording request for 1.0.1. For the separate, narrated YouTube video and verified App Store QR code, see the [rider video guide](../Tools/RiderVideo/README.md).
 
 The first submission of 1.0 (build 5) was rejected on 14 August 2026 under
 **Guideline 2.1 — Information Needed**, and the first thing App Review asked for
 was "a screen recording captured on a physical device, running the latest
 operating system, demonstrating the app's functionality". Demo Mode lets a
 reviewer navigate the product without a trainer, but it did not spare us the
-recording. Nothing can be resubmitted until this exists.
+recording.
 
 Aim for **two minutes**. Longer and the reviewer stops watching.
 
@@ -35,10 +35,17 @@ Their wording, and what it means here:
 The remaining items in their list — account registration, purchases,
 user-generated content — do not exist in this app. There is nothing to film.
 
-The existing recording remains valid evidence for the physically tested iPhone
-path. The core connect/advertise/shift/stop flow was also repeated on a physical
-iPad Air running iPadOS 26.6.1 before build 19; that evidence is recorded in
-`DEVELOPMENT.md`. Simulator footage is not a substitute for that Bluetooth check.
+The App Review recording now exists: `virtual-gears-app-review.mp4`, about 22
+seconds, recorded on a physical iPhone with build 1.0 (20) and a voiceover added
+afterwards. It shows the launch from the Home screen, the Bluetooth prompt, bike
+setup, the KICKR and HEADWIND connecting, Start Shifting and gear changes
+confirmed by the trainer. It does not show Demo Mode or stopping, so the reply
+describes Demo Mode in words. It was sent to App Review, attached to the reply
+below, on 8 November 2026.
+
+The physical hardware checks recorded in `DEVELOPMENT.md` (iPhone, and the iPad
+Air on iPadOS 26.6.1 before build 19) are developer evidence, not footage Apple
+can watch. Simulator footage is not a substitute.
 
 ## Before you start
 
@@ -55,7 +62,7 @@ Also:
   to ride: the trainer confirms a gear change whether or not you are pedalling.
 - iPhone in Do Not Disturb, screen brightness up, battery over 50%.
 - If you have a Zwift Click, fit it and switch it on. The existing recording
-  sequence uses Shift with Virtual Gears with the Click connected to Virtual Gears.
+  sequence uses **Shift in Virtual Gears** with the Click connected to Virtual Gears. Select that mode first on the new build; the default on a fresh install is Zwift. The released 1.0 build calls the on-device option **Shift with Virtual Gears**.
   For a Zwift-compatible demonstration, pair it with the riding app instead,
   retain Start/Stop, and show the ratio confirmed by the KICKR. Capture that
   physical sequence on the trainer; Demo Mode cannot prove the app-controlled
@@ -91,7 +98,7 @@ No pedalling needed. The trainer acknowledges each gear either way.
 | 4 | Tap Harder four or five times, slowly enough that each number lands | "Shifting. Each gear resizes the trainer's wheel, and the trainer confirms it before the number changes." |
 | 5 | Tap Easier back down again | "And back down. My chain hasn't moved once." |
 | 6 | With a Zwift Click: shift with the handlebar buttons, then hold one down | "The same gears from a shifter on the handlebar. Holding it sweeps through them." |
-| 7 | Camera shot of the bike: the chain, unmoving, in one gear | "The chain stays where it is. No shifting noise, no wear." |
+| 7 | Camera shot of the bike: the chain running on one sprocket | "Feel the gear change without moving the chain to another sprocket." |
 | 8 | Stop shifting | "Stopping removes the virtual gear and restores the normal wheel size. The riding app stays connected." |
 
 ### Act 3 — how a reviewer tests it with no hardware
@@ -148,40 +155,66 @@ rejected submission → **Reply to App Review**. A link is second best; give the
 the file if it is under Apple's attachment limit, and the GitHub link as well so
 they have both.
 
-The seven answers App Review asked for are already saved in **App Review
-Information → Notes**, so the reply only has to point at them and carry the
-video:
+The reply answers all seven points in full, carries the video, and notes that the
+same answers are saved in **App Review Information → Notes**. This is the text
+that was sent on 8 November 2026:
 
-> Thank you. A screen recording made on a physical iPhone 17 Pro running iOS 26.6
-> is attached. It starts by launching the app from the Home screen, shows the
-> Bluetooth permission prompt, the app finding and connecting to a Wahoo KICKR V5
-> trainer on its own, gears being shifted on that trainer with each change
-> confirmed by the trainer before it appears on screen, and shifting being
-> stopped cleanly at the end, which returns the trainer's wheel size to where it
-> was.
+> Thank you. Here is the information you asked for.
 >
-> The recording then shows Demo Mode, which is how the app can be reviewed
-> without a trainer. Demo Mode is reached with the "Try Demo" button on the first
-> screen. It runs the shipping gear engine, the shipping command encoder and the
-> shipping response decoder, so the wheel sizes and command bytes it displays are
-> the real ones; only the Bluetooth radio is simulated, and the screen says so.
-> No hardware, account or sample file is needed to use it.
+> 1. SCREEN RECORDING
+> Attached: a screen recording made on a physical iPhone 17 Pro running iOS
+> 26.6, using build 1.0 (20). It begins by launching Virtual Gears from the Home
+> Screen, then shows the Bluetooth permission prompt, the bike setup, the app
+> finding and connecting to a Wahoo KICKR V5 trainer and a KICKR HEADWIND fan on
+> its own, tapping Start Shifting, and several gear changes on the real trainer.
+> Each gear appears on screen only after the trainer has confirmed it. Bluetooth
+> is the only permission the app ever requests. The app has no account
+> registration, login, account deletion, paid content, purchases, subscriptions
+> or user-generated content, so there are none of those flows to show.
 >
-> The app has no account registration, login, account deletion, paid content,
-> purchases, subscriptions or user-generated content, so there are none of those
-> flows to record. Bluetooth is the only permission it ever requests.
+> 2. DEVICES AND OPERATING SYSTEMS TESTED
+> Physical: iPhone 17 Pro with iOS 26.6, and iPad Air (iPad14,10) with iPadOS
+> 26.6.1. Simulator: iPad mini (A17 Pro), iPad Pro 13-inch (M5) and iPhone Duo.
+> Hardware: Wahoo KICKR V5 trainer, original Zwift Click, Wahoo KICKR HEADWIND.
+> Riding apps tested end to end: FulGaz on macOS and Windows, RealVelo and
+> MyWhoosh on Windows.
 >
-> Full answers to your points 2 to 7 are in the App Review Information Notes
-> field, which has been updated. In short: tested on iPhone 17 Pro with iOS 26.6,
-> against a Wahoo KICKR V5 trainer, an original Zwift Click and a Wahoo KICKR
-> HEADWIND, driven end to end by FulGaz on macOS and Windows, plus RealVelo and
-> MyWhoosh on Windows. The app
-> uses no external services and contains no networking code. It behaves
-> identically in every region. It is not a regulated industry and includes no
-> protected third-party material; it speaks the public Bluetooth SIG Fitness
-> Machine Service standard, and names hardware only to say what it works with.
+> 3. WHAT THE APP DOES AND FOR WHOM
+> Older Wahoo KICKR indoor bike trainers have no virtual shifting, and Wahoo has
+> said they will not get it. Virtual Gears adds gears. The iPhone or iPad sits
+> between the trainer and the rider's riding app: it passes the app's resistance
+> through to the trainer and applies the rider's chosen gear. Riders can shift
+> with big on-screen buttons or a Zwift Click, or let Zwift or a compatible app
+> control the gears. Audience: indoor cyclists with such a trainer. Value: gears
+> without buying a new trainer.
 >
-> No hardware is needed to review the app: tap "Try Demo" on the first screen.
+> 4. HOW TO SET UP AND REACH THE MAIN FEATURES
+> No account, login, credentials or sample files are needed. No hardware is
+> needed to review the app: tap "Try Demo" on the first screen. Demo Mode shows
+> the real gear picker, gear ladder, shift buttons and settings, with the
+> trainer simulated and clearly labelled. With hardware: switch on the KICKR,
+> open the app, complete the bike setup, connect a riding app to "Virtual
+> Gears", then tap Start Shifting.
+>
+> 5. EXTERNAL SERVICES
+> None. The app contains no networking code. No servers, accounts, analytics,
+> ads, tracking, payment processors, data providers or AI services. Everything
+> happens on the device and over local Bluetooth.
+>
+> 6. REGIONAL DIFFERENCES
+> None. The app works identically in every region.
+>
+> 7. REGULATION AND THIRD-PARTY MATERIAL
+> Not a regulated industry; it is exercise-equipment control and makes no health
+> or medical claims. It uses the public Bluetooth SIG Fitness Machine Service
+> standard, which needs no license. Wahoo, KICKR, HEADWIND and Zwift are named
+> only to say what the app works with. The app is not affiliated with or
+> endorsed by them and contains none of their material.
+>
+> The same answers are saved in the Notes field of App Review Information for
+> future submissions.
 
-Attach build 1.0 (18), not the rejected 1.0 (5), to the version before
-resubmitting.
+Build 1.0 (20) is already attached to the version. After a reply alone,
+**Resubmit to App Review** stays greyed out; it only enables once something on
+the version is edited. For an information request, wait for App Review to
+answer the reply first.

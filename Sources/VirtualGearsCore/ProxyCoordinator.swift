@@ -33,8 +33,8 @@ public final class ProxyCoordinator {
     ///
     /// That is not because riding apps change the wheel size part-way through a
     /// ride. FulGaz was watched for five minutes and sent it only as part of
-    /// starting its ride, twice, never in between; the capture is
-    /// docs/fulgaz-app-tap-run.log. It is because a riding app sends it when
+    /// starting its ride, twice, never in between (see the FulGaz capture in
+    /// DEVELOPMENT.md). It is because a riding app sends it when
     /// *its* ride starts, and that need not line up with shifting: a rider who
     /// enables gears first and then starts a course gets a new wheel size with
     /// those gears already engaged.
@@ -523,7 +523,7 @@ public final class ProxyCoordinator {
         if let confirmedAppRatio {
             peripheral.sendZwiftResponse(.ratio(UInt32((confirmedAppRatio * 10_000).rounded())))
         }
-        log("Shift with Zwift or a compatible app started; gears are controlled by the riding app")
+        log("Shift in Zwift started; gears are controlled by the riding app")
     }
 
     private func applyAppRatio(_ ratio: Double, shiftingID id: UUID) async throws {

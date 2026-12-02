@@ -128,10 +128,15 @@ struct VirtualGearsHomeView: View {
         click.startScanning()
         guard await waitUntilScanning({ click.isScanning }) else { return }
         let generation = click.scanGeneration
-        do {
-            try await Task.sleep(for: DeviceDiscoveryPolicy.searchDuration)
-        } catch {
-            return
+        // Connect as soon as a Click turns up rather than waiting out the
+        // window; several arriving together are still left for the rider.
+        let deadline = ContinuousClock.now + DeviceDiscoveryPolicy.searchDuration
+        while click.candidates.isEmpty, ContinuousClock.now < deadline {
+            do {
+                try await Task.sleep(for: .milliseconds(250))
+            } catch {
+                return
+            }
         }
         guard !store.configuration.usesClick,
               store.configuration.shiftingMode == .independent,
@@ -179,6 +184,7 @@ struct VirtualGearsHomeView: View {
 /// only question ever asked is which trainer, only when that is genuinely
 /// unclear.
 struct StartupView: View {
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Bindable var store: ConfigurationStore
     @Bindable var kickr: KickrCentralService
     @Bindable var click: ClickCentralService
@@ -245,6 +251,10 @@ struct StartupView: View {
                 NavigationStack {
                     SetupWizardView(
                         store: store,
+                        onTryDemo: {
+                            showsSetupWizard = false
+                            onTryDemo()
+                        },
                         onFinish: { showsSetupWizard = false }
                     )
                 }
@@ -408,7 +418,7 @@ struct StartupView: View {
 
     private var shiftingModeSelection: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("How you shift")
+            Text("Where do you want to shift?")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
             VStack(spacing: 0) {
@@ -421,11 +431,14 @@ struct StartupView: View {
                             VStack(alignment: .leading, spacing: 4) {
                                 Text(mode.name)
                                     .font(.headline)
-                                Text(mode.explanation)
-                                    .font(.subheadline)
-                                    .foregroundStyle(.secondary)
+                                if !dynamicTypeSize.isAccessibilitySize {
+                                    Text(mode.explanation)
+                                        .font(.subheadline)
+                                        .foregroundStyle(.secondary)
+                                }
                             }
                             .multilineTextAlignment(.leading)
+                            .fixedSize(horizontal: false, vertical: true)
                             Spacer(minLength: 8)
                             Image(systemName: selected ? "checkmark.circle.fill" : "circle")
                         }
@@ -437,9 +450,19 @@ struct StartupView: View {
                     .buttonStyle(.plain)
                     .foregroundStyle(.primary)
                     .accessibilityIdentifier("startup.mode.\(mode.rawValue)")
+                    .accessibilityLabel(mode.name)
                     .accessibilityAddTraits(selected ? [.isSelected] : [])
                     .accessibilityHint(mode.explanation)
-                    if mode == .independent {
+                    if dynamicTypeSize.isAccessibilitySize {
+                        Text(mode.explanation)
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .padding(.horizontal, 16)
+                            .padding(.bottom, 12)
+                            .accessibilityHidden(true) // Already the button's hint.
+                    }
+                    if mode != ShiftingMode.allCases.last {
                         Divider().padding(.horizontal, 16)
                     }
                 }
@@ -459,7 +482,7 @@ struct StartupView: View {
             Text("Ready to shift")
                 .font(.title3.weight(.semibold))
             if store.configuration.shiftingMode == .zwiftCompatible {
-                Text("Connect your Click to your riding app. Tap Start Shifting here to enable its gears.")
+                Text("Connect to Virtual Gears as a trainer in your riding app. Tap Start Shifting here, then shift in that app.")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
@@ -490,6 +513,18 @@ struct StartupView: View {
                         isReady: click.isReady,
                         isOptional: true
                     )
+                )
+            )
+        } else if store.configuration.shiftingMode == .independent {
+            // Without a saved Click the row still shows, so a rider can tell
+            // "being looked for" from "not set up".
+            let searching = click.isScanning || click.state.isConnectionInProgress
+            items.append(
+                ConnectionStatusItem(
+                    id: "click",
+                    name: "Zwift Click",
+                    detail: searching ? "Looking…" : "Not set up",
+                    state: .pending
                 )
             )
         }
@@ -1306,7 +1341,10 @@ struct ShiftingView: View {
                 .frame(maxWidth: 1_100, maxHeight: .infinity)
                 .frame(maxWidth: .infinity)
             }
-            .navigationTitle(configuration.drivetrainName)
+            .navigationTitle(
+                configuration.shiftingMode == .zwiftCompatible
+                    ? "Zwift" : configuration.drivetrainName
+            )
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 // Stopping is deliberate and still asks for confirmation. It
@@ -1527,35 +1565,61 @@ struct ShiftingView: View {
 
     private var appRatioControls: some View {
         ScrollView {
-            VStack(spacing: 20) {
+            VStack(spacing: 24) {
                 if showsRideStatus { rideStatus }
-                Text(ShiftingMode.zwiftCompatible.name)
-                    .font(.title2.bold())
-                    .multilineTextAlignment(.center)
-                if let ratio = coordinator.confirmedAppRatio {
-                    Text(ratio, format: .number.precision(.fractionLength(2)))
-                        .font(.system(size: 88, weight: .black, design: .rounded).monospacedDigit())
-                        .minimumScaleFactor(0.5)
-                        .lineLimit(1)
-                        .accessibilityLabel("Confirmed gear ratio")
-                        .accessibilityValue(ratio.formatted(.number.precision(.fractionLength(2))))
-                        .accessibilityIdentifier("ride.appRatio")
-                    Text("Ratio set by your riding app")
-                        .font(.headline)
-                } else {
-                    Text("Waiting for a gear ratio from your riding app")
-                        .font(.title3.weight(.semibold))
-                        .accessibilityIdentifier("ride.appRatioWaiting")
-                }
-                Text("Use your riding app to shift. Connect your Click there, not to Virtual Gears.")
-                    .font(.body)
-                    .foregroundStyle(.secondary)
+                appRatioReadout
             }
             .multilineTextAlignment(.center)
-            .padding(24)
+            .padding(.horizontal, 24)
+            .padding(.vertical, 28)
             .frame(maxWidth: .infinity)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+
+    @ViewBuilder
+    private var appRatioReadout: some View {
+        if let ratio = coordinator.confirmedAppRatio {
+            VStack(spacing: 14) {
+                Text("Gear ratio")
+                    .font(.title2.weight(.semibold))
+                    .foregroundStyle(.secondary)
+                Text(ratio, format: .number.precision(.fractionLength(2)))
+                    .font(.system(size: 128, weight: .bold, design: .rounded))
+                    .monospacedDigit()
+                    .minimumScaleFactor(0.5)
+                    .lineLimit(1)
+                    .accessibilityLabel("Confirmed gear ratio")
+                    .accessibilityValue(
+                        ratio.formatted(.number.precision(.fractionLength(2)))
+                    )
+                    .accessibilityIdentifier("ride.appRatio")
+            }
+            .padding(.horizontal, 24)
+            .padding(.vertical, 40)
+            .frame(maxWidth: 560)
+            .background(
+                Color(.secondarySystemGroupedBackground),
+                in: RoundedRectangle(cornerRadius: 28, style: .continuous)
+            )
+            .accessibilityElement(children: .contain)
+        } else {
+            VStack(spacing: 18) {
+                ProgressView()
+                    .controlSize(.large)
+                Text("Waiting for a gear ratio from your riding app")
+                    .font(.title3.weight(.semibold))
+                    .frame(maxWidth: 320)
+                    .accessibilityIdentifier("ride.appRatioWaiting")
+            }
+            .padding(.horizontal, 24)
+            .padding(.vertical, 40)
+            .frame(maxWidth: 560)
+            .background(
+                Color(.secondarySystemGroupedBackground),
+                in: RoundedRectangle(cornerRadius: 28, style: .continuous)
+            )
+        }
     }
 
     private func landscapeControls(_ geometry: GeometryProxy) -> some View {
@@ -1699,8 +1763,9 @@ struct ShiftingView: View {
         _ item: EquipmentItem,
         expands: Bool = false
     ) -> some View {
-        HStack(spacing: 5) {
+        HStack(spacing: 8) {
             Image(systemName: item.state.symbol)
+                .font(.title.weight(.bold))
                 .foregroundStyle(item.state.tint)
                 .accessibilityIdentifier("status.\(item.id).icon")
             Text(
@@ -1711,9 +1776,9 @@ struct ShiftingView: View {
                 .minimumScaleFactor(0.75)
                 .accessibilityIdentifier("status.\(item.id).label")
         }
-        .font(.footnote.weight(.medium))
+        .font(.headline.weight(.semibold))
         .foregroundStyle(.secondary)
-        .padding(.vertical, expands ? 4 : 0)
+        .padding(.vertical, expands ? 6 : 4)
         .frame(maxWidth: expands ? .infinity : nil)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("\(item.title), \(item.detail)")
@@ -2298,7 +2363,7 @@ private struct GearPositionRail: View {
         coordinator: ProxyCoordinator(
             kickr: kickr,
             click: click,
-            peripheral: FTMSPeripheral(),
+            peripheral: FTMSPeripheral(shiftingMode: .zwiftCompatible),
             screen: DeviceScreenWake()
         ),
         isDemoMode: .constant(false)

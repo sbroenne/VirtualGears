@@ -5,7 +5,6 @@ import VirtualGearsCore
 @MainActor
 @Observable
 final class ConfigurationStore {
-    private static let storageKey = "VirtualGears.appConfiguration"
     private let defaults: UserDefaults?
 
     var configuration: AppConfiguration {
@@ -14,14 +13,11 @@ final class ConfigurationStore {
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
-        let loaded: AppConfiguration
-        if let data = defaults.data(forKey: Self.storageKey),
-           let saved = try? JSONDecoder().decode(AppConfiguration.self, from: data) {
-            loaded = saved
-        } else {
-            loaded = AppConfiguration()
+        configuration = AppConfiguration.load(from: defaults)
+        if defaults.object(forKey: AppConfiguration.storageKey) == nil {
+            // Keep this choice even if discovery saves equipment before setup is finished.
+            save()
         }
-        configuration = loaded
     }
 
     /// An in-memory store for previews and Demo Mode. Changes are intentionally
@@ -203,6 +199,6 @@ final class ConfigurationStore {
     private func save() {
         guard let defaults else { return }
         guard let data = try? JSONEncoder().encode(configuration) else { return }
-        defaults.set(data, forKey: Self.storageKey)
+        defaults.set(data, forKey: AppConfiguration.storageKey)
     }
 }
