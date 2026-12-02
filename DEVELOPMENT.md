@@ -174,16 +174,38 @@ xcodebuild test \
   -parallel-testing-enabled NO
 ```
 
-Run the same suite on the representative iPads used by CI:
+Normal CI runs the full suite only on the iPhone:
 
 ```bash
-for destination in 'iPad mini (A17 Pro)' 'iPad Pro 13-inch (M5)'; do
-  xcodebuild test \
-    -project VirtualGears.xcodeproj \
-    -scheme VirtualGears \
-    -destination "platform=iOS Simulator,name=$destination" \
-    -parallel-testing-enabled NO
-done
+xcodebuild test \
+  -project VirtualGears.xcodeproj \
+  -scheme VirtualGears \
+  -destination 'platform=iOS Simulator,name=iPhone 17 Pro' \
+  -parallel-testing-enabled NO
+```
+
+The app still supports iPad, but normal PR and `main` runs do not repeat the
+same behavior suite there. Enable the `run_ipad_ui` input when manually running
+the GitHub Actions workflow for a release or iPad-specific change. The compact
+iPad then runs the ready/ride/rotation check plus the dense setup and Settings
+journeys; the large iPad runs only the ready/ride/rotation check:
+
+```bash
+xcodebuild test \
+  -project VirtualGears.xcodeproj \
+  -scheme VirtualGears \
+  -destination 'platform=iOS Simulator,name=iPad mini (A17 Pro)' \
+  -parallel-testing-enabled NO \
+  -only-testing:VirtualGearsUITests/VirtualGearsUITests/testIPadReadyAndRideFlowsRemainUsableAcrossOrientations \
+  -only-testing:VirtualGearsUITests/VirtualGearsUITests/testUXCoverageSetupWizardStates \
+  -only-testing:VirtualGearsUITests/VirtualGearsUITests/testUXCoverageSettingsAndEquipmentStates
+
+xcodebuild test \
+  -project VirtualGears.xcodeproj \
+  -scheme VirtualGears \
+  -destination 'platform=iOS Simulator,name=iPad Pro 13-inch (M5)' \
+  -parallel-testing-enabled NO \
+  -only-testing:VirtualGearsUITests/VirtualGearsUITests/testIPadReadyAndRideFlowsRemainUsableAcrossOrientations
 ```
 
 Run the same suite on the folded iPhone Duo simulator (Xcode with the iOS 27.2
@@ -225,9 +247,11 @@ The matrix includes the setup guide, startup, ride, Settings, every equipment
 destination, virtual and physical gearing, Headwind and Demo Mode. It also
 includes Accessibility Dynamic Type for the wizard, Settings and ride;
 landscape ride and Headwind layouts; dark-mode ride and Headwind controls; and
-the dense wizard and Settings journeys on the smaller iPhone 17e. The full suite
-also runs on an iPad mini and 13-inch iPad, with iPad-specific ready/ride,
-sheet, landscape and upside-down assertions. Assertions
+the dense wizard and Settings journeys on the smaller iPhone 17e. CI runs the
+full behavior suite once on an iPhone. The iPad mini runs the dense setup and
+Settings journeys plus the iPad-specific ready/ride checks; the 13-inch iPad
+runs only the large-layout ready/ride, landscape and upside-down assertions.
+Assertions
 check the state-specific message and action, plus important layout and visual
 invariants. Whole-screen pixel comparisons are deliberately avoided; pixel
 sampling is used only when XCTest cannot expose a meaningful property such as
