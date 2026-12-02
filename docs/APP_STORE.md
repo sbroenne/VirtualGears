@@ -6,18 +6,18 @@ Work top to bottom.
 !!! success "Version 1.0 is available on the App Store"
 
     The universal iPhone/iPad target, iPad screenshots and shared-device wording
-    are complete. Version 1.0.1 build 22, which adds KICKR timeout diagnostics
-    and a physical terrain stress probe, was uploaded on 24 November 2026 and
+    are complete. Version 1.0.1 build 23, containing the Zwift-first rider
+    messaging and redesigned ride screen, was uploaded on 2 December 2026 and
     entered App Store Connect processing. The prior build 20 is available to the
-    internal `Insiders` TestFlight group. The new build's group assignment still
+    internal `Insiders` TestFlight group. Build 23's group assignment still
     needs to be confirmed after processing. The version has not been submitted
     for App Review.
 
 The listing below is the repository's copy source for both shifting modes. The
-last recorded App Store Connect update was on 24 November 2026 for 1.0.1 (22); live
+last recorded App Store Connect update was on 2 December 2026 for 1.0.1 (23); live
 metadata must be checked and synchronized separately before the next submission.
-The RealVelo/KICKR hardware check of the Zwift-compatible path was reported
-complete before upload. Zwift itself has not been tested with this mode.
+The update changes presentation and documentation, not trainer or Bluetooth
+behavior, so the previously recorded physical iPad/KICKR gate remains applicable.
 
 This status is the repository snapshot from 24 November 2026. Live App Store
 Connect metadata has not been rechecked in this change.
@@ -282,6 +282,11 @@ Build 22 was archived and uploaded on 24 November 2026 as version 1.0.1.
 It is a diagnostic build for investigating intermittent RealVelo/KICKR command
 timeouts. The upload completed and entered processing. Group availability must
 be confirmed after processing.
+
+Build 23 was archived and uploaded on 2 December 2026 as version 1.0.1. It adds
+the Zwift-first positioning, simplified ride screen, refreshed rider assets and
+CI reduction. Apple accepted the upload and began processing it. Availability
+for the `Insiders` TestFlight group must be confirmed after processing.
 
 In Xcode:
 
