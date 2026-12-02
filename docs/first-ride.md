@@ -6,7 +6,7 @@ description: Connect your KICKR and riding app, choose who controls the gears an
 
 1. **Connect your KICKR.** Pedal to wake the trainer. Open Virtual Gears on your iPhone or iPad, allow Bluetooth and select your trainer if asked.
 2. **Set up your bike.** Tell Virtual Gears which chainrings and cassette or single sprocket you use. Move the chain to the recommended gear and confirm it. If you use a [custom wheel circumference](safety.md#if-you-set-a-custom-wheel-circumference), enter it before shifting.
-3. **Choose where to shift.** For gears in Zwift, select **Shift in Zwift**. To add virtual shifting in a riding app without its own, select **Shift in Virtual Gears** and use the **Easier** and **Harder** buttons here. Released version 1.0 labels the Zwift option **Shift with Virtual Gears**.
+3. **Choose where to shift.** For gears in Zwift, select **Shift in Zwift**. To add virtual shifting in a riding app without its own, select **Shift in Virtual Gears** and use the **Easier** and **Harder** buttons here. Released version 1.0 labels the Zwift option **Shift with Zwift or a compatible app**.
 4. **Pair your riding app.** On the separate device running Zwift or your other riding app, pair **Virtual Gears** as the trainer, not the KICKR itself. Some apps show the name of your iPhone or iPad instead.
 5. **Make your first shift.** Tap **Start Shifting** in Virtual Gears. If Zwift handles the gears, shift in Zwift and look there for your gear number. Otherwise, tap **Easier** or **Harder** in Virtual Gears. **Stop Shifting** restores the trainer's normal wheel size without ending the ride. Stop before changing modes, then reconnect your riding app.
 

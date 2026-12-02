@@ -104,13 +104,14 @@ def build(out, shots):
             ImageDraw.Draw(card).rectangle((0, 843, 1919, 1079), fill=INK)
             text(card, (72, 875), title, 75)
         elif i == 1:
+            card = Image.new("RGBA", SIZE, (0, 0, 0, 0))
             text(card, (96, 82), "VIRTUAL GEARS   /   ILLUSTRATED RIDE", 44, BLUE)
             text(card, (96, 200), title, 126)
             text(card, (100, 395), "An easier gear for the climb.", 65, bold=False)
             text(card, (100, 815), "Tested on the KICKR V5.", 72)
             text(card, (100, 920), "Your chain stays put.", 56, BLUE, bold=False)
             ride = (Path(__file__).with_name("ride.svg")).read_text()
-            clips.append(f'<div id="illustration" class="clip" style="z-index:2" data-start="{t}" '
+            clips.append(f'<div id="illustration" class="clip" style="z-index:0" data-start="{t}" '
                          f'data-duration="{length}" data-track-index="2">{ride}</div>')
         elif i == 2:
             text(card, (96, 94), "01   /   ON YOUR iPHONE OR iPAD", 45, BLUE)
@@ -132,7 +133,7 @@ def build(out, shots):
             card = brand_card(SIZE)
             text(card, (125, 920), "On the App Store for iPhone and iPad", 55, BLUE)
         card.save(out / "assets" / f"{i}.png")
-        clips.append(f'<img id="card{i}" class="clip" src="assets/{i}.png" alt="{html.escape(title)}" '
+        clips.append(f'<img id="card{i}" class="clip" style="z-index:1" src="assets/{i}.png" alt="{html.escape(title)}" '
                      f'data-start="{t}" data-duration="{length}" data-track-index="1">')
         cues.append(f"{stamp(t)} --> {stamp(t + length)}\n{caption}\n")
         t += length
