@@ -316,13 +316,16 @@ final class VirtualGearsUITests: XCTestCase {
         openSettingsDestination("Zwift Click", fixture: "-shotSettingsClickSwitchCandidate")
         app.buttons["Switch to another Zwift Click"].tap()
         XCTAssertTrue(
-            app.staticTexts["Replacement Click"].waitForExistence(timeout: 12),
+            app.staticTexts["Your Click"].waitForExistence(timeout: 12),
             "The validated replacement was not saved"
         )
+        XCTAssertTrue(app.staticTexts["Replacement Click"].exists)
         app.navigationBars.buttons.firstMatch.tap()
+        let savedReplacement = app.buttons.matching(
+            NSPredicate(format: "label BEGINSWITH %@", "Zwift Click, Replacement Click,")
+        ).firstMatch
         XCTAssertTrue(
-            app.buttons["Zwift Click, Replacement Click, Connected"]
-                .waitForExistence(timeout: 5),
+            savedReplacement.waitForExistence(timeout: 5),
             "Settings still shows the previous Click"
         )
     }

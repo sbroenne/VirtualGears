@@ -704,6 +704,14 @@ private struct ShiftingSetupView: View {
                 connectsFirstFound: true
             ) { candidate in
                 click.selectAndConnect(candidate.id)
+                // A staged or otherwise synchronous connection may become ready
+                // before SwiftUI observes a state transition. Persist that validated
+                // identity here; asynchronous real connections still save on `.ready`.
+                if click.state == .ready,
+                   let id = click.selectedID,
+                   let name = click.selectedName {
+                    store.configuration.rememberClick(named: name, id: id)
+                }
             }
 
         }
