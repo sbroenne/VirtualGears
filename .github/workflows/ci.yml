@@ -58,6 +58,26 @@ jobs:
             }
           }'
 
+  build:
+    name: App build
+    runs-on: macos-26
+    strategy:
+      fail-fast: false
+      matrix:
+        scheme: [VirtualGears]
+    steps:
+      - uses: actions/checkout@v7
+
+      # Built for the simulator so it needs no signing certificate, which
+      # keeps the build honest without putting a private key on a runner.
+      - name: Build ${{ matrix.scheme }}
+        run: |
+          xcodebuild build \
+            -project VirtualGears.xcodeproj \
+            -scheme "${{ matrix.scheme }}" \
+            -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO
+
   ui-tests:
     name: UI tests (iPhone 17 Pro)
     runs-on: macos-26
