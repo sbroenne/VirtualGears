@@ -2,13 +2,34 @@ import Foundation
 
 
 public struct AppConfiguration: Codable, Equatable {
-    public init() {}
+    public init(shiftingMode: ShiftingMode = .zwiftCompatible) {
+        self.shiftingMode = shiftingMode
+    }
+
+    public static let storageKey = "VirtualGears.appConfiguration"
+
+    /// Choose a first-launch mode only when there is no stored setup to restore.
+    public static func load(from defaults: UserDefaults) -> Self {
+        if let record = defaults.object(forKey: storageKey) {
+            if let data = record as? Data,
+               let saved = try? JSONDecoder().decode(Self.self, from: data) {
+                return saved
+            }
+            ProductLogger.record("Could not read saved setup; keeping on-device shifting.",
+                                 source: "Configuration", level: .warning)
+            return Self(shiftingMode: .independent)
+        }
+        let hasOlderSettings = defaults.dictionaryRepresentation().keys.contains {
+            $0.hasPrefix("VirtualGears.")
+        }
+        return hasOlderSettings ? Self(shiftingMode: .independent) : Self()
+    }
 
     public var kickrName = ""
     public var kickrUUID = ""
     public var clickName = ""
     public var clickUUID = ""
-    public var shiftingMode = ShiftingMode.independent
+    public var shiftingMode: ShiftingMode
     public var headwindName: String?
     public var headwindUUID: String?
     public var chainringID = DrivetrainCatalog.defaultChainringID
@@ -52,10 +73,11 @@ public struct AppConfiguration: Codable, Equatable {
         if let savedMode, let mode = ShiftingMode(rawValue: savedMode) {
             shiftingMode = mode
         } else {
+            // Saved setups from before the mode picker used independent shifting.
             shiftingMode = .independent
             if let savedMode {
                 ProductLogger.record(
-                    "Unknown shifting mode \(savedMode); using Shift with Virtual Gears",
+                    "Unknown shifting mode \(savedMode); using \(shiftingMode.name)",
                     source: "Configuration", level: .warning
                 )
             }

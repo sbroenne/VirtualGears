@@ -1,14 +1,10 @@
+---
+title: Accessible shifting with VoiceOver and larger text
+description: Learn where to shift with VoiceOver, how gear changes are announced and how to try the accessible ride controls before connecting a trainer.
+---
 # Accessibility
 
-Virtual Gears is designed so the ride can be controlled without having to see
-or precisely tap the screen. The on-screen controls remain available even when
-optional hardware is disconnected.
-
-The shift-button and adjustable-gear behavior below applies to **Shift with
-Virtual Gears**. In **Shift with Zwift or a compatible app**, the confirmed ratio is a labelled
-readout, not an adjustable control: shift using your riding app and its
-accessibility controls instead. Waiting for a ratio and connection states are
-expressed in text, and the readout scrolls to accommodate larger text.
+Choose **Shift in Virtual Gears** to change gears with VoiceOver or large on-screen buttons. If you shift in Zwift, use Zwift's accessibility controls instead. Virtual Gears reads out the confirmed ratio in that mode.
 
 Both mode choices are visible rows on the start screen. The selected mode
 has a checkmark and a spoken selected state; selection does not rely on colour.
@@ -26,10 +22,6 @@ say which direction they shift, and their hints explain that holding the
 button continues shifting. Equipment, connection problems, battery warnings
 and Bluetooth errors have spoken descriptions rather than relying only on
 icons or colour.
-
-Pressing the optional Zwift Click visibly presses the matching on-screen
-button. This visual acknowledgement is separate from the gear announcement
-and haptic, which occur only after the trainer confirms the shift.
 
 ## Display and motion
 
@@ -58,8 +50,9 @@ Try these settings with **Try Demo** before a real ride:
    the simulated gear readout.
 2. Choose an Accessibility text size in **Settings > Accessibility > Display &
    Text Size > Larger Text**, then rotate the device.
-3. Turn on **Reduce Motion** and **Differentiate Without Color** in **Settings
-   > Accessibility > Display & Text Size**.
+3. Turn on **Reduce Motion** in **Settings > Accessibility > Motion** and
+   **Differentiate Without Color** in **Settings > Accessibility > Display &
+   Text Size**.
 
 Demo Mode does not connect to Bluetooth equipment or control exercise
 equipment. It lets you check the interface, not the compatibility of a

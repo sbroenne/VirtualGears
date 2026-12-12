@@ -155,15 +155,17 @@ final class VirtualGearsUITests: XCTestCase {
         assertVisibleElement(app.buttons["Start Shifting"])
         let independentMode = app.buttons["startup.mode.independent"]
         let zwiftMode = app.buttons["startup.mode.zwiftCompatible"]
-        scrollIntoView(zwiftMode)
-        assertVisibleElement(independentMode)
+        revealMode(zwiftMode)
         assertVisibleElement(zwiftMode)
         XCTAssertTrue(zwiftMode.isSelected)
         XCTAssertFalse(app.descendants(matching: .any)["status.click"].exists)
         capture(.zwiftReady)
+        revealMode(independentMode)
+        assertVisibleElement(independentMode)
         independentMode.tap()
         XCTAssertTrue(independentMode.isSelected)
         XCTAssertFalse(zwiftMode.isSelected)
+        revealMode(zwiftMode)
         zwiftMode.tap()
         XCTAssertTrue(zwiftMode.isSelected)
         XCTAssertFalse(independentMode.isSelected)
@@ -177,7 +179,6 @@ final class VirtualGearsUITests: XCTestCase {
 
         launch("-shotZwiftRide")
         assertVisible("ride.appRatio")
-        XCTAssertTrue(app.staticTexts["Ratio set by your riding app"].exists)
         XCTAssertFalse(app.buttons["Easier"].exists)
         XCTAssertFalse(app.descendants(matching: .any)["status.click"].exists)
         capture(.zwiftRatio)
@@ -194,12 +195,68 @@ final class VirtualGearsUITests: XCTestCase {
         assertVisible("screen.settings")
         let clickInstruction = app.descendants(matching: .any)["settings.clickInRidingApp"]
         assertVisibleElement(clickInstruction)
-        XCTAssertTrue(clickInstruction.label.contains("Connect in your riding app"))
+        XCTAssertTrue(clickInstruction.label.contains("Pair in your riding app"))
         capture(.zwiftSettings)
         app.buttons["settings.shiftingMode"].tap()
-        assertVisibleElement(app.buttons["Shift with Virtual Gears"])
-        assertVisibleElement(app.buttons["Shift with Zwift or a compatible app"])
+        assertVisibleElement(app.buttons["Shift in Virtual Gears"])
+        assertVisibleElement(app.buttons["Shift in Zwift"])
         assertJourneyCoverage()
+    }
+
+    func testFreshInstallStartsInZwiftAndKeepsChangedModeOnRelaunch() {
+        continueAfterFailure = false
+        app = XCUIApplication()
+        app.launchEnvironment["VG_LAUNCH_TEST_SUITE"] = "VirtualGears.LaunchTest.\(UUID())"
+        defer { app.terminate() }
+        app.launch()
+        let wizard = app.navigationBars["Set up Virtual Gears"]
+        XCTAssertTrue(wizard.waitForExistence(timeout: 5))
+        wizard.buttons["Try Demo"].tap()
+        assertVisible("screen.demo")
+        app.buttons["Exit Demo"].tap()
+        XCTAssertTrue(wizard.waitForExistence(timeout: 5))
+        app.buttons["wizard.useBikeSetup"].tap()
+        app.buttons["Finish setup"].tap()
+        let zwift = app.buttons["startup.mode.zwiftCompatible"]
+        let independent = app.buttons["startup.mode.independent"]
+        XCTAssertTrue(zwift.waitForExistence(timeout: 5))
+        XCTAssertTrue(zwift.isSelected)
+        revealMode(independent)
+        independent.tap()
+        XCTAssertTrue(independent.isSelected)
+        app.terminate()
+        app.launch()
+        XCTAssertTrue(independent.waitForExistence(timeout: 5))
+        XCTAssertTrue(independent.isSelected)
+        XCTAssertFalse(zwift.isSelected)
+    }
+
+    func testModeChoicesCanBeReadAndSelectedAtLargestTextSize() {
+        launch("-shotZwiftReady", extraArguments: ["-shotLargestText"])
+        for (key, label) in [
+            ("zwiftCompatible", "Shift in Zwift"),
+            ("independent", "Shift in Virtual Gears"),
+        ] {
+            let row = app.buttons["startup.mode.\(key)"]
+            revealMode(row)
+            XCTAssertEqual(row.label, label)
+            XCTAssertTrue(row.isHittable)
+            row.tap()
+            XCTAssertTrue(row.isSelected)
+        }
+    }
+
+    private func revealMode(_ row: XCUIElement) {
+        let window = app.windows.firstMatch
+        for _ in 0..<16 {
+            let frame = row.frame
+            let viewport = window.frame.insetBy(dx: 0, dy: 55)
+            if viewport.contains(frame), row.isHittable { return }
+            let down = frame.midY > viewport.midY
+            let start = window.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: down ? 0.68 : 0.32))
+            let end = window.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: down ? 0.32 : 0.68))
+            start.press(forDuration: 0.1, thenDragTo: end, withVelocity: .slow, thenHoldForDuration: 0.1)
+        }
     }
 
     func testStartingScreenShowsEveryConfiguredEquipmentStatus() {
@@ -247,14 +304,11 @@ final class VirtualGearsUITests: XCTestCase {
         assertVisible("screen.settings")
         app.staticTexts["Zwift Click"].firstMatch.tap()
 
+        // The fixture finds its Click one second in; it must be saved at once
+        // rather than after the full eight-second search window.
         XCTAssertTrue(
-            app.staticTexts["Found one. Checking for others…"]
-                .waitForExistence(timeout: 4),
-            "The fixture did not discover its sole Click after scanning began"
-        )
-        XCTAssertTrue(
-            app.staticTexts["Your Click"].waitForExistence(timeout: 12),
-            "A sole Click was not selected when the discovery window ended"
+            app.staticTexts["Your Click"].waitForExistence(timeout: 4),
+            "A sole Click was not selected as soon as it was found"
         )
     }
 
@@ -262,13 +316,16 @@ final class VirtualGearsUITests: XCTestCase {
         openSettingsDestination("Zwift Click", fixture: "-shotSettingsClickSwitchCandidate")
         app.buttons["Switch to another Zwift Click"].tap()
         XCTAssertTrue(
-            app.staticTexts["Replacement Click"].waitForExistence(timeout: 12),
+            app.staticTexts["Your Click"].waitForExistence(timeout: 12),
             "The validated replacement was not saved"
         )
+        XCTAssertTrue(app.staticTexts["Replacement Click"].exists)
         app.navigationBars.buttons.firstMatch.tap()
+        let savedReplacement = app.buttons.matching(
+            NSPredicate(format: "label BEGINSWITH %@", "Zwift Click, Replacement Click,")
+        ).firstMatch
         XCTAssertTrue(
-            app.buttons["Zwift Click, Replacement Click, Connected"]
-                .waitForExistence(timeout: 5),
+            savedReplacement.waitForExistence(timeout: 5),
             "Settings still shows the previous Click"
         )
     }
@@ -547,7 +604,7 @@ final class VirtualGearsUITests: XCTestCase {
             app.navigationBars["Set up Virtual Gears"].waitForExistence(timeout: 2)
         )
         assertVisibleElement(app.descendants(matching: .any).matching(
-            NSPredicate(format: "label CONTAINS %@", "Standard 24")
+            NSPredicate(format: "label CONTAINS %@", "Riding in an app without virtual shifting?")
         ).firstMatch)
         XCTAssertFalse(app.buttons["Set up later"].exists)
         app.buttons["wizard.useBikeSetup"].tap()

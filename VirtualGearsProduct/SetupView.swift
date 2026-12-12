@@ -70,7 +70,7 @@ struct SetupView: View {
 
     private var shiftingModeSection: some View {
         Section {
-            Picker("How you shift", selection: $store.configuration.shiftingMode) {
+            Picker("Where do you want to shift?", selection: $store.configuration.shiftingMode) {
                 ForEach(ShiftingMode.allCases, id: \.self) { mode in
                     Text(mode.name).tag(mode)
                 }
@@ -194,7 +194,7 @@ struct SetupView: View {
                     )
                 }
             } else {
-                LabeledContent("Zwift Click", value: "Connect in your riding app")
+                LabeledContent("Optional Zwift Click", value: "Pair in your riding app")
                     .accessibilityElement(children: .combine)
                     .accessibilityIdentifier("settings.clickInRidingApp")
             }
@@ -700,9 +700,18 @@ private struct ShiftingSetupView: View {
                 identificationMessage: click.identificationCandidateID == nil
                     ? nil
                     : "Keep pressing either button on the Click you want.",
-                cancelIdentification: cancelClickIdentification
+                cancelIdentification: cancelClickIdentification,
+                connectsFirstFound: true
             ) { candidate in
                 click.selectAndConnect(candidate.id)
+                // A staged or otherwise synchronous connection may become ready
+                // before SwiftUI observes a state transition. Persist that validated
+                // identity here; asynchronous real connections still save on `.ready`.
+                if click.state == .ready,
+                   let id = click.selectedID,
+                   let name = click.selectedName {
+                    store.configuration.rememberClick(named: name, id: id)
+                }
             }
 
         }
@@ -1758,6 +1767,7 @@ private struct DeviceDiscoverySection: View {
     let identifyDuplicates: (() -> Void)?
     let identificationMessage: String?
     let cancelIdentification: (() -> Void)?
+    let connectsFirstFound: Bool
     let select: (BluetoothCandidate) -> Void
 
     @State private var discovery = DeviceDiscoveryState()
@@ -1787,8 +1797,10 @@ private struct DeviceDiscoverySection: View {
         identifyDuplicates: (() -> Void)? = nil,
         identificationMessage: String? = nil,
         cancelIdentification: (() -> Void)? = nil,
+        connectsFirstFound: Bool = false,
         select: @escaping (BluetoothCandidate) -> Void
     ) {
+        self.connectsFirstFound = connectsFirstFound
         self.deviceName = deviceName
         self.searchMessage = searchMessage
         self.wakeInstruction = wakeInstruction
@@ -1916,6 +1928,7 @@ private struct DeviceDiscoverySection: View {
         }
         .onChange(of: candidates.count) { _, count in
             discovery.observe(candidateCount: count)
+            connectFirstFoundIfWanted(count: count)
         }
         .onChange(of: connectionState) { _, state in
             handleConnectionState(state)
@@ -1969,6 +1982,19 @@ private struct DeviceDiscoverySection: View {
                 TimeInterval(searchDuration.components.seconds)
             )
             : nil
+    }
+
+    /// A lone find is almost always the rider's own device, so it connects
+    /// straight away. Several arriving together still wait for the full window
+    /// and let the rider choose.
+    private func connectFirstFoundIfWanted(count: Int) {
+        guard connectsFirstFound, isScanning, count == 1,
+              let candidate = candidates.first,
+              candidate.compatibility.isUsable,
+              !(hasSavedDevice && candidate.id == selectedID) else { return }
+        searchDeadline = nil
+        stopScanning()
+        choose(candidate)
     }
 
     private func finishSearch() {

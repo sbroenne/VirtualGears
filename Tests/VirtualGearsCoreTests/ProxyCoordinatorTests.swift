@@ -40,7 +40,7 @@ final class ProxyCoordinatorTests: XCTestCase {
             click: shifter,
             peripheral: ridingApp,
             screen: screen,
-            defaults: defaults
+            defaults: defaults, configuration: AppConfiguration(shiftingMode: .independent)
         )
     }
 
@@ -52,7 +52,7 @@ final class ProxyCoordinatorTests: XCTestCase {
         virtualGears: Bool = true,
         normalWheelSize: Int = 2_105
     ) -> AppConfiguration {
-        var configuration = AppConfiguration()
+        var configuration = AppConfiguration(shiftingMode: .independent)
         configuration.rememberKickr(named: "KICKR", id: trainer.selectedID!)
         configuration.usesVirtualGears = virtualGears
         configuration.parkInSuggestion()

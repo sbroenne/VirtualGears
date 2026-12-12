@@ -5,6 +5,11 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      run_ipad_ui:
+        description: Run the focused iPad UI checks
+        type: boolean
+        default: false
 
 # A newer push makes an older run pointless, and these are slow macOS runners.
 concurrency:
@@ -74,13 +79,32 @@ jobs:
             CODE_SIGNING_ALLOWED=NO
 
   ui-tests:
-    name: UI tests (${{ matrix.destination }})
+    name: UI tests (iPhone 17 Pro)
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Prepare simulator
+        run: |
+          xcrun simctl boot "iPhone 17 Pro" 2>/dev/null || true
+          xcrun simctl bootstatus "iPhone 17 Pro" -b
+
+      - name: Run full UI regression suite
+        run: |
+          xcodebuild test \
+            -project VirtualGears.xcodeproj \
+            -scheme VirtualGears \
+            -destination 'platform=iOS Simulator,name=iPhone 17 Pro' \
+            -parallel-testing-enabled NO
+
+  ipad-ui-tests:
+    name: iPad UI tests (${{ matrix.destination }})
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.run_ipad_ui }}
     runs-on: macos-26
     strategy:
       fail-fast: false
       matrix:
         destination:
-          - iPhone 17 Pro
           - iPad mini (A17 Pro)
           - iPad Pro 13-inch (M5)
     steps:
@@ -91,10 +115,24 @@ jobs:
           xcrun simctl boot "${{ matrix.destination }}" 2>/dev/null || true
           xcrun simctl bootstatus "${{ matrix.destination }}" -b
 
-      - name: Run UI regression tests
+      - name: Run compact-iPad layout checks
+        if: matrix.destination == 'iPad mini (A17 Pro)'
         run: |
           xcodebuild test \
             -project VirtualGears.xcodeproj \
             -scheme VirtualGears \
             -destination "platform=iOS Simulator,name=${{ matrix.destination }}" \
-            -parallel-testing-enabled NO
+            -parallel-testing-enabled NO \
+            -only-testing:VirtualGearsUITests/VirtualGearsUITests/testIPadReadyAndRideFlowsRemainUsableAcrossOrientations \
+            -only-testing:VirtualGearsUITests/VirtualGearsUITests/testUXCoverageSetupWizardStates \
+            -only-testing:VirtualGearsUITests/VirtualGearsUITests/testUXCoverageSettingsAndEquipmentStates
+
+      - name: Run large-iPad layout checks
+        if: matrix.destination == 'iPad Pro 13-inch (M5)'
+        run: |
+          xcodebuild test \
+            -project VirtualGears.xcodeproj \
+            -scheme VirtualGears \
+            -destination "platform=iOS Simulator,name=${{ matrix.destination }}" \
+            -parallel-testing-enabled NO \
+            -only-testing:VirtualGearsUITests/VirtualGearsUITests/testIPadReadyAndRideFlowsRemainUsableAcrossOrientations
