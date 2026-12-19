@@ -45,8 +45,7 @@ def brand_card(size):
     return im
 
 
-def ride_preview(size, screens):
-    """Frame the simulator captures against a climbing route, without redrawing the UI."""
+def mountains(size):
     w, h = size
     sky = ImageOps.colorize(Image.linear_gradient("L"), NAVY, "#84dfff", "#225da2")
     im = sky.resize(size)
@@ -60,32 +59,56 @@ def ride_preview(size, screens):
         draw.polygon([(0, h), *points, (w, h)], fill=color)
     draw.polygon([(0, h), (w, h * .64), (w, h)], fill=INK)
     draw.line([(0, h), (w, h * .64)], fill=BLUE, width=w // 240)
-    if len(screens) == 2:
-        # Blend into the adjacent copy panel on wide layouts.
-        fade = Image.new("L", (w, 1), 255)
-        fade.paste(Image.linear_gradient("L").rotate(90).resize((w // 4, 1)))
-        im = Image.composite(im, Image.new("RGB", size, NAVY), fade.resize(size))
-    draw = ImageDraw.Draw(im)
-    height = round(h * .78)
-    for i, name in enumerate(screens):
-        with Image.open(DOCS / "screenshots" / f"{name}.png") as capture:
-            width = round(height * capture.width / capture.height)
-            screen = capture.resize((width, height), Image.Resampling.LANCZOS)
-        x = round(w / 2 + (i - (len(screens) - 1) / 2) * (width + h * .055) - width / 2)
-        y = round(h * (.07 if i == 0 else .15)) if len(screens) == 2 else (h - height) // 2
-        rim = round(width * .035)
-        draw.rounded_rectangle((x - rim, y - rim, x + width + rim, y + height + rim),
-                               radius=4 * rim, fill=INK, outline="#739bc2", width=max(1, rim // 5))
-        mask = Image.new("L", screen.size)
-        ImageDraw.Draw(mask).rounded_rectangle((0, 0, width - 1, height - 1), radius=3 * rim, fill=255)
-        im.paste(screen, (x, y), mask)
     return im
 
 
-def brand_art():
+def add_screen(im, name, center_x, top, height):
+    with Image.open(DOCS / "screenshots" / f"{name}.png") as capture:
+        width = round(height * capture.width / capture.height)
+        screen = capture.resize((width, height), Image.Resampling.LANCZOS)
+    x, y = center_x - width // 2, top
+    rim = round(width * .035)
+    draw = ImageDraw.Draw(im)
+    draw.rounded_rectangle((x - rim, y - rim, x + width + rim, y + height + rim),
+                           radius=4 * rim, fill=INK, outline="#739bc2", width=max(1, rim // 5))
+    mask = Image.new("L", screen.size)
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, width - 1, height - 1), radius=3 * rim, fill=255)
+    im.paste(screen, (x, y), mask)
+
+
+def ride_preview():
+    im = mountains((1920, 1646))
+    # Blend into the adjacent copy panel on wide layouts.
+    fade = Image.new("L", (im.width, 1), 255)
+    fade.paste(Image.linear_gradient("L").rotate(90).resize((im.width // 4, 1)))
+    im = Image.composite(im, Image.new("RGB", im.size, NAVY), fade.resize(im.size))
+    add_screen(im, "zwift-riding", 619, 115, 1284)
+    add_screen(im, "riding", 1300, 247, 1284)
+    return im
+
+
+def store_art():
     creative = DOCS / "app-store/next/creative"
-    screens = ("zwift-riding", "riding")
-    preview = ride_preview((1920, 1646), screens)
+    # Apple's header safe area is (1097, 493) to (2743, 1154). The phones flank it.
+    header = mountains((3840, 1646))
+    header = Image.blend(header, Image.new("RGB", header.size, INK), .4)
+    add_screen(header, "zwift-riding", 640, 211, 1224)
+    add_screen(header, "riding", 3200, 211, 1224)
+    text(header, (1920, 618), "Add Zwift", 167, anchor="mm")
+    text(header, (1920, 808), "virtual shifting", 202, anchor="mm")
+    text(header, (1920, 1030), "to your older Wahoo KICKR.", 108, anchor="mm")
+    header.save(creative / "header.png")
+
+    # Keep Start Shifting, the ratio, gear number and buttons inside (836, 765) to (3004, 1795).
+    search = mountains((3840, 2560))
+    add_screen(search, "zwift-ready", 1192, 500, 1310)
+    add_screen(search, "zwift-riding", 1920, 500, 1310)
+    add_screen(search, "riding", 2648, 500, 1310)
+    search.save(creative / "search-result.png")
+
+
+def brand_art():
+    preview = ride_preview()
     preview.resize((960, 823), Image.Resampling.LANCZOS).save(DOCS / "ride-preview.png")
     im = Image.new("RGB", (3840, 1646), NAVY)
     im.paste(preview, (1920, 0))
@@ -99,9 +122,8 @@ def brand_art():
     text(im, (178, 1038), "that don't offer it themselves.", 86, WHITE, bold=False)
     text(im, (178, 1290), "Use a Zwift Cog and Click, or keep the cassette you already have.",
          61, BLUE, bold=False)
-    im.save(creative / "header.png")
     im.resize((1600, 686), Image.Resampling.LANCZOS).save(DOCS / "banner.png")
-    ride_preview((3840, 2560), ("zwift-ready", *screens)).save(creative / "search-result.png")
+    store_art()
 
 
 def footage(path, seconds):

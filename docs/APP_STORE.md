@@ -123,11 +123,13 @@ The [1.0 artwork is archived in Git][v1-artwork]. Use the numbered order in
 each next-version device folder: (1) add Zwift virtual shifting,
 (2) shift in Virtual Gears, (3) choose familiar gear steps, (4) try Demo,
 (5) keep the cassette if you prefer, (6) use a Cog if you have one. These are app-owned
-simulator screens, not photos of a physical ride or of Zwift. The proposed
-header pairs the approved headline, subline and equipment line with the two
-ride screens. The search image shows setup and both modes without overlaid
-text so it can be cropped. [Regenerate both images](../Tools/RiderVideo/README.md#rider-artwork)
-from the simulator captures. Review in Apple's preview before any upload.
+simulator screens, not photos of a physical ride or of Zwift. The App Store
+header centers the headline between the two ride screens. The search image
+keeps Start Shifting, the gear ratio, gear number and shift buttons inside
+[Apple's safe area](https://developer.apple.com/help/app-store-connect/reference/app-information/creative-assets-specifications).
+[Regenerate both images](../Tools/RiderVideo/README.md#rider-artwork) from
+the simulator captures. Check the iPhone and iPad previews in App Store
+Connect before submitting the draft.
 
 ### Historical reference — 1.0 listing copy and uploaded assets
 
