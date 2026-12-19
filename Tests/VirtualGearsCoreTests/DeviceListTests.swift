@@ -47,4 +47,46 @@ final class DeviceListTests: XCTestCase {
         )
         XCTAssertEqual(list.count, 1, "It is still one trainer, not three")
     }
+
+    func testSingleClickGetsOneShortGracePeriodDespiteRepeatedAdvertisements() {
+        let start = ContinuousClock.now
+        var scan = ClickDiscovery(startingAt: start)
+        let click = candidate(UUID(), "Zwift Click")
+        scan.observe(click, at: start + .milliseconds(100))
+        scan.observe(click, at: start + .seconds(1))
+
+        XCTAssertNil(scan.choice(at: start + .milliseconds(1_599)))
+        XCTAssertEqual(scan.choice(at: start + .milliseconds(1_600)), .connect(click.id))
+    }
+
+    func testTwoClicksWithTheSameNameRequireIdentification() {
+        let start = ContinuousClock.now
+        var scan = ClickDiscovery(startingAt: start)
+        scan.observe(candidate(UUID(), "Zwift Click"), at: start)
+        scan.observe(candidate(UUID(), "Zwift Click"), at: start + .milliseconds(80))
+
+        XCTAssertEqual(scan.choice(at: start + .milliseconds(1_500)), .ask)
+        XCTAssertEqual(scan.choice(at: start + DeviceDiscoveryPolicy.searchDuration), .ask)
+    }
+
+    func testLateFirstClickLeavesTimeForAReplacementAcrossTheSearchTimeout() {
+        let start = ContinuousClock.now
+        var scan = ClickDiscovery(startingAt: start)
+        let timeout = start + DeviceDiscoveryPolicy.searchDuration
+        scan.observe(candidate(UUID(), "Saved Click"), at: timeout - .milliseconds(100))
+        XCTAssertNil(scan.choice(at: timeout))
+        scan.observe(candidate(UUID(), "Replacement Click"), at: timeout + .milliseconds(300))
+
+        XCTAssertEqual(scan.choice(at: timeout + .milliseconds(1_400)), .ask)
+    }
+
+    func testIncompatibleDeviceDoesNotStartTheGracePeriodOrEnterTheChoice() {
+        let start = ContinuousClock.now
+        var scan = ClickDiscovery(startingAt: start)
+        scan.observe(candidate(UUID(), "Other", .unsupported(model: "Other", reason: "Not a Click")),
+                     at: start)
+        XCTAssertNil(scan.choice(at: start + .seconds(2)))
+        XCTAssertEqual(scan.choice(at: start + DeviceDiscoveryPolicy.searchDuration), .ask)
+        XCTAssertTrue(scan.candidates.isEmpty)
+    }
 }

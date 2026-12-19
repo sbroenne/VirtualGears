@@ -116,8 +116,10 @@ struct VirtualGearsApp: App {
 #if DEBUG
 enum ScreenshotFixture: String {
     case starting = "-shotStarting"
+    case restoring = "-shotRestoring"
     case startupLooking = "-shotStartupLooking"
     case startupChoosing = "-shotStartupChoosing"
+    case startupClickChoice = "-shotStartupClickChoice"
     case ready = "-shotReady"
     /// A trainer that is connected but a bike whose gear has not been
     /// confirmed — the one blocker a rider cannot fix by waiting.
@@ -139,13 +141,14 @@ enum ScreenshotFixture: String {
     case settings = "-shotSettings"
     case settingsSearching = "-shotSettingsSearching"
     case settingsResults = "-shotSettingsResults"
-    case settingsUnsupported = "-shotSettingsUnsupported"
+    case settingsUntestedTrainer = "-shotSettingsUntestedTrainer"
     case settingsTimedOut = "-shotSettingsTimedOut"
     case settingsBluetoothIssue = "-shotSettingsBluetoothIssue"
     case settingsStalled = "-shotSettingsStalled"
     case settingsClickLowBattery = "-shotSettingsClickLowBattery"
     case settingsClickSingleCandidate = "-shotSettingsClickSingleCandidate"
     case settingsClickSwitchCandidate = "-shotSettingsClickSwitchCandidate"
+    case settingsClickSwitchChoice = "-shotSettingsClickSwitchChoice"
     case settingsClickRejected = "-shotSettingsClickRejected"
     case settingsClickDuplicates = "-shotSettingsClickDuplicates"
     case settingsClickIdentifying = "-shotSettingsClickIdentifying"
@@ -171,9 +174,23 @@ enum ScreenshotFixture: String {
         ProcessInfo.processInfo.arguments.lazy.compactMap(Self.init(rawValue:)).first
     }
 
+    var stagesClickScan: Bool {
+        switch self {
+        case .startupClickChoice, .settingsClickSingleCandidate,
+             .settingsClickSwitchCandidate, .settingsClickSwitchChoice:
+            true
+        default:
+            false
+        }
+    }
+
     static func makeDefaults() -> UserDefaults {
         let defaults = UserDefaults(suiteName: defaultsSuiteName)!
         defaults.removePersistentDomain(forName: defaultsSuiteName)
+        if current == .restoring {
+            defaults.set(2105, forKey: "VirtualGears.unfinishedRideBaselineMillimeters")
+            defaults.set(kickrID.uuidString, forKey: "VirtualGears.unfinishedRideTrainerID")
+        }
         return defaults
     }
 }
@@ -189,7 +206,7 @@ private struct ScreenshotFixtureView: View {
     var body: some View {
         Group {
             switch scenario {
-            case .starting, .startupLooking, .startupChoosing, .ready, .failed,
+            case .starting, .restoring, .startupLooking, .startupChoosing, .startupClickChoice, .ready, .failed,
                  .unparked, .zwiftReady:
                 StartupView(
                     store: store,
@@ -212,11 +229,11 @@ private struct ScreenshotFixtureView: View {
                     onRiderStop: {}
                 )
             case .settings, .settingsSearching, .settingsResults,
-                 .settingsUnsupported, .settingsTimedOut,
+                 .settingsUntestedTrainer, .settingsTimedOut,
                  .settingsBluetoothIssue, .settingsStalled,
                  .settingsClickLowBattery, .settingsClickDuplicates,
                  .settingsClickSingleCandidate, .settingsClickSwitchCandidate,
-                 .settingsClickRejected,
+                 .settingsClickSwitchChoice, .settingsClickRejected,
                  .settingsClickIdentifying,
                  .settingsUnsafeGears,
                  .settingsAccessibility, .zwiftSettings:
@@ -258,7 +275,26 @@ private struct ScreenshotFixtureView: View {
             stage()
             if scenario == .settingsClickRejected {
                 click.stageSavedIdentityRejection()
+            } else if scenario == .startupClickChoice {
+                click.startScanning()
             }
+        }
+        .task(id: click.scanGeneration) {
+            guard scenario.stagesClickScan, click.isScanning else { return }
+            try? await Task.sleep(for: .seconds(1))
+            guard !Task.isCancelled else { return }
+            if scenario != .settingsClickSwitchCandidate {
+                click.stageDiscoveredCandidate(BluetoothCandidate(
+                    id: ScreenshotFixture.clickID, name: "Zwift Click"
+                ))
+                if scenario == .settingsClickSingleCandidate { return }
+                try? await Task.sleep(for: .milliseconds(400))
+                guard !Task.isCancelled else { return }
+            }
+            click.stageDiscoveredCandidate(BluetoothCandidate(
+                id: UUID(uuidString: "10000000-0000-0000-0000-000000000012")!,
+                name: scenario == .startupClickChoice ? "Zwift Click" : "Replacement Click"
+            ))
         }
     }
 
@@ -281,7 +317,8 @@ private struct ScreenshotFixtureView: View {
                 id: ScreenshotFixture.kickrID
             )
         }
-        if scenario != .settingsClickSingleCandidate {
+        let needsClick = scenario == .settingsClickSingleCandidate || scenario == .startupClickChoice
+        if !needsClick {
             configuration.rememberClick(
                 named: "Zwift Click",
                 id: ScreenshotFixture.clickID
@@ -311,6 +348,8 @@ private struct ScreenshotFixtureView: View {
         }
         store.configuration = configuration
 
+        let otherTrainer = scenario == .settingsUntestedTrainer
+            ? "Wahoo KICKR SNAP 7B20" : "Wahoo KICKR 7B20"
         let trainerCandidates = [
             BluetoothCandidate(
                 id: ScreenshotFixture.kickrID,
@@ -319,19 +358,13 @@ private struct ScreenshotFixtureView: View {
             ),
             BluetoothCandidate(
                 id: UUID(uuidString: "10000000-0000-0000-0000-000000000011")!,
-                name: scenario == .settingsUnsupported
-                    ? "Wahoo KICKR SNAP 7B20" : "Wahoo KICKR 7B20",
-                compatibility: scenario == .settingsUnsupported
-                    ? .unsupported(
-                        model: "KICKR SNAP",
-                        reason: "Wheel-on trainers do not support virtual shifting."
-                    )
-                    : .supported
+                name: otherTrainer,
+                compatibility: TrainerModel.compatibility(forAdvertisedName: otherTrainer)
             ),
         ]
         let stagedTrainerState: ProductConnectionState
         switch scenario {
-        case .starting:
+        case .starting, .restoring:
             stagedTrainerState = .connecting(name: configuration.kickrName)
         case .startupLooking, .settingsSearching:
             stagedTrainerState = .scanning
@@ -350,7 +383,7 @@ private struct ScreenshotFixtureView: View {
             state: stagedTrainerState,
             candidates: scenario == .startupChoosing
                 || scenario == .settingsResults
-                || scenario == .settingsUnsupported
+                || scenario == .settingsUntestedTrainer
                 ? trainerCandidates : [],
             stalled: scenario == .settingsStalled
         )
@@ -371,10 +404,10 @@ private struct ScreenshotFixtureView: View {
             name: configuration.clickName,
             batteryLevel: scenario == .settingsClickLowBattery ? 15 : 82,
             candidates: clickCandidates,
-            state: scenario == .settingsClickSingleCandidate
-                || scenario == .settingsClickSwitchCandidate ? .scanning : .ready,
+            state: needsClick ? .disconnected : .ready,
             identifying: scenario == .settingsClickIdentifying
-                ? ScreenshotFixture.clickID : nil
+                ? ScreenshotFixture.clickID : nil,
+            stagesScan: scenario.stagesClickScan
         )
         headwind.stageScreenshot(
             name: configuration.headwindName ?? "KICKR HEADWIND",

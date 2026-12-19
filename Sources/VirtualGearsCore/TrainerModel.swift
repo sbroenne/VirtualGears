@@ -1,19 +1,12 @@
 import Foundation
 
-/// How well a trainer suits the way Virtual Gears makes gears.
-///
-/// Virtual Gears shifts by changing the wheel size the trainer is configured
-/// for. Not every trainer with KICKR on the side works that way, and the two
-/// that do not are worth naming before a rider spends an evening wondering why
-/// nothing happens.
+/// A discovery hint, not a substitute for checking the trainer's controls.
 public enum TrainerCompatibility: Equatable, Sendable {
     /// Named like the trainer the app was built and measured against.
     case supported
-    /// Known to shift some other way, so Virtual Gears cannot drive it.
+    /// Reserved for a verified incompatibility.
     case unsupported(model: String, reason: String)
-    /// A KICKR, but not one anybody has tried this with. Allowed, because the
-    /// trainer confirms every gear change and so says for itself whether it
-    /// worked.
+    /// Allow a connection attempt without claiming the model works.
     case untested
 
     public var isUsable: Bool {
@@ -23,45 +16,18 @@ public enum TrainerCompatibility: Equatable, Sendable {
 }
 
 public enum TrainerModel {
-    /// Works from the Bluetooth name because it is all a trainer offers before
-    /// connecting, and the two unsuitable models announce themselves plainly:
-    /// they are "KICKR SNAP …" and "KICKR BIKE …", where the trainers that do
-    /// work are "Wahoo KICKR …".
+    /// Only the generic "Wahoo KICKR 2A93" name pattern was measured. A model
+    /// name is not evidence that wheel-size commands will work or fail.
     public static func compatibility(
         forAdvertisedName name: String
     ) -> TrainerCompatibility {
-        let upper = name.uppercased()
-
-        // Checked before anything else, so a name like "Wahoo KICKR SNAP"
-        // is still recognised as a SNAP.
-        if upper.contains("KICKR BIKE") {
-            return .unsupported(
-                model: "KICKR Bike",
-                reason: """
-                    The KICKR Bike already has its own gear levers and shifts \
-                    itself, so it has no use for Virtual Gears.
-                    """
-            )
-        }
-        if upper.contains("KICKR SNAP") {
-            return .unsupported(
-                model: "KICKR Snap",
-                reason: """
-                    The KICKR Snap changes gear a different way that \
-                    Virtual Gears cannot drive.
-                    """
-            )
-        }
-        if upper.hasPrefix("WAHOO KICKR") {
-            return .supported
-        }
-        return .untested
+        let parts = name.uppercased().split(separator: " ")
+        guard parts.count == 3, parts[0] == "WAHOO", parts[1] == "KICKR",
+              parts[2].count == 4, parts[2].allSatisfy(\.isHexDigit)
+        else { return .untested }
+        return .supported
     }
 
-    /// The app should offer only trainers a rider might plausibly want, which
-    /// includes the two unsuitable ones: a rider whose trainer is missing from
-    /// the list assumes the app is broken, where a rider who is told why can
-    /// stop looking.
     public static func isKickr(advertisedName name: String) -> Bool {
         name.uppercased().contains("KICKR")
     }

@@ -4,7 +4,7 @@ description: Learn where to shift with VoiceOver, how gear changes are announced
 ---
 # Accessibility
 
-Choose **Shift in Virtual Gears** to change gears with VoiceOver or large on-screen buttons. If you shift in Zwift, use Zwift's accessibility controls instead. Virtual Gears reads out the confirmed ratio in that mode.
+Choose **Shift in Virtual Gears** to change gears with VoiceOver or large on-screen buttons. In **Shift in Zwift** mode, use your riding app's accessibility controls instead. Virtual Gears reads out the confirmed ratio in that mode.
 
 Both mode choices are visible rows on the start screen. The selected mode
 has a checkmark and a spoken selected state; selection does not rely on colour.

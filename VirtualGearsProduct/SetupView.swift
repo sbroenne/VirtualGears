@@ -148,11 +148,37 @@ struct SetupView: View {
 
     private var equipmentSection: some View {
         Section {
+            EquipmentRows(
+                store: store, kickr: kickr, click: click, headwind: headwind,
+                trainerSelectionLocked: shiftingIsActive || trainerSelectionLocked,
+                onStartup: false
+            )
+        } header: {
+            Text("Your equipment")
+        } footer: {
+            Text(
+                "Equipment reconnects automatically. Open a device here to "
+                    + "switch devices or fix a connection."
+            )
+        }
+    }
+}
+
+struct EquipmentRows: View {
+    @Bindable var store: ConfigurationStore
+    @Bindable var kickr: KickrCentralService
+    @Bindable var click: ClickCentralService
+    @Bindable var headwind: HeadwindCentralService
+    let trainerSelectionLocked: Bool
+    let onStartup: Bool
+
+    var body: some View {
+        Group {
             NavigationLink {
                 TrainerSetupView(
                     store: store,
                     kickr: kickr,
-                    selectionLocked: shiftingIsActive || trainerSelectionLocked
+                    selectionLocked: trainerSelectionLocked
                 )
             } label: {
                 SetupRow(
@@ -164,12 +190,17 @@ struct SetupView: View {
                         connectionState: kickr.state,
                         isRequired: true
                     ),
-                    isRequired: true
+                    isRequired: true,
+                    onStartup: onStartup,
+                    detail: kickr.isScanning ? "Looking…" : nil
                 )
             }
-            .disabled(shiftingIsActive || trainerSelectionLocked)
+            .accessibilityIdentifier("status.trainer")
+            .disabled(trainerSelectionLocked)
 
-            if !store.configuration.hasValidKickr || !kickr.isReady {
+            if onStartup {
+                Divider()
+            } else if !store.configuration.hasValidKickr || !kickr.isReady {
                 Label(
                     "Your trainer is not connected, so shifting cannot start yet.",
                     systemImage: "exclamationmark.triangle.fill"
@@ -190,15 +221,20 @@ struct SetupView: View {
                             connectionState: click.state,
                             isRequired: false
                         ),
-                        isRequired: false
+                        isRequired: false,
+                        onStartup: onStartup,
+                        detail: clickDetail
                     )
                 }
+                .accessibilityIdentifier("status.click")
             } else {
                 LabeledContent("Optional Zwift Click", value: "Pair in your riding app")
+                    .padding(.vertical, onStartup ? 10 : 0)
                     .accessibilityElement(children: .combine)
                     .accessibilityIdentifier("settings.clickInRidingApp")
             }
 
+            if onStartup { Divider() }
             NavigationLink {
                 HeadwindSetupView(store: store, headwind: headwind)
             } label: {
@@ -210,17 +246,22 @@ struct SetupView: View {
                         connectionState: headwind.state,
                         isRequired: false
                     ),
-                    isRequired: false
+                    isRequired: false,
+                    onStartup: onStartup,
+                    detail: headwind.state == .scanning ? "Looking…" : nil
                 )
             }
-        } header: {
-            Text("Your equipment")
-        } footer: {
-            Text(
-                "Equipment reconnects automatically. Open a device here to "
-                    + "switch devices or fix a connection."
-            )
+            .accessibilityIdentifier("status.headwind")
         }
+    }
+
+    private var clickDetail: String? {
+        guard !store.configuration.usesClick else { return nil }
+        if click.isScanning {
+            return click.candidates.isEmpty ? "Looking…" : "Checking for others…"
+        }
+        if click.state.isConnectionInProgress { return "Connecting…" }
+        return click.candidates.count > 1 ? "Choose your Click" : nil
     }
 
     /// The saved name, unless it is the row's own title. A Click that reports
@@ -237,6 +278,9 @@ struct SetupView: View {
         return name
     }
 
+}
+
+extension SetupView {
     private var wheelSizeSection: some View {
         Section {
             NavigationLink {
@@ -682,7 +726,7 @@ private struct ShiftingSetupView: View {
 
             DeviceDiscoverySection(
                 deviceName: "Zwift Click",
-                searchMessage: "Looking for a Zwift Click…",
+                searchMessage: "Looking for a Zwift Click… Press either button to wake it.",
                 wakeInstruction: WakeInstruction.click,
                 hasSavedDevice: store.configuration.usesClick,
                 candidates: click.candidates,
@@ -690,28 +734,17 @@ private struct ShiftingSetupView: View {
                 isScanning: click.isScanning,
                 scanGeneration: click.scanGeneration,
                 connectionState: click.state,
-                initialPhase: stagedDiscoveryPhase(for: .click),
+                initialPhase: initialDiscoveryPhase,
                 startScanning: click.startScanning,
-                stopScanning: {
-                    click.stopScanning(reconnectSavedDevice: false)
-                },
+                stopScanning: nil,
                 cancelScanning: { click.stopScanning() },
                 identifyDuplicates: beginClickIdentification,
                 identificationMessage: click.identificationCandidateID == nil
                     ? nil
                     : "Keep pressing either button on the Click you want.",
-                cancelIdentification: cancelClickIdentification,
-                connectsFirstFound: true
+                cancelIdentification: cancelClickIdentification
             ) { candidate in
                 click.selectAndConnect(candidate.id)
-                // A staged or otherwise synchronous connection may become ready
-                // before SwiftUI observes a state transition. Persist that validated
-                // identity here; asynchronous real connections still save on `.ready`.
-                if click.state == .ready,
-                   let id = click.selectedID,
-                   let name = click.selectedName {
-                    store.configuration.rememberClick(named: name, id: id)
-                }
             }
 
         }
@@ -721,20 +754,6 @@ private struct ShiftingSetupView: View {
             if store.configuration.usesClick {
                 click.autoConnectSavedDevice()
             }
-#if DEBUG
-            if ScreenshotFixture.current == .settingsClickSingleCandidate
-                || ScreenshotFixture.current == .settingsClickSwitchCandidate {
-                try? await Task.sleep(for: .seconds(1))
-                guard !Task.isCancelled else { return }
-                let switching = ScreenshotFixture.current == .settingsClickSwitchCandidate
-                click.stageDiscoveredCandidate(BluetoothCandidate(
-                    id: switching
-                        ? UUID(uuidString: "10000000-0000-0000-0000-000000000012")!
-                        : ScreenshotFixture.clickID,
-                    name: switching ? "Replacement Click" : "Zwift Click"
-                ))
-            }
-#endif
         }
         .onChange(of: click.latestButtonEvent) { _, event in
             guard click.identificationCandidateID != nil, let event else { return }
@@ -748,6 +767,14 @@ private struct ShiftingSetupView: View {
                 click.cancelIdentification()
             }
         }
+    }
+
+    private var initialDiscoveryPhase: DeviceDiscoveryState.Phase {
+        if !store.configuration.usesClick, !click.candidates.isEmpty,
+           click.isScanning || click.state.isConnectionInProgress || click.candidates.count > 1 {
+            return .showingResults
+        }
+        return stagedDiscoveryPhase(for: .click)
     }
 
     private func beginClickIdentification() {
@@ -1634,7 +1661,7 @@ private func stagedDiscoveryPhase(
     case (.trainer, .settingsSearching):
         return .searching
     case (.trainer, .settingsResults),
-         (.trainer, .settingsUnsupported):
+         (.trainer, .settingsUntestedTrainer):
         return .showingResults
     case (.trainer, .settingsTimedOut),
          (.trainer, .settingsBluetoothIssue):
@@ -1657,6 +1684,9 @@ private struct SetupRow: View {
     let value: String?
     let status: EquipmentDisplayState
     let isRequired: Bool
+    let onStartup: Bool
+    let detail: String?
+    @Environment(\.isEnabled) private var isEnabled
 
     var body: some View {
         HStack(spacing: 12) {
@@ -1671,13 +1701,21 @@ private struct SetupRow: View {
             }
             Spacer(minLength: 8)
             HStack(spacing: 6) {
-                Text(status.label)
+                Text(detail ?? status.label)
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
-                    .lineLimit(1)
+                    .multilineTextAlignment(.trailing)
                 badge
+                if onStartup {
+                    Image(systemName: isEnabled ? "chevron.right" : "lock.fill")
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(.secondary)
+                }
             }
         }
+        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+        .padding(.vertical, onStartup ? 5 : 0)
+        .contentShape(Rectangle())
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(accessibilityDescription)
     }
@@ -1701,7 +1739,7 @@ private struct SetupRow: View {
     }
 
     private var accessibilityDescription: String {
-        [title, value, status.label]
+        [title, value, detail ?? status.label]
             .compactMap { $0 }
             .joined(separator: ", ")
     }
@@ -1762,12 +1800,12 @@ private struct DeviceDiscoverySection: View {
     let scanGeneration: Int
     let connectionState: ProductConnectionState
     let startScanning: () -> Void
-    let stopScanning: () -> Void
+    /// nil when the device service owns its discovery deadline and selection.
+    let stopScanning: (() -> Void)?
     let cancelScanning: () -> Void
     let identifyDuplicates: (() -> Void)?
     let identificationMessage: String?
     let cancelIdentification: (() -> Void)?
-    let connectsFirstFound: Bool
     let select: (BluetoothCandidate) -> Void
 
     @State private var discovery = DeviceDiscoveryState()
@@ -1792,15 +1830,13 @@ private struct DeviceDiscoverySection: View {
         connectionState: ProductConnectionState,
         initialPhase: DeviceDiscoveryState.Phase = .idle,
         startScanning: @escaping () -> Void,
-        stopScanning: @escaping () -> Void,
+        stopScanning: (() -> Void)?,
         cancelScanning: @escaping () -> Void,
         identifyDuplicates: (() -> Void)? = nil,
         identificationMessage: String? = nil,
         cancelIdentification: (() -> Void)? = nil,
-        connectsFirstFound: Bool = false,
         select: @escaping (BluetoothCandidate) -> Void
     ) {
-        self.connectsFirstFound = connectsFirstFound
         self.deviceName = deviceName
         self.searchMessage = searchMessage
         self.wakeInstruction = wakeInstruction
@@ -1851,6 +1887,9 @@ private struct DeviceDiscoverySection: View {
             case .showingResults:
                 if isScanning {
                     SearchingRow(message: progressMessage)
+                } else if stopScanning == nil, connectionState.isConnectionInProgress,
+                          identificationMessage == nil {
+                    if !hasSavedDevice { SearchingRow(message: "Connecting…") }
                 } else {
                     if hasDuplicateNames, let identifyDuplicates {
                         if let identificationMessage {
@@ -1903,14 +1942,19 @@ private struct DeviceDiscoverySection: View {
         } header: {
             Text(hasSavedDevice ? "Device" : "Add \(deviceName)")
         } footer: {
-            if discovery.phase == .showingResults, candidates.count > 1 {
-                Text("More than one was found. Choose yours by name.")
+            if discovery.phase == .showingResults, !isScanning, candidates.count > 1 {
+                if hasDuplicateNames, identifyDuplicates != nil {
+                    Text("These devices have the same name. Use your Click to identify it.")
+                } else {
+                    Text("More than one was found. Choose yours by name.")
+                }
             } else if !hasSavedDevice, discovery.phase == .idle {
                 Text("Optional equipment is found automatically.")
             }
         }
         .task {
-            if !hasSavedDevice {
+            // Keep the choices from a completed startup scan.
+            if !hasSavedDevice, stopScanning != nil || discovery.phase != .showingResults {
                 beginSearch()
             }
         }
@@ -1922,16 +1966,28 @@ private struct DeviceDiscoverySection: View {
         }
         .onReceive(searchTicks) { now in
             guard let searchDeadline, now >= searchDeadline,
-                  isScanning else { return }
+                  isScanning, let stopScanning else { return }
             self.searchDeadline = nil
-            finishSearch()
+            stopScanning()
+            if candidates.count == 1, let candidate = candidates.first,
+               candidate.compatibility.isUsable {
+                choose(candidate)
+            } else {
+                discovery.finish(candidateCount: candidates.count)
+            }
         }
         .onChange(of: candidates.count) { _, count in
             discovery.observe(candidateCount: count)
-            connectFirstFoundIfWanted(count: count)
         }
-        .onChange(of: connectionState) { _, state in
-            handleConnectionState(state)
+        .onChange(of: connectionState) { previous, state in
+            if stopScanning == nil, previous == .scanning, state == .disconnected {
+                discovery.finish(candidateCount: candidates.count)
+            } else {
+                handleConnectionState(state)
+            }
+        }
+        .onChange(of: connectionState == .ready && identificationMessage == nil) { _, confirmed in
+            if stopScanning == nil, confirmed { discovery.reset() }
         }
         .onChange(of: hasSavedDevice) { _, saved in
             if saved {
@@ -1977,34 +2033,11 @@ private struct DeviceDiscoverySection: View {
     }
 
     private func updateSearchClock(_ clock: DiscoveryClock) {
-        searchDeadline = clock.isScanning
+        searchDeadline = clock.isScanning && stopScanning != nil
             ? Date.now.addingTimeInterval(
                 TimeInterval(searchDuration.components.seconds)
             )
             : nil
-    }
-
-    /// A lone find is almost always the rider's own device, so it connects
-    /// straight away. Several arriving together still wait for the full window
-    /// and let the rider choose.
-    private func connectFirstFoundIfWanted(count: Int) {
-        guard connectsFirstFound, isScanning, count == 1,
-              let candidate = candidates.first,
-              candidate.compatibility.isUsable,
-              !(hasSavedDevice && candidate.id == selectedID) else { return }
-        searchDeadline = nil
-        stopScanning()
-        choose(candidate)
-    }
-
-    private func finishSearch() {
-        stopScanning()
-        if candidates.count == 1, let candidate = candidates.first,
-           candidate.compatibility.isUsable {
-            choose(candidate)
-            return
-        }
-        discovery.finish(candidateCount: candidates.count)
     }
 
     private func handleConnectionState(_ state: ProductConnectionState) {

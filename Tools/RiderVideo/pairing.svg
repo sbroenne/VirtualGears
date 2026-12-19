@@ -8,7 +8,7 @@
   </defs>
   <rect x="16" y="16" width="728" height="608" rx="38" fill="#102840" stroke="#355c76" stroke-width="2"/>
   <g font-family="-apple-system, Helvetica Neue, sans-serif">
-    <text x="54" y="72" fill="#9bdcff" font-size="21" font-weight="700" letter-spacing="3">TWO DEVICES. ONE TRAINER.</text>
+    <text x="54" y="72" fill="#9bdcff" font-size="21" font-weight="700" letter-spacing="3">SHIFT IN ZWIFT</text>
     <rect x="70" y="145" width="225" height="150" rx="14" fill="#18354e" stroke="#7696ad" stroke-width="5"/>
     <path d="M92 166h181v103H92z" fill="#071624"/>
     <path d="m166 295-11 20h70l-12-20" fill="#7595ae"/>
@@ -21,7 +21,7 @@
     <circle cx="387" cy="296" r="3" fill="#fff"/>
     <g transform="translate(593 222)" fill="none" stroke="#cde3f2" stroke-width="6">
       <circle r="59"/><circle r="7" fill="#7bd6ff"/>
-      <path d="m0-52v104m-52-52h104m-37-37 74 74m0-74-74 74"/>
+      <path d="M0-52V52M-52 0H52M-37-37L37 37M37-37L-37 37"/>
     </g>
     <text x="593" y="318" text-anchor="middle" fill="#fff" font-size="20" font-weight="700">KICKR V5</text>
     <path d="M294 222h40m104 0h83" stroke="#8eb2ca" stroke-width="5"/>
@@ -35,13 +35,12 @@
       </circle>
     </g>
     <path d="m321 213 11 9-11 9m167-18 11 9-11 9" fill="none" stroke="#cde3f2" stroke-width="4"/>
-    <g fill="#bed3e3" font-size="19" text-anchor="middle">
-      <text x="181" y="372">Zwift pairs with</text>
-      <text x="387" y="372">Virtual Gears connects to</text>
-      <text x="387" y="404">your iPhone or iPad</text>
+    <g fill="#bed3e3" font-size="24" text-anchor="middle">
+      <text x="380" y="376">Connect your KICKR to Virtual Gears</text>
+      <text x="380" y="412">on your iPhone or iPad.</text>
     </g>
     <rect x="74" y="464" width="612" height="94" rx="20" fill="url(#glass)" stroke="#5794b9" stroke-width="2"/>
-    <text x="380" y="505" text-anchor="middle" fill="#9bdcff" font-size="18" font-weight="700" letter-spacing="2">IN ZWIFT'S TRAINER LIST</text>
-    <text x="380" y="536" text-anchor="middle" fill="#fff" font-size="25" font-weight="700">Choose Virtual Gears</text>
+    <text x="380" y="503" text-anchor="middle" fill="#fff" font-size="24" font-weight="700">In Zwift, select Virtual Gears as trainer.</text>
+    <text x="380" y="536" text-anchor="middle" fill="#9bdcff" font-size="23">Pair your optional Click with Zwift.</text>
   </g>
 </svg>

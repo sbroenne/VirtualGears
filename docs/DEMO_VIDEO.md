@@ -63,7 +63,8 @@ Also:
 - iPhone in Do Not Disturb, screen brightness up, battery over 50%.
 - If you have a Zwift Click, fit it and switch it on. The existing recording
   sequence uses **Shift in Virtual Gears** with the Click connected to Virtual Gears. Select that mode first on the new build; the default on a fresh install is Zwift. The released 1.0 build calls the on-device option **Shift with Virtual Gears**.
-  For a Zwift-compatible demonstration, pair it with the riding app instead,
+  For Zwift, ROUVY or RealVelo, prefer **Shift in Zwift**. Pair the optional
+  Click with the riding app instead,
   retain Start/Stop, and show the ratio confirmed by the KICKR. Capture that
   physical sequence on the trainer; Demo Mode cannot prove the app-controlled
   protocol path.

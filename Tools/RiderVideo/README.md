@@ -31,3 +31,7 @@ The app screens are `docs/screenshots/zwift-ready.png` and `docs/screenshots/rid
 The earlier silent storyboard remains available through `build.py`; it is not the narrated preview.
 
 After the owner approves the cut and publishes it on the dedicated channel, use its real watch URL on the homepage and README with the thumbnail and the text **Watch the first shift in Zwift**. No placeholder channel or video links. For Apple, keep the separate portrait app preview; check its mode labels against the shipping build before reuse.
+
+## Rider artwork
+
+On macOS with Pillow installed, run `python3 Tools/RiderVideo/build.py "$(mktemp -d)/storyboard" --refresh-art` from the repository root. This also rebuilds the README banner, homepage preview and local App Store header and search artwork from `docs/logo.png` and the original `docs/screenshots/` simulator captures. It does not upload them.

@@ -19,6 +19,7 @@ exclude_docs: |
 
 theme:
   name: material
+  custom_dir: overrides
   logo: logo.png
   favicon: logo.png
   palette:
@@ -37,7 +38,6 @@ theme:
         icon: material/weather-sunny
         name: Switch to light
   features:
-    - navigation.instant
     - navigation.top
     - navigation.footer
     - content.code.copy
@@ -48,13 +48,15 @@ nav:
   - Try Demo: demo.md
   - KICKR models and riding apps: requirements.md
   - Your first ride: first-ride.md
-  - Where to shift: how-it-works.md
+  - Shifting and Click pairing: how-it-works.md
   - Accessibility: accessibility.md
   - Safety: safety.md
   - Privacy: PRIVACY.md
   - Support: support.md
 
 markdown_extensions:
+  - pymdownx.snippets:
+      check_paths: true
   - admonition
   - attr_list
   - md_in_html

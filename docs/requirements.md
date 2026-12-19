@@ -1,10 +1,21 @@
 ---
-title: KICKR models and riding apps for Virtual Gears
-description: See which Wahoo KICKR models and riding apps have been tested with Virtual Gears, including Zwift, FulGaz, RealVelo and MyWhoosh.
+app_store: true
+title: Wahoo KICKR and riding app compatibility
+description: Check Wahoo KICKR V5 compatibility, compare virtual shifting in Zwift, ROUVY, RealVelo, FulGaz and MyWhoosh, and find out where to pair a Zwift Click.
 ---
 # Which KICKR models and riding apps work?
 
-Add Zwift virtual shifting to your older Wahoo KICKR, and add virtual shifting to riding apps that don't offer it themselves. The Wahoo KICKR V5 is physically tested. Other direct-drive KICKR models are expected to work, but have not been verified model by model. Run Virtual Gears on an iPhone or iPad with iOS or iPadOS 17 or later, and your riding app on a separate device.
+## Can I use Zwift virtual shifting on a KICKR V5?
+
+Yes. We've tested virtual shifting in Zwift on a **Wahoo KICKR V5** with Virtual Gears. Pair Zwift with **Virtual Gears** as the trainer, not directly with the KICKR.
+
+## Can I run both apps on one device?
+
+No. Run Virtual Gears on an iPhone or iPad with iOS or iPadOS 17 or later and your riding app on a separate device. To [try Demo](demo.md), you only need the iPhone or iPad.
+
+## Do I need a Zwift Cog or Click?
+
+No. Keep your cassette and use the on-screen buttons in **Shift in Virtual Gears**. For handlebar buttons, add an original Zwift Click. A Zwift Cog replaces your cassette and works without a Click. In **Shift in Zwift**, use your riding app's controls instead. [See where to pair a Click](first-ride.md#adding-a-zwift-click).
 
 <span id="what-you-need"></span>
 <span id="if-your-kickr-is-not-the-v5"></span>
@@ -15,17 +26,22 @@ Add Zwift virtual shifting to your older Wahoo KICKR, and add virtual shifting t
 | Your trainer | Can I use Virtual Gears? |
 |---|---|
 | **Wahoo KICKR V5** | **Yes.** Virtual shifting has been tested on this trainer. |
-| Other direct-drive Wahoo KICKRs, including CORE and MOVE | Expected to work, but not verified model by model. |
-| KICKR ROLLR | Unknown. Virtual shifting hasn't been verified on this model. |
-| KICKR SNAP, KICKR BIKE, or a trainer from another brand | Not supported. |
+| Other Wahoo KICKRs | We haven't verified virtual shifting on other models. |
+| Trainers from other brands | Virtual Gears looks for Wahoo KICKRs only. |
+
+Trying another KICKR? Finding it over Bluetooth doesn't guarantee it can [change the wheel size setting](how-it-works.md#how-does-virtual-shifting-work). [Tell us what worked or went wrong](support.md) and include your trainer model, riding app and shifting mode.
 
 <span id="what-about-zwifts-own-virtual-shifting"></span>
 
-If your trainer already shifts directly in Zwift and that's all you want to do, you don't need Virtual Gears.
+## Do I need Virtual Gears if my KICKR already shifts in Zwift?
+
+Not for Zwift alone. You can still use Virtual Gears to add shifting in another riding app.
 
 ## Which riding apps have been tested
 
-These combinations have been tested on the KICKR V5. Windows and macOS refer to the device running the riding app. To add shifting in an app that has no virtual shifting of its own, choose **Shift in Virtual Gears**. The app only needs to connect to a Bluetooth smart trainer; it does not need its own shifting feature.
+Choose **Shift in Zwift** first for Zwift, RealVelo and ROUVY. Pair an optional Click with the riding app. For apps like FulGaz and MyWhoosh, choose **Shift in Virtual Gears** and pair an optional original Click with Virtual Gears.
+
+We've tested the following combinations on the KICKR V5. Windows and macOS refer to the device running the riding app.
 
 | Your riding app | Where you shift and see your gear |
 |---|---|
@@ -34,7 +50,19 @@ These combinations have been tested on the KICKR V5. Windows and macOS refer to 
 | **FulGaz** on macOS or Windows | In Virtual Gears |
 | **MyWhoosh** on Windows | In Virtual Gears |
 
-For gears inside a riding app, that app must support Zwift virtual shifting. Other apps that connect to Bluetooth smart trainers (FTMS) are expected to work with **Shift in Virtual Gears**, but haven't been verified. Neither mode supports fixed-power ERG workouts.
+### Which virtual shifting mode should I use with ROUVY?
+
+Start with **Shift in Zwift** and pair an optional Zwift Click with **ROUVY**. If you prefer the on-screen buttons, choose **Shift in Virtual Gears** instead. [See how pairing changes between modes](how-it-works.md).
+
+We tested ROUVY in both modes. The trainer and platform for that test weren't recorded.
+
+### What if my app isn't listed?
+
+If your app can control a smart trainer over Bluetooth using the Fitness Machine Service (FTMS) to simulate hills, it should work with **Shift in Virtual Gears**. We haven't verified every app. Reading power alone isn't enough to control the hills.
+
+To shift inside the riding app itself, it must support Zwift virtual shifting. Neither mode supports fixed-power ERG workouts.
+
+--8<-- "overrides/download.md"
 
 <span id="your-first-ride"></span>
 <span id="what-name-to-look-for"></span>
