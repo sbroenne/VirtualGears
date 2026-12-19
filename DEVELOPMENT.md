@@ -98,6 +98,8 @@ repeated on hardware.
 
 **Separate Zwift evidence:** the developer confirmed that virtual shifting in Zwift works on a physical KICKR V5. The Zwift host platform, controller, firmware and build were not recorded. Do not infer those details from the RealVelo run below.
 
+**Separate ROUVY evidence:** on 19 December 2026 the developer reported testing both Shift in Zwift and Shift in Virtual Gears (classic). No per-mode results, trainer, host platform or Click pairing details were recorded.
+
 On 7 November 2026, the branch build was installed on an iPhone 17 Pro running
 iOS 27.2. The rider reported that RealVelo connected and offered virtual
 shifting. Ratio application, pre-Start gating, Stop restoration, terrain and ERG

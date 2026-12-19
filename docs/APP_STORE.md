@@ -85,11 +85,11 @@ still pending.
 >
 > SHIFT IN ZWIFT
 >
-> Change gears and see your gear number in Zwift. If you use a Click, pair it with Zwift. We've tested this mode with Zwift and with RealVelo on Windows on a Wahoo KICKR V5.
+> Start with Shift in Zwift for Zwift, ROUVY, RealVelo and other apps that support Zwift virtual shifting. Change gears and see your gear number in your riding app. If you use a Zwift Click, pair it with that riding app, not Virtual Gears. We've tested this mode on a KICKR V5 with Zwift and with RealVelo on Windows.
 >
 > ADD VIRTUAL SHIFTING TO VIRTUALLY ANY INDOOR RIDING APP
 >
-> Your app controls the hills. Choose Shift in Virtual Gears and tap Easier or Harder on your iPhone or iPad. Use 24 ready-made gears or match the gear steps of your outdoor bike. We've tested this mode with FulGaz on macOS and Windows, and RealVelo and MyWhoosh on Windows.
+> For other apps, choose Shift in Virtual Gears. Your app controls the hills. Tap Easier or Harder on your iPhone or iPad. Use 24 ready-made gears or match the gear steps of your outdoor bike. We've tested this mode with FulGaz on macOS and Windows, and RealVelo and MyWhoosh on Windows. We also tested ROUVY in both modes.
 >
 > Start with your cassette and the on-screen buttons. For handlebar buttons, pair an original Zwift Click with Virtual Gears. Prefer a single sprocket? Fit a Zwift Cog. You can use either accessory on its own.
 >

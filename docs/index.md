@@ -29,14 +29,16 @@ Connect your KICKR to Virtual Gears. In your riding app, pair **Virtual Gears** 
 
 ## Where do I shift?
 
+For Zwift, ROUVY, RealVelo and other apps that support Zwift virtual shifting, choose **Shift in Zwift** first. For other apps, choose **Shift in Virtual Gears**. If you use a Zwift Click, pair it with the app that controls the gears.
+
 <div style="display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; max-width:32rem; margin:1.5rem auto;">
   <figure style="margin:0; text-align:center;">
     <img src="screenshots/zwift-riding.png" alt="Virtual Gears showing the gear ratio 2.40 set by Zwift." style="width:100%; height:auto;">
-    <figcaption><strong>Shift in Zwift</strong><br>Change gears and see your gear number in Zwift. Virtual Gears shows the ratio.</figcaption>
+    <figcaption><strong>Shift in Zwift</strong><br>Shift, see your gear number and pair your optional Click in your riding app.</figcaption>
   </figure>
   <figure style="margin:0; text-align:center;">
     <img src="screenshots/riding.png" alt="Virtual Gears showing gear 12 of 24 above Easier and Harder." style="width:100%; height:auto;">
-    <figcaption><strong>Shift in Virtual Gears</strong><br>Tap Easier or Harder and see your gear number right here.</figcaption>
+    <figcaption><strong>Shift in Virtual Gears</strong><br>Tap Easier or Harder, or pair an original Click with Virtual Gears.</figcaption>
   </figure>
 </div>
 

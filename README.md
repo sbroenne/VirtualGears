@@ -22,10 +22,13 @@ Connect your KICKR to Virtual Gears on iOS or iPadOS 17 or later. Pair your ridi
 
 ## Where do I shift?
 
+**Prefer Shift in Zwift** for Zwift, ROUVY, RealVelo and other apps that support Zwift virtual shifting. For other apps, choose **Shift in Virtual Gears**.
+
 | Shift in Zwift | Shift in Virtual Gears |
 |:---:|:---:|
+| Pair an optional Zwift Click with **your riding app**. | Pair an optional original Zwift Click with **Virtual Gears**. |
 | <img src="docs/screenshots/zwift-riding.png" width="220" alt="Virtual Gears showing a ratio of 2.40"> | <img src="docs/screenshots/riding.png" width="220" alt="Gear 12 of 24 above the Easier and Harder buttons"> |
-| Shift and see your gear number in Zwift. Virtual Gears shows the ratio. | Tap **Easier** or **Harder** and see your gear number in Virtual Gears. |
+| Shift and see your gear number in your riding app. Virtual Gears shows the ratio. | Tap **Easier** or **Harder** and see your gear number in Virtual Gears. |
 
 ## Add virtual shifting to virtually any indoor riding app.
 

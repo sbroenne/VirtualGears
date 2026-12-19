@@ -15,7 +15,7 @@ No. Run Virtual Gears on an iPhone or iPad with iOS or iPadOS 17 or later and yo
 
 ## Do I need a Zwift Cog or Click?
 
-No. Keep your cassette and use the on-screen buttons in **Shift in Virtual Gears**. For handlebar buttons, add an original Zwift Click. A Zwift Cog replaces your cassette and works without a Click. If you choose **Shift in Zwift**, use Zwift's controls instead. [See how to pair a Click](first-ride.md#adding-a-zwift-click).
+No. Keep your cassette and use the on-screen buttons in **Shift in Virtual Gears**. For handlebar buttons, add an original Zwift Click. A Zwift Cog replaces your cassette and works without a Click. In **Shift in Zwift**, use your riding app's controls instead. [See where to pair a Click](first-ride.md#adding-a-zwift-click).
 
 <span id="what-you-need"></span>
 <span id="if-your-kickr-is-not-the-v5"></span>
@@ -38,7 +38,9 @@ Not for Zwift alone. You can still use Virtual Gears to add shifting in another 
 
 ## Which riding apps have been tested
 
-We've tested these combinations on the KICKR V5. Windows and macOS refer to the device running the riding app.
+Choose **Shift in Zwift** first for Zwift, RealVelo and ROUVY. Pair an optional Click with the riding app. For apps like FulGaz and MyWhoosh, choose **Shift in Virtual Gears** and pair an optional original Click with Virtual Gears.
+
+We've tested the following combinations on the KICKR V5. Windows and macOS refer to the device running the riding app.
 
 | Your riding app | Where you shift and see your gear |
 |---|---|
@@ -46,6 +48,8 @@ We've tested these combinations on the KICKR V5. Windows and macOS refer to the 
 | **RealVelo** on Windows | In RealVelo **or** in Virtual Gears |
 | **FulGaz** on macOS or Windows | In Virtual Gears |
 | **MyWhoosh** on Windows | In Virtual Gears |
+
+We also tested **ROUVY** in both modes. The trainer and platform for that test weren't recorded.
 
 ### What if my app isn't listed?
 

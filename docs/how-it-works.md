@@ -9,11 +9,11 @@ description: Compare shifting in Zwift with using the on-screen buttons in Virtu
 
 ## Choose who controls the gears
 
-**Want the gear number in Zwift?** Choose **Shift in Zwift**. Use Zwift's shift controls. Zwift shows your gear number; Virtual Gears shows the gear ratio your trainer applied. Other riding apps can control shifting in this mode only if they support Zwift virtual shifting.
+**Does your riding app support Zwift virtual shifting?** Start with **Shift in Zwift** for Zwift, ROUVY, RealVelo and other apps that do. Shift and read your gear number in your riding app. Pair an optional Zwift Click with **that riding app**, not Virtual Gears. Virtual Gears shows the gear ratio your trainer applied.
 
 <span id="independent-gear-ladders"></span><span id="where-the-gears-sit"></span>
 
-**Want to add virtual shifting to an app that doesn't offer its own?** Choose **Shift in Virtual Gears**. Tap **Easier** or **Harder** and read the gear number in Virtual Gears. Use the standard 24 gears or [choose your own gear steps](first-ride.md#choosing-your-gears).
+**For other apps**, choose **Shift in Virtual Gears**. Tap **Easier** or **Harder**, or pair an original Zwift Click with **Virtual Gears**. Read your gear number here and use the standard 24 gears or [choose your own gear steps](first-ride.md#choosing-your-gears).
 
 Your riding app controls the hills in both modes. To switch modes, tap **Stop Shifting**, change your choice, then reconnect your riding app and tap **Start Shifting**.
 
