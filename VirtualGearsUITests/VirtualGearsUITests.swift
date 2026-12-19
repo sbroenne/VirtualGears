@@ -266,7 +266,25 @@ final class VirtualGearsUITests: XCTestCase {
         XCTAssertTrue(app.navigationBars["Virtual Gears"].exists)
         XCTAssertTrue(app.buttons["Settings"].exists)
         XCTAssertTrue(app.buttons["Try Demo"].exists)
-        assertStatusItems(["trainer", "click", "headwind"])
+        assertStatusItems(["trainer", "click", "headwind"], checksIcons: false)
+        app.buttons["status.trainer"].tap()
+        XCTAssertTrue(app.navigationBars["Trainer"].waitForExistence(timeout: 5))
+    }
+
+    func testRestoringLocksOnlyTrainerAndOpensAccessoriesDirectly() {
+        launch("-shotRestoring")
+        assertVisibleElement(app.staticTexts["Restoring trainer"])
+        let trainer = app.buttons["status.trainer"]
+        XCTAssertTrue(trainer.exists)
+        XCTAssertFalse(trainer.isEnabled)
+        app.buttons["status.click"].tap()
+        XCTAssertTrue(app.buttons["Switch to another Zwift Click"].waitForExistence(timeout: 5))
+        app.navigationBars.buttons.firstMatch.tap()
+        app.buttons["status.headwind"].tap()
+        XCTAssertTrue(app.navigationBars["Wahoo Headwind"].waitForExistence(timeout: 5))
+        app.navigationBars.buttons.firstMatch.tap()
+        XCTAssertFalse(trainer.isEnabled)
+        XCTAssertTrue(app.buttons["Restore trainer"].exists)
     }
 
     func testStartingScreenUsesWaitingStateInsteadOfDisabledStartAction() {
@@ -280,7 +298,7 @@ final class VirtualGearsUITests: XCTestCase {
         launch("-shotReady")
 
         XCTAssertTrue(app.staticTexts["Ready to shift"].waitForExistence(timeout: 3))
-        assertStatusItems(["trainer", "click", "headwind", "riding-app"])
+        assertStatusItems(["trainer", "click", "headwind", "riding-app"], checksIcons: false)
         let ridingApp = app.descendants(matching: .any)["status.riding-app"]
         XCTAssertTrue(ridingApp.label.contains("Riding app"))
         XCTAssertTrue(ridingApp.label.contains("Waiting for connection"))
@@ -293,9 +311,9 @@ final class VirtualGearsUITests: XCTestCase {
         let click = app.descendants(matching: .any)["status.click"]
         let fan = app.descendants(matching: .any)["status.headwind"]
         let ridingApp = app.descendants(matching: .any)["status.riding-app"]
-        XCTAssertEqual(trainer.label, "Wahoo KICKR 2A93, Connected")
+        XCTAssertEqual(trainer.label, "Trainer, Wahoo KICKR 2A93, Connected")
         XCTAssertEqual(click.label, "Zwift Click, Connected")
-        XCTAssertEqual(fan.label, "KICKR HEADWIND 4D21, Connected")
+        XCTAssertEqual(fan.label, "Wahoo Headwind, KICKR HEADWIND 4D21, Connected")
         XCTAssertEqual(ridingApp.label, "Riding app, Waiting for connection")
     }
 
@@ -314,11 +332,10 @@ final class VirtualGearsUITests: XCTestCase {
     func testStartupOffersBothSameNameClicksForIdentificationInSettings() {
         launch("-shotStartupClickChoice")
         let choice = app.descendants(matching: .any).matching(
-            NSPredicate(format: "identifier == 'status.click' AND label == 'Zwift Click, Choose in Settings'")
+            NSPredicate(format: "identifier == 'status.click' AND label == 'Zwift Click, Choose your Click'")
         ).firstMatch
         XCTAssertTrue(choice.waitForExistence(timeout: 6))
-        app.buttons["Settings"].tap()
-        app.buttons["Zwift Click, Not added"].tap()
+        choice.tap()
         XCTAssertTrue(app.buttons["Identify by pressing a button"].waitForExistence(timeout: 3))
         XCTAssertFalse(app.staticTexts["Your Click"].exists)
     }
@@ -1739,17 +1756,16 @@ final class VirtualGearsUITests: XCTestCase {
 
     private func assertStatusItems(
         _ identifiers: [String],
+        checksIcons: Bool = true,
         file: StaticString = #filePath,
         line: UInt = #line
     ) {
         var frames: [(String, CGRect)] = []
         for identifier in identifiers {
             assertVisible("status.\(identifier)", file: file, line: line)
-            assertVisible(
-                "status.\(identifier).icon",
-                file: file,
-                line: line
-            )
+            if checksIcons {
+                assertVisible("status.\(identifier).icon", file: file, line: line)
+            }
             frames.append((
                 identifier,
                 app.descendants(matching: .any)["status.\(identifier)"].frame

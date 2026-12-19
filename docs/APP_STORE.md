@@ -112,7 +112,8 @@ keywords and numbered screenshots were not part of this update.
 **Shift in Zwift** selected. Your saved mode and bike setup stay as they are.
 Setup now explains how to add virtual shifting in other riding apps.
 When looking for a Zwift Click, Virtual Gears briefly checks for others
-before connecting. If it finds more than one, you choose yours in Settings.
+before connecting. If it finds more than one, tap Zwift Click to choose yours.
+Open equipment settings directly from the start screen.
 
 **Search and publishing:** The name, subtitle, keywords and categories help
 Apple match searches. Reserve brand names for factual compatibility in the

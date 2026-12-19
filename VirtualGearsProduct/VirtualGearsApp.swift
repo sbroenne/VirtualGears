@@ -116,6 +116,7 @@ struct VirtualGearsApp: App {
 #if DEBUG
 enum ScreenshotFixture: String {
     case starting = "-shotStarting"
+    case restoring = "-shotRestoring"
     case startupLooking = "-shotStartupLooking"
     case startupChoosing = "-shotStartupChoosing"
     case startupClickChoice = "-shotStartupClickChoice"
@@ -186,6 +187,10 @@ enum ScreenshotFixture: String {
     static func makeDefaults() -> UserDefaults {
         let defaults = UserDefaults(suiteName: defaultsSuiteName)!
         defaults.removePersistentDomain(forName: defaultsSuiteName)
+        if current == .restoring {
+            defaults.set(2105, forKey: "VirtualGears.unfinishedRideBaselineMillimeters")
+            defaults.set(kickrID.uuidString, forKey: "VirtualGears.unfinishedRideTrainerID")
+        }
         return defaults
     }
 }
@@ -201,7 +206,7 @@ private struct ScreenshotFixtureView: View {
     var body: some View {
         Group {
             switch scenario {
-            case .starting, .startupLooking, .startupChoosing, .startupClickChoice, .ready, .failed,
+            case .starting, .restoring, .startupLooking, .startupChoosing, .startupClickChoice, .ready, .failed,
                  .unparked, .zwiftReady:
                 StartupView(
                     store: store,
@@ -359,7 +364,7 @@ private struct ScreenshotFixtureView: View {
         ]
         let stagedTrainerState: ProductConnectionState
         switch scenario {
-        case .starting:
+        case .starting, .restoring:
             stagedTrainerState = .connecting(name: configuration.kickrName)
         case .startupLooking, .settingsSearching:
             stagedTrainerState = .scanning

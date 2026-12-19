@@ -22,7 +22,7 @@ Tap **Exit Demo** to return to your own setup. Demo uses no Bluetooth, doesn't c
 
 <figure markdown>
   ![The saved trainer connecting while the Zwift Click and Headwind are connected](screenshots/starting.png){ width="280" }
-  <figcaption>The start screen looks for a trainer.</figcaption>
+  <figcaption>Tap a device under Your equipment to open its settings right from the start screen.</figcaption>
 </figure>
 
 <figure markdown>

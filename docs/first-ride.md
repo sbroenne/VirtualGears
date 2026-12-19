@@ -21,15 +21,17 @@ When Virtual Gears handles shifting, you can use the 24 standard gears or match 
 
 ## Optional equipment
 
+Tap a row under **Your equipment** on the start screen to open its settings. You can also use the gear icon to find the same rows in **Settings**.
+
 ### Adding a Zwift Click
 
 An **original Zwift Click** adds optional handlebar buttons. Pair it with only one app at a time:
 
 - **Shift in Zwift:** Pair the Click with your riding app (for example, ROUVY if you're riding in ROUVY).
-- **Shift in Virtual Gears:** Press either button to wake the Click. Virtual Gears briefly checks for other Clicks, then connects automatically if it finds just one. If it finds several, open **Settings → Zwift Click** and choose yours. If they share a name, tap **Identify by pressing a button** and follow the prompt. The on-screen buttons work without a Click.
+- **Shift in Virtual Gears:** Press either button to wake the Click. Virtual Gears briefly checks for other Clicks, then connects automatically if it finds just one. If it finds several, tap **Zwift Click** on the start screen and choose yours. If they share a name, tap **Identify by pressing a button** and follow the prompt. The on-screen buttons work without a Click.
 
 A **Zwift Cog** replaces the cassette with a single sprocket. You can fit one without a Click or use a Click with your existing cassette. Both are optional; your existing cassette and the on-screen buttons are enough to get started.
 
 ### Adding a Wahoo Headwind
 
-Turn on the fan before opening Virtual Gears. If several fans are nearby, choose yours in Settings. During a ride, tap the fan button for manual speed or **Automatic** to use the fan's paired sensor.
+Turn on the fan before opening Virtual Gears. If several fans are nearby, tap **Wahoo Headwind** on the start screen and choose yours. During a ride, tap the fan button for manual speed or **Automatic** to use the fan's paired sensor.

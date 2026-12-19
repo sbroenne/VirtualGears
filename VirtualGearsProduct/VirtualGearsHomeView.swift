@@ -179,6 +179,9 @@ struct StartupView: View {
                     } else {
                         searching
                     }
+                    if !mustChoose {
+                        equipmentCard
+                    }
                     // Start comes before the mode list so it stays on screen
                     // on short displays such as a folded iPhone.
                     if failureMessage != nil || !mustChoose {
@@ -311,7 +314,6 @@ struct StartupView: View {
                     .foregroundStyle(.orange)
                     .multilineTextAlignment(.center)
             }
-            connectionList(includeRidingApp: false)
         }
         .frame(maxWidth: .infinity)
         .accessibilityElement(children: .contain)
@@ -453,102 +455,38 @@ struct StartupView: View {
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
             }
-            connectionList(includeRidingApp: true)
         }
         .frame(maxWidth: .infinity)
     }
 
-    private func connectionList(includeRidingApp: Bool) -> some View {
-        var items = [
-            ConnectionStatusItem(
-                id: "trainer",
-                name: store.configuration.kickrName.isEmpty
-                    ? "Trainer" : store.configuration.kickrName,
-                detail: connectionDetail(kickr.state),
-                state: connectionState(kickr.state, isReady: kickr.isReady)
-            )
-        ]
-        if store.configuration.connectsClick {
-            items.append(
-                ConnectionStatusItem(
-                    id: "click",
-                    name: store.configuration.clickName,
-                    detail: connectionDetail(click.state),
-                    state: connectionState(
-                        click.state,
-                        isReady: click.isReady,
-                        isOptional: true
-                    )
+    private var equipmentCard: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text("Your equipment")
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(.secondary)
+            VStack(spacing: 0) {
+                EquipmentRows(
+                    store: store, kickr: kickr, click: click, headwind: headwind,
+                    trainerSelectionLocked: coordinator.hasPendingWheelSizeReset,
+                    onStartup: true
                 )
-            )
-        } else if store.configuration.shiftingMode == .independent {
-            // Without a saved Click the row still shows, so a rider can tell
-            // "being looked for" from "not set up".
-            let detail: String
-            if click.isScanning {
-                detail = click.candidates.isEmpty ? "Looking…" : "Checking for others…"
-            } else if click.state.isConnectionInProgress {
-                detail = "Connecting…"
-            } else {
-                detail = click.candidates.count > 1 ? "Choose in Settings" : "Not set up"
+                if canStart {
+                    Divider()
+                    let connected = coordinator.peripheral.subscribedAppCount > 0
+                    let steering = coordinator.peripheral.controllingAppID != nil
+                    let detail = steering ? "Connected and steering"
+                        : (connected ? "Connected" : "Waiting for connection")
+                    LabeledContent("Riding app", value: detail)
+                        .padding(.vertical, 12)
+                        .accessibilityElement(children: .ignore)
+                        .accessibilityLabel("Riding app, \(detail)")
+                        .accessibilityIdentifier("status.riding-app")
+                }
             }
-            items.append(
-                ConnectionStatusItem(
-                    id: "click",
-                    name: "Zwift Click",
-                    detail: detail,
-                    state: .pending
-                )
-            )
+            .buttonStyle(.plain)
+            .padding(.horizontal, 14)
+            .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 16))
         }
-        if store.configuration.usesHeadwind {
-            items.append(
-                ConnectionStatusItem(
-                    id: "headwind",
-                    name: store.configuration.headwindName ?? "Wahoo HEADWIND",
-                    detail: connectionDetail(headwind.state),
-                    state: connectionState(
-                        headwind.state,
-                        isReady: headwind.isReady,
-                        isOptional: true
-                    )
-                )
-            )
-        }
-        if includeRidingApp {
-            let connected = coordinator.peripheral.subscribedAppCount > 0
-            let steering = coordinator.peripheral.controllingAppID != nil
-            items.append(
-                ConnectionStatusItem(
-                    id: "riding-app",
-                    name: "Riding app",
-                    detail: steering
-                        ? "Connected and steering"
-                        : (connected ? "Connected" : "Waiting for connection"),
-                    state: connected
-                        ? .ok : (coordinator.peripheral.isAdvertising ? .pending : .warn)
-                )
-            )
-        }
-        return ConnectionStatusList(items: items)
-    }
-
-    private func connectionDetail(_ state: ProductConnectionState) -> String {
-        switch state {
-        case .ready: "Connected"
-        case .disconnected: "Asleep or not connected"
-        default: state.shortLabel
-        }
-    }
-
-    private func connectionState(
-        _ state: ProductConnectionState,
-        isReady: Bool,
-        isOptional: Bool = false
-    ) -> EquipmentItem.LinkState {
-        if isReady { return .ok }
-        if state.isConnectionInProgress || state == .scanning { return .pending }
-        return isOptional ? .pending : .warn
     }
 
     private func failureCard(_ message: String) -> some View {
@@ -2077,52 +2015,6 @@ private struct EquipmentItem: Identifiable {
     let title: String
     let state: LinkState
     let detail: String
-}
-
-private struct ConnectionStatusItem: Identifiable {
-    let id: String
-    let name: String
-    let detail: String
-    let state: EquipmentItem.LinkState
-}
-
-/// The same compact, named connection row is used while the app is starting
-/// and after it stops. Hiding an optional device until it connects leaves a
-/// rider unable to tell "asleep" from "not configured".
-private struct ConnectionStatusList: View {
-    let items: [ConnectionStatusItem]
-
-    var body: some View {
-        VStack(spacing: 0) {
-            ForEach(Array(items.enumerated()), id: \.element.id) { index, item in
-                if index > 0 { Divider() }
-                HStack(spacing: 12) {
-                    Image(systemName: item.state.symbol)
-                        .foregroundStyle(item.state.tint)
-                        .font(.title3)
-                        .frame(width: 28)
-                        .accessibilityIdentifier("status.\(item.id).icon")
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(item.name)
-                            .font(.headline)
-                            .lineLimit(1)
-                        Text(item.detail)
-                            .font(.subheadline)
-                            .foregroundStyle(.secondary)
-                            .lineLimit(2)
-                    }
-                    Spacer(minLength: 0)
-                }
-                .padding(.horizontal, 14)
-                .padding(.vertical, 11)
-                .accessibilityElement(children: .ignore)
-                .accessibilityLabel("\(item.name), \(item.detail)")
-                .accessibilityIdentifier("status.\(item.id)")
-            }
-        }
-        .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 16))
-        .frame(maxWidth: .infinity)
-    }
 }
 
 /// An ordinary SwiftUI button, deliberately so: a filled, clearly bounded

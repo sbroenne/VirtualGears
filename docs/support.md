@@ -32,8 +32,8 @@ Most problems have a known answer already:
 - **My optional Zwift Click won't shift.** Pair it with the app that handles
   your gears. In **Shift in Zwift**, pair it with your riding app, whether
   that's Zwift, ROUVY or RealVelo. In **Shift in Virtual Gears**, pair the
-  original Click with Virtual Gears instead. To change Clicks, open
-  **Settings → Zwift Click → Switch to another Zwift Click** and wake the
+  original Click with Virtual Gears instead. On the start screen or in
+  Settings, tap **Zwift Click → Switch to another Zwift Click** and wake the
   one you want. If several appear, [choose or identify yours](first-ride.md#adding-a-zwift-click).
 - **I can't see a gear number in FulGaz.** That's expected: select **Shift in Virtual Gears**, then use the iPhone or iPad for the buttons and gear display. [See how the modes work](how-it-works.md#choose-who-controls-the-gears).
 - **Some gears in Zwift feel the same.** Check that the chain is in the
@@ -41,6 +41,10 @@ Most problems have a known answer already:
   Virtual Gears shows the ratio the trainer applied, which can be different
   from the one the riding app requested.
 
+- **The screen says Restoring trainer.** Wake the same KICKR you last used.
+  [Virtual Gears needs to restore its normal wheel size](safety.md) before
+  you can switch trainers or start shifting. You can still open **Wahoo
+  Headwind** and, in **Shift in Virtual Gears**, **Zwift Click**.
 - **Virtual Gears can't find the KICKR.** Turn the pedals to wake it and
   disconnect it from any other app, then try again.
 - **The riding app shows your Apple device's name instead of "Virtual Gears".** That

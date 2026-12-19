@@ -148,11 +148,37 @@ struct SetupView: View {
 
     private var equipmentSection: some View {
         Section {
+            EquipmentRows(
+                store: store, kickr: kickr, click: click, headwind: headwind,
+                trainerSelectionLocked: shiftingIsActive || trainerSelectionLocked,
+                onStartup: false
+            )
+        } header: {
+            Text("Your equipment")
+        } footer: {
+            Text(
+                "Equipment reconnects automatically. Open a device here to "
+                    + "switch devices or fix a connection."
+            )
+        }
+    }
+}
+
+struct EquipmentRows: View {
+    @Bindable var store: ConfigurationStore
+    @Bindable var kickr: KickrCentralService
+    @Bindable var click: ClickCentralService
+    @Bindable var headwind: HeadwindCentralService
+    let trainerSelectionLocked: Bool
+    let onStartup: Bool
+
+    var body: some View {
+        Group {
             NavigationLink {
                 TrainerSetupView(
                     store: store,
                     kickr: kickr,
-                    selectionLocked: shiftingIsActive || trainerSelectionLocked
+                    selectionLocked: trainerSelectionLocked
                 )
             } label: {
                 SetupRow(
@@ -164,12 +190,17 @@ struct SetupView: View {
                         connectionState: kickr.state,
                         isRequired: true
                     ),
-                    isRequired: true
+                    isRequired: true,
+                    onStartup: onStartup,
+                    detail: kickr.isScanning ? "Looking…" : nil
                 )
             }
-            .disabled(shiftingIsActive || trainerSelectionLocked)
+            .accessibilityIdentifier("status.trainer")
+            .disabled(trainerSelectionLocked)
 
-            if !store.configuration.hasValidKickr || !kickr.isReady {
+            if onStartup {
+                Divider()
+            } else if !store.configuration.hasValidKickr || !kickr.isReady {
                 Label(
                     "Your trainer is not connected, so shifting cannot start yet.",
                     systemImage: "exclamationmark.triangle.fill"
@@ -190,15 +221,20 @@ struct SetupView: View {
                             connectionState: click.state,
                             isRequired: false
                         ),
-                        isRequired: false
+                        isRequired: false,
+                        onStartup: onStartup,
+                        detail: clickDetail
                     )
                 }
+                .accessibilityIdentifier("status.click")
             } else {
                 LabeledContent("Optional Zwift Click", value: "Pair in your riding app")
+                    .padding(.vertical, onStartup ? 10 : 0)
                     .accessibilityElement(children: .combine)
                     .accessibilityIdentifier("settings.clickInRidingApp")
             }
 
+            if onStartup { Divider() }
             NavigationLink {
                 HeadwindSetupView(store: store, headwind: headwind)
             } label: {
@@ -210,17 +246,22 @@ struct SetupView: View {
                         connectionState: headwind.state,
                         isRequired: false
                     ),
-                    isRequired: false
+                    isRequired: false,
+                    onStartup: onStartup,
+                    detail: headwind.state == .scanning ? "Looking…" : nil
                 )
             }
-        } header: {
-            Text("Your equipment")
-        } footer: {
-            Text(
-                "Equipment reconnects automatically. Open a device here to "
-                    + "switch devices or fix a connection."
-            )
+            .accessibilityIdentifier("status.headwind")
         }
+    }
+
+    private var clickDetail: String? {
+        guard !store.configuration.usesClick else { return nil }
+        if click.isScanning {
+            return click.candidates.isEmpty ? "Looking…" : "Checking for others…"
+        }
+        if click.state.isConnectionInProgress { return "Connecting…" }
+        return click.candidates.count > 1 ? "Choose your Click" : nil
     }
 
     /// The saved name, unless it is the row's own title. A Click that reports
@@ -237,6 +278,9 @@ struct SetupView: View {
         return name
     }
 
+}
+
+extension SetupView {
     private var wheelSizeSection: some View {
         Section {
             NavigationLink {
@@ -1640,6 +1684,9 @@ private struct SetupRow: View {
     let value: String?
     let status: EquipmentDisplayState
     let isRequired: Bool
+    let onStartup: Bool
+    let detail: String?
+    @Environment(\.isEnabled) private var isEnabled
 
     var body: some View {
         HStack(spacing: 12) {
@@ -1654,13 +1701,21 @@ private struct SetupRow: View {
             }
             Spacer(minLength: 8)
             HStack(spacing: 6) {
-                Text(status.label)
+                Text(detail ?? status.label)
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
-                    .lineLimit(1)
+                    .multilineTextAlignment(.trailing)
                 badge
+                if onStartup {
+                    Image(systemName: isEnabled ? "chevron.right" : "lock.fill")
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(.secondary)
+                }
             }
         }
+        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+        .padding(.vertical, onStartup ? 5 : 0)
+        .contentShape(Rectangle())
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(accessibilityDescription)
     }
@@ -1684,7 +1739,7 @@ private struct SetupRow: View {
     }
 
     private var accessibilityDescription: String {
-        [title, value, status.label]
+        [title, value, detail ?? status.label]
             .compactMap { $0 }
             .joined(separator: ", ")
     }

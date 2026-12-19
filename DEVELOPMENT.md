@@ -379,6 +379,11 @@ rejects other KICKRs by name. An advertised name is not evidence that a
 trainer accepts wheel-size commands. The service and characteristic checks,
 command confirmations and wheel-size restoration still apply.
 
+Startup and Settings share `EquipmentRows`. During an interrupted wheel-size
+reset, both entry points lock trainer selection but leave the Headwind and
+independent-mode Click accessible. `-shotRestoring` stages this state using
+the isolated screenshot defaults, not a real interrupted ride.
+
 The complete required Bluetooth gate was then checked manually on the same iPad
 Air with the physically validated KICKR V5 and original Zwift Click: KICKR
 discovery and connection, FTMS advertising to a riding app, Start Shifting,
