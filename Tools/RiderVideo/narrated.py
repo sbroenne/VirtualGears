@@ -13,8 +13,8 @@ END = 35.2
 SCENES = [
     (0, 6.2, "hook", "AN ILLUSTRATED RIDE", "Add Zwift virtual<br>shifting.", "For older Wahoo KICKRs. Tested on the KICKR V5.", None),
     (6.2, 6.2, "connect", "01  /  CONNECT", "Keep your<br>cassette.", "The Cog and Click are optional. Virtual Gears runs on your iPhone or iPad.", "zwift-ready.png"),
-    (12.4, 6.3, "pair", "02  /  PAIR", "Pair once.<br>Ride on.", "Choose Virtual Gears as the trainer in Zwift.", "pairing.svg"),
-    (18.7, 7.8, "ride", "03  /  SHIFT", "Add shifting to<br>other riding apps.", "Use Shift in Virtual Gears when an app doesn't offer its own shifting.", "riding.png"),
+    (12.4, 6.3, "pair", "02  /  PAIR", "Shift in Zwift.", "Start here for Zwift, ROUVY or RealVelo. Pair your Click with the riding app.", "pairing.svg"),
+    (18.7, 7.8, "ride", "03  /  SHIFT", "Shift in<br>Virtual Gears.", "For other apps, use the buttons or pair your Click with Virtual Gears.", "riding.png"),
     (26.5, 8.7, "download", "YOUR NEXT RIDE STARTS HERE", "Use a Cog and Click.<br>Or keep your cassette.", "Scan the code to get Virtual Gears.", "app-store-qr.png"),
 ]
 
@@ -55,7 +55,7 @@ def build(output, voice_python):
     for start, duration, name, eyebrow, heading, detail, image in SCENES:
         if image == "pairing.svg":
             phone = ('<div class="diagram"><img src="assets/pairing.svg" alt="The separate Zwift device pairs '
-                     'to Virtual Gears on an iPhone, which connects to the KICKR"></div>')
+                     'with Virtual Gears as the trainer and the optional Click as the controller. Virtual Gears connects to the KICKR."></div>')
         elif image == "app-store-qr.png":
             phone = ('<div class="qr-card"><img src="assets/app-store-qr.png" alt="Scan to open Virtual Gears on the App Store">'
                      '<div class="qr-label">SCAN TO DOWNLOAD</div><div class="qr-store">Virtual Gears · App Store</div></div>')
@@ -131,6 +131,7 @@ window.__timelines["ride"] = edit;</script></body></html>""")
     (output / "youtube.txt").write_text(
         "Virtual shifting for older Wahoo KICKR trainers | Virtual Gears\n\n"
         "Add Zwift virtual shifting to your older Wahoo KICKR, and add virtual shifting to riding apps that don't offer it themselves. The KICKR V5 has been tested. Use a Zwift Cog and Click, or keep the cassette you already have.\n\n"
+        "For Zwift, ROUVY and RealVelo, choose Shift in Zwift and pair your optional Click with the riding app. For other apps, choose Shift in Virtual Gears and pair the Click with Virtual Gears.\n\n"
         "The climb is an original illustration. The app screens are from the Virtual Gears iOS simulator.\n\n"
         "Get Virtual Gears: https://apps.apple.com/app/virtual-gears/id6798974307\n"
         "First ride: https://sbroenne.github.io/VirtualGears/first-ride/\n\n"

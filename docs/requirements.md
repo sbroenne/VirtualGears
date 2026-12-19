@@ -1,7 +1,7 @@
 ---
 app_store: true
 title: Wahoo KICKR and riding app compatibility
-description: Check which Wahoo KICKRs support virtual shifting with Virtual Gears. See KICKR V5 tests with Zwift, FulGaz, RealVelo and MyWhoosh, and what you need to ride.
+description: Check Wahoo KICKR V5 compatibility, compare virtual shifting in Zwift, ROUVY, RealVelo, FulGaz and MyWhoosh, and find out where to pair a Zwift Click.
 ---
 # Which KICKR models and riding apps work?
 
@@ -49,7 +49,11 @@ We've tested the following combinations on the KICKR V5. Windows and macOS refer
 | **FulGaz** on macOS or Windows | In Virtual Gears |
 | **MyWhoosh** on Windows | In Virtual Gears |
 
-We also tested **ROUVY** in both modes. The trainer and platform for that test weren't recorded.
+### Which virtual shifting mode should I use with ROUVY?
+
+Start with **Shift in Zwift** and pair an optional Zwift Click with **ROUVY**. If you prefer the on-screen buttons, choose **Shift in Virtual Gears** instead. [See how pairing changes between modes](how-it-works.md).
+
+We tested ROUVY in both modes. The trainer and platform for that test weren't recorded.
 
 ### What if my app isn't listed?
 

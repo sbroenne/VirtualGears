@@ -19,9 +19,9 @@ GUIDE = "https://sbroenne.github.io/VirtualGears/first-ride/"
 # Length, headline, caption, trimmed physical shot (none for the end card).
 SCENES = [
     (6, "Add Zwift virtual shifting.", "Add Zwift virtual shifting to your older Wahoo KICKR. Tested on the KICKR V5.", "shift.mp4"),
-    (7, "Keep your cassette.", "A Zwift Cog and Click are optional. Use the on-screen buttons or your existing cassette.", "connect.mp4"),
-    (8, "Pair in Zwift.", "On the device running Zwift, pair Virtual Gears as the trainer. Tap Start Shifting in Virtual Gears.", "pair.mp4"),
-    (5, "Add shifting to more apps.", "Add virtual shifting to riding apps that don't offer it themselves.", None),
+    (7, "Keep your cassette.", "A Zwift Cog and Click are optional. Choose Shift in Zwift for Zwift, ROUVY or RealVelo.", "connect.mp4"),
+    (8, "Pair in Zwift.", "In Zwift, pair Virtual Gears as the trainer and your optional Click as the controller. Tap Start Shifting in Virtual Gears.", "pair.mp4"),
+    (5, "Add shifting to more apps.", "For other apps, use the buttons or pair your Click with Virtual Gears.", None),
 ]
 
 
@@ -125,7 +125,8 @@ def build(out, shots):
         elif i == 3:
             text(card, (96, 94), "02   /   ON YOUR ZWIFT DEVICE", 45, BLUE)
             text(card, (96, 250), title, 119)
-            text(card, (98, 438), "Choose Virtual Gears as the trainer.", 78, bold=False)
+            text(card, (98, 415), "Choose Virtual Gears as the trainer.", 78, bold=False)
+            text(card, (98, 520), "Pair your optional Click with Zwift.", 64, BLUE, bold=False)
             ImageDraw.Draw(card).line((100, 625, 1818, 625), fill="#396180", width=3)
             text(card, (96, 705), "BACK IN VIRTUAL GEARS", 45, BLUE)
             text(card, (96, 810), "Tap Start Shifting. Then ride.", 88)

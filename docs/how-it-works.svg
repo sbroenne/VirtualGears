@@ -1,13 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420"
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 690" width="960" height="690"
      role="img" aria-labelledby="title desc">
-  <title id="title">Shift in Virtual Gears</title>
-  <desc id="desc">In Shift in Virtual Gears, your riding app talks to the iPhone, the iPhone talks to the
-    trainer, and shifting on the phone changes how hard the trainer feels
-    without anything on the bike moving.</desc>
+  <title id="title">Where to pair your optional Zwift Click</title>
+  <desc id="desc">In Shift in Zwift, pair the Click with Zwift, ROUVY or RealVelo.
+    In Shift in Virtual Gears, pair it with Virtual Gears or use the on-screen buttons.
+    The example below shows Virtual Gears changing resistance without moving the chain.</desc>
+  <rect width="960" height="690" rx="28" fill="#102840"/>
+  <g font-family="system-ui, sans-serif" text-anchor="middle" fill="white">
+    <text x="480" y="52" font-size="34" font-weight="700">Where does the optional Zwift Click pair?</text>
+    <g font-size="29" fill="#9bdcff" font-weight="600">
+      <text x="245" y="112">Shift in Zwift</text>
+      <text x="715" y="112">Shift in Virtual Gears</text>
+    </g>
+    <path d="M480 83V230M40 253H920" stroke="#557891" stroke-width="2"/>
+    <g font-size="27">
+      <text x="245" y="160">Zwift, ROUVY, RealVelo</text>
+      <text x="715" y="160">FulGaz, MyWhoosh</text>
+    </g>
+    <g font-size="32" font-weight="700" fill="#ffd681">
+      <text x="245" y="217">Click → Riding app</text>
+      <text x="715" y="217">Click → Virtual Gears</text>
+    </g>
+    <text x="480" y="308" font-size="27">Example: Shift in Virtual Gears</text>
+  </g>
 
   <style>
-    /* Drawn in greys and one amber so it reads on both the light and the dark
-       version of the site without needing two files. */
     .card   { fill: none; stroke: #9aa0a6; stroke-width: 2; rx: 14; }
     .screen { fill: #9aa0a6; opacity: .18; }
     .label  { font: 600 17px/1.3 system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -81,13 +97,14 @@
     }
   </style>
 
+  <g transform="translate(0 270)">
   <!-- The computer running the riding app -->
   <g>
     <rect class="card" x="60" y="120" width="176" height="118" rx="14"/>
     <rect class="screen" x="78" y="138" width="140" height="74" rx="6"/>
     <path class="wire" d="M 48 250 H 248"/>
     <text class="label" x="148" y="288">Your riding app</text>
-    <text class="sub" x="148" y="310">on your computer</text>
+    <text class="sub" x="148" y="310">on a separate device</text>
   </g>
 
   <!-- The iPhone running Virtual Gears -->
@@ -113,7 +130,7 @@
     </g>
 
     <text class="label" x="480" y="300">Virtual Gears</text>
-    <text class="sub" x="480" y="322">on your iPhone</text>
+    <text class="sub" x="480" y="322">on iPhone or iPad</text>
   </g>
 
   <!-- The trainer -->
@@ -126,7 +143,7 @@
     <text class="sub sizeHi" x="812" y="310">wheel size 2613 mm</text>
   </g>
 
-  <!-- Everything the riding app says, passed straight through -->
+  <path class="wire" d="M236 196H396M236 232H396M564 196H724M564 232H724"/>
   <circle class="dot flowA" r="4"/>
   <circle class="dot flowA d2" r="4"/>
   <circle class="dot flowA d3" r="4"/>
@@ -140,8 +157,9 @@
   <circle class="dot flowD" r="4"/>
   <circle class="dot flowD d2" r="4"/>
 
-  <text class="caption c1" x="480" y="384">Your riding app connects to the iPhone instead of the trainer.</text>
-  <text class="caption c2" x="480" y="384">Everything passes straight through, both ways.</text>
-  <text class="caption c3" x="480" y="384">Shift on the phone, and the trainer suddenly feels harder.</text>
-  <text class="caption c4" x="480" y="384">Nothing on the bike moved. Your chain never left its gear.</text>
+  <text class="caption c1" x="480" y="384">Pair your riding app with Virtual Gears, not the KICKR.</text>
+  <text class="caption c2" x="480" y="384">Your riding app controls the hills.</text>
+  <text class="caption c3" x="480" y="384">Tap Harder or shift with your Click to increase resistance.</text>
+  <text class="caption c4" x="480" y="384">Your chain stays in the same gear.</text>
+  </g>
 </svg>

@@ -22,7 +22,7 @@ Connect your KICKR to Virtual Gears on iOS or iPadOS 17 or later. Pair your ridi
 
 ## Where do I shift?
 
-**Prefer Shift in Zwift** for Zwift, ROUVY, RealVelo and other apps that support Zwift virtual shifting. For other apps, choose **Shift in Virtual Gears**.
+**Prefer Shift in Zwift** for Zwift, ROUVY, RealVelo and other apps that support Zwift virtual shifting. For other apps, choose **Shift in Virtual Gears**. [See the Zwift Click pairing diagram](docs/how-it-works.svg).
 
 | Shift in Zwift | Shift in Virtual Gears |
 |:---:|:---:|

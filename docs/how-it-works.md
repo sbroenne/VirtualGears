@@ -1,11 +1,13 @@
 ---
 app_store: true
-title: Zwift controls vs. on-screen virtual shifting
-description: Compare shifting in Zwift with using the on-screen buttons in Virtual Gears. See where your gear number appears and how to switch modes.
+title: Where to pair Zwift Click for virtual shifting
+description: Learn where to pair your Zwift Click for Zwift, ROUVY and RealVelo, when to use Virtual Gears instead and how to shift without a Click.
 ---
 <span id="shifting-modes-and-gearing"></span>
 
-# Where to shift
+<span id="where-to-shift"></span>
+
+# Where to shift and pair your Zwift Click
 
 ## Choose who controls the gears
 
@@ -15,7 +17,14 @@ description: Compare shifting in Zwift with using the on-screen buttons in Virtu
 
 **For other apps**, choose **Shift in Virtual Gears**. Tap **Easier** or **Harder**, or pair an original Zwift Click with **Virtual Gears**. Read your gear number here and use the standard 24 gears or [choose your own gear steps](first-ride.md#choosing-your-gears).
 
-Your riding app controls the hills in both modes. To switch modes, tap **Stop Shifting**, change your choice, then reconnect your riding app and tap **Start Shifting**.
+<details markdown>
+<summary>Show the Zwift Click pairing diagram and animated shifting example</summary>
+
+[![Shift in Zwift: pair the optional Click with the riding app. Shift in Virtual Gears: pair it with Virtual Gears. Both modes connect the riding app to Virtual Gears, not directly to the KICKR.](how-it-works.svg)](how-it-works.svg)
+
+</details>
+
+Your riding app controls the hills in both modes. To switch modes, tap **Stop Shifting**, change your choice, then reconnect your riding app. If you use a Click, [pair it with the app that now controls the gears](first-ride.md#adding-a-zwift-click). Tap **Start Shifting**.
 
 <figure markdown>
   ![Virtual Gears displaying a trainer-confirmed ratio of 2.40](screenshots/zwift-riding.png){ width="230" }
