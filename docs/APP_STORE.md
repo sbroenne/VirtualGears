@@ -18,9 +18,10 @@ were saved and verified on the 1.0.1 draft in App Store Connect on
 19 December 2026. The draft remains **Prepare for Submission**. The public
 1.0 listing is unchanged. Check the other proposed fields separately before
 the next submission.
-Build 23 predates the changes to KICKR selection and Click discovery. Before
-releasing those changes, upload a matching build and repeat the physical
-equipment checks, including discovery with one Click and with two nearby.
+The build 23 uploaded to Apple predates the KICKR selection and Click discovery
+changes. A [local development build](../DEVELOPMENT.md) with the same number
+rediscovered one physical Click on iPhone. The exact delay and two-Click
+case were not verified on hardware. Upload a new build number for release.
 
 ---
 

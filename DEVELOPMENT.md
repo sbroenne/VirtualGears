@@ -365,7 +365,14 @@ ID connects automatically; with several, the rider chooses in Settings or
 identifies a same-name Click by pressing a button. Reconnecting a saved
 Click, the pairing protocol and the KICKR and HEADWIND search windows are
 unchanged. The one-Click, same-name and replacement cases passed on iPhone
-and iPad simulators. The new timing has not been tested with physical Clicks.
+and iPad simulators.
+
+On 19 December 2026, an iPhone 17 Pro running iOS 27.3 with the local
+development build from `b9ba23e` connected automatically to one original
+Zwift Click. Tapping **Switch to another Zwift Click** started a fresh
+search and found that same Click again. The rider did not observe the
+intermediate checking message. The exact delay was not measured on the
+phone, and no second physical Click was available.
 
 The KICKR V5 is the only physically verified trainer. Discovery no longer
 rejects other KICKRs by name. An advertised name is not evidence that a
