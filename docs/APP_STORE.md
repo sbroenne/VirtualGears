@@ -13,10 +13,11 @@ Work top to bottom.
     needs to be confirmed after processing. The version has not been submitted
     for App Review.
 
-The English (U.S.) description below was saved and verified in App Store
-Connect on 19 December 2026 for the 1.0.1 draft (Prepare for Submission).
-Only the description was changed. The public 1.0 listing is unchanged.
-Check the other proposed fields separately before the next submission.
+The English (U.S.) description, product page header and search results image
+were saved and verified on the 1.0.1 draft in App Store Connect on
+19 December 2026. The draft remains **Prepare for Submission**. The public
+1.0 listing is unchanged. Check the other proposed fields separately before
+the next submission.
 The update changes presentation and documentation, not trainer or Bluetooth
 behavior, so the previously recorded physical iPad/KICKR gate remains applicable.
 
@@ -62,13 +63,11 @@ itself whenever `main` changes, so the policy cannot drift out of date.
 Apple accepted `Virtual Gears` as the public name. The app uses the same name on
 iPhone and iPad and when advertising itself as a trainer.
 
-## Stage 4 — Proposed next-version English (U.S.) listing
+## Stage 4 — English (U.S.) listing for 1.0.1
 
-On 22 November, the previous version of the English listing text and the Zwift
-correction in Stage 6 were saved on the 1.0.1 draft. The fields below are the
-reviewed proposals. App Information still shows **Virtual Gears**
-and **Virtual shifting for KICKR**. The proposed subtitle and artwork are
-still pending.
+App Information shows **Virtual Gears** and **Virtual shifting for KICKR**.
+The description below is saved on the draft. The proposed promotional text,
+keywords and numbered screenshots were not part of this update.
 
 | Field | Proposed value |
 |---|---|
@@ -118,18 +117,21 @@ and screenshots help riders decide; promotional text is editable separately
 and isn't a search-ranking field. Keep the remaining edits for a reviewed
 version. [Apple's search guidance](https://developer.apple.com/app-store/search/).
 
-**Local screenshot drafts:** `docs/app-store/next/` holds the proposed artwork.
+**Local screenshot drafts:** `docs/app-store/next/` holds the proposed screenshots.
 The [1.0 artwork is archived in Git][v1-artwork]. Use the numbered order in
 each next-version device folder: (1) add Zwift virtual shifting,
 (2) shift in Virtual Gears, (3) choose familiar gear steps, (4) try Demo,
 (5) keep the cassette if you prefer, (6) use a Cog if you have one. These are app-owned
-simulator screens, not photos of a physical ride or of Zwift. The App Store
-header centers the headline between the two ride screens. The search image
+simulator screens, not photos of a physical ride or of Zwift.
+
+**Creative assets saved on the draft:** The header (`VG-101-Header-3840x1646.png`)
+centers the headline between the two ride screens. The search results image
+(`VG-101-Search-3840x2560.png`)
 keeps Start Shifting, the gear ratio, gear number and shift buttons inside
 [Apple's safe area](https://developer.apple.com/help/app-store-connect/reference/app-information/creative-assets-specifications).
-[Regenerate both images](../Tools/RiderVideo/README.md#rider-artwork) from
-the simulator captures. Check the iPhone and iPad previews in App Store
-Connect before submitting the draft.
+Both placements were checked in App Store Connect's iPhone and iPad previews.
+The [full-size originals](app-store/next/creative/) are `header.png` and
+`search-result.png`. [Regenerate them from the simulator captures](../Tools/RiderVideo/README.md#rider-artwork).
 
 ### Historical reference — 1.0 listing copy and uploaded assets
 
