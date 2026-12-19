@@ -9,7 +9,9 @@ final class ClickCentralService: NSObject {
     private(set) var state: ProductConnectionState = .unavailable("Starting Bluetooth…") {
         didSet { updateStallWatch() }
     }
-    private(set) var candidates: [BluetoothCandidate] = []
+    private var discovery = ClickDiscovery()
+    private var selectionTask: Task<Void, Never>?
+    var candidates: [BluetoothCandidate] { discovery.candidates }
     private(set) var scanGeneration = 0
     private(set) var selectedID: UUID?
     private(set) var selectedName: String?
@@ -122,8 +124,7 @@ final class ClickCentralService: NSObject {
         guard !isScanning else { return }
 #if DEBUG
         if usesStagedScan {
-            scanGeneration += 1
-            state = .scanning
+            startDiscovery()
             return
         }
 #endif
@@ -138,20 +139,53 @@ final class ClickCentralService: NSObject {
     }
 
     private func beginScanning() {
-        scanGeneration += 1
         scanWhenPoweredOn = false
         if let peripheral { central.cancelPeripheralConnection(peripheral) }
-        candidates.removeAll()
         discovered.removeAll()
         central.scanForPeripherals(
             withServices: [serviceUUID],
             options: [CBCentralManagerScanOptionAllowDuplicatesKey: true]
         )
-        state = .scanning
+        startDiscovery()
         log("Scanning for original Zwift Click")
     }
 
+    private func startDiscovery() {
+        scanGeneration += 1
+        discovery = ClickDiscovery()
+        state = .scanning
+        scheduleSelection()
+    }
+
+    private func observe(_ candidate: BluetoothCandidate) {
+        guard isScanning else { return }
+        let previousDeadline = discovery.deadline
+        discovery.observe(candidate)
+        if discovery.deadline != previousDeadline { scheduleSelection() }
+    }
+
+    // Startup and Settings can be watching the same scan. Only the service
+    // should stop it and decide whether to connect.
+    private func scheduleSelection() {
+        selectionTask?.cancel()
+        let deadline = discovery.deadline
+        selectionTask = Task { [weak self] in
+            do {
+                try await Task.sleep(until: deadline, clock: .continuous)
+            } catch {
+                return
+            }
+            guard !Task.isCancelled, let self, self.isScanning,
+                  let choice = self.discovery.choice() else { return }
+            self.stopScanning(reconnectSavedDevice: false)
+            if case let .connect(id) = choice {
+                self.selectAndConnect(id)
+            }
+        }
+    }
+
     func stopScanning(reconnectSavedDevice: Bool = true) {
+        selectionTask?.cancel()
         scanWhenPoweredOn = false
         central.stopScan()
         if state == .scanning { state = .disconnected }
@@ -255,6 +289,7 @@ final class ClickCentralService: NSObject {
     }
 
     func disconnect() {
+        selectionTask?.cancel()
         desiredConnection = false
         scanWhenPoweredOn = false
         reconnectTask?.cancel()
@@ -621,15 +656,19 @@ extension ClickCentralService {
         candidates: [BluetoothCandidate] = [],
         state: ProductConnectionState = .ready,
         stalled: Bool = false,
-        identifying: UUID? = nil
+        identifying: UUID? = nil,
+        stagesScan: Bool = false
     ) {
-        selectedID = ScreenshotFixture.clickID
+        selectedID = name.isEmpty ? nil : ScreenshotFixture.clickID
         selectedName = name
-        self.candidates = candidates
+        discovery = ClickDiscovery()
+        for candidate in candidates {
+            discovery.observe(candidate)
+        }
         self.batteryLevel = batteryLevel
         connectionIsStalled = stalled
         identificationCandidateID = identifying
-        usesStagedScan = state == .scanning
+        usesStagedScan = stagesScan
         self.state = state
     }
 
@@ -638,7 +677,7 @@ extension ClickCentralService {
     }
 
     func stageDiscoveredCandidate(_ candidate: BluetoothCandidate) {
-        candidates = [candidate]
+        observe(candidate)
     }
 }
 #endif
@@ -673,7 +712,7 @@ extension ClickCentralService: @preconcurrency CBCentralManagerDelegate {
         advertisementData: [String: Any],
         rssi _: NSNumber
     ) {
-        guard !isSuspendedForDemo else { return }
+        guard !isSuspendedForDemo, isScanning else { return }
         let advertised = advertisementData[
             CBAdvertisementDataLocalNameKey
         ] as? String
@@ -683,7 +722,7 @@ extension ClickCentralService: @preconcurrency CBCentralManagerDelegate {
             id: peripheral.identifier,
             name: name
         )
-        candidates.absorb(item)
+        observe(item)
     }
 
     func centralManager(

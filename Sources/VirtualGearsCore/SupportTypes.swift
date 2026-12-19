@@ -174,6 +174,35 @@ public enum DeviceDiscoveryPolicy {
     public static let pollInterval = Duration.milliseconds(500)
 }
 
+/// One window per scan, shared by startup and Settings. A Click that wakes
+/// near the end of the initial search still gets the full grace period.
+public struct ClickDiscovery {
+    public private(set) var candidates: [BluetoothCandidate] = []
+    public private(set) var deadline: ContinuousClock.Instant
+
+    public init(startingAt now: ContinuousClock.Instant = .now) {
+        deadline = now + DeviceDiscoveryPolicy.searchDuration
+    }
+
+    public mutating func observe(
+        _ candidate: BluetoothCandidate,
+        at now: ContinuousClock.Instant = .now
+    ) {
+        guard candidate.compatibility.isUsable else { return }
+        if candidates.isEmpty {
+            deadline = now + .milliseconds(1_500)
+        }
+        candidates.absorb(candidate)
+    }
+
+    /// nil means keep scanning. Only distinct device IDs count, not names
+    /// or repeated advertisements from the same remote.
+    public func choice(at now: ContinuousClock.Instant = .now) -> TrainerChoice? {
+        guard now >= deadline else { return nil }
+        return TrainerPicker.choice(from: candidates.map { DiscoveredTrainer(id: $0.id) })
+    }
+}
+
 /// Both devices go to sleep on their own, and CoreBluetooth waits for them
 /// forever without complaining. Every screen that can be left waiting shows the
 /// same words, so the rider only has to learn them once.
@@ -188,7 +217,7 @@ public enum WakeInstruction {
             + "connects on its own as soon as it wakes up."
     public static let click =
         "The Click sleeps to save its battery. Press either of its buttons "
-            + "once. Virtual Gears connects on its own as soon as it wakes up."
+            + "once to wake it. If more than one Click is nearby, choose yours."
     public static let headwind =
         "Keep the Headwind plugged in. It advertises even when the fan is stopped."
 }

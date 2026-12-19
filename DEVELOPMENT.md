@@ -31,12 +31,11 @@ Build 1.0 (17) exposed a real-device discovery regression on 2026-08-21: Setting
 found one original Zwift Click but remained on "Checking for others" and never
 saved it, so the Ready to shift screen correctly had no configured Click status
 to show. The discovery deadline had been owned by a SwiftUI change callback that
-could miss scanning starting during first appearance. It is now keyed to both
-the service's scan generation and current scanning state, including scans that
-start before the view's change observer is installed. Startup now runs Click and
-Headwind discovery independently and applies the trainer's tested selection
-rule to both: one result connects automatically, while multiple results are not
-guessed. The corrected development build was installed over USB on the same
+could miss scanning starting during first appearance. The fix at the time
+tracked both the scan generation and scanning state, including scans already
+underway when the view appeared. Startup began looking for the Click and
+Headwind independently, connecting a single result without guessing between
+multiple devices. The corrected development build was installed over USB on the same
 iPhone 17 Pro that exposed the regression; after waking the original Click with
 a button press, it was saved, connected automatically and appeared in the app.
 
@@ -347,23 +346,31 @@ covered by the simulator matrix rather than physical XCTest.
 The first physical Click discovery attempt found the original Click but remained
 on "Found one. Checking for others…" after the search window. A direct Mac probe
 then found the same Click at -59 dBm, connected, reported a 100% battery and read
-its button presses, ruling out a sleeping or unavailable accessory. The settings
-discovery window now keeps an absolute view-state deadline driven by a timer
-rather than a SwiftUI `.task(id:)`, so candidate-driven view updates cannot
-discard the deadline. The single-candidate regression passes on iPhone and iPad
-simulators. The corrected build was installed on the iPad on 25 August 2026;
+its button presses, ruling out a sleeping or unavailable accessory. The fix
+at the time used a timer so view updates couldn't discard the deadline.
+The single-candidate regression passed on iPhone and iPad simulators.
+The corrected build was installed on the iPad on 25 August 2026;
 after the Click was woken, the startup screen found and selected the sole
 original Click automatically. Physical sole-device discovery is therefore
 validated.
 
-On 9 November 2026 a rider found the eight-second "Checking for others" wait
-pointless when only one Click is ever nearby. Click discovery, both at startup
-and in Settings, now connects the first Click as soon as it is seen; only
-several Clicks seen together still wait for the full window and the
-choose-or-identify flow. The KICKR and HEADWIND searches are unchanged. The start
-screen also lists the Click as "Looking…" or "Not set up" until one is saved,
-instead of hiding the row. Simulator UI tests pass; the faster connection has
-not yet been checked with the physical Click.
+The November change to connect the first Click immediately avoided waiting
+eight seconds, but could select the wrong remote. Startup and Settings
+(including switching a saved Click) now search for up to eight seconds for
+the first Click, then allow 1.5 seconds for others, even on a late first sighting.
+`ClickCentralService` owns the deadline so opening Settings during startup
+doesn't create a second timer or restart the search.
+Repeated advertisements from one Bluetooth ID don't restart the timer. One
+ID connects automatically; with several, the rider chooses in Settings or
+identifies a same-name Click by pressing a button. Reconnecting a saved
+Click, the pairing protocol and the KICKR and HEADWIND search windows are
+unchanged. The one-Click, same-name and replacement cases passed on iPhone
+and iPad simulators. The new timing has not been tested with physical Clicks.
+
+The KICKR V5 is the only physically verified trainer. Discovery no longer
+rejects other KICKRs by name. An advertised name is not evidence that a
+trainer accepts wheel-size commands. The service and characteristic checks,
+command confirmations and wheel-size restoration still apply.
 
 The complete required Bluetooth gate was then checked manually on the same iPad
 Air with the physically validated KICKR V5 and original Zwift Click: KICKR

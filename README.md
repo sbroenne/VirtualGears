@@ -14,7 +14,7 @@ Virtual Gears is a **free iPhone and iPad app**. In both modes, it changes the [
 
 ## Will it work with my setup?
 
-We've tested [Zwift virtual shifting on the **Wahoo KICKR V5**](docs/requirements.md#can-i-use-zwift-virtual-shifting-on-a-kickr-v5). Other direct-drive KICKRs are expected to work but haven't been verified model by model. [Check your trainer and riding app](docs/requirements.md).
+We've tested [Zwift virtual shifting on the **Wahoo KICKR V5**](docs/requirements.md#can-i-use-zwift-virtual-shifting-on-a-kickr-v5). We haven't verified other KICKR models. [Check your riding app](docs/requirements.md#which-riding-apps-have-been-tested) or [tell us how your setup works](docs/support.md).
 
 **KICKR → Virtual Gears on iPhone or iPad → riding app on a separate device**
 

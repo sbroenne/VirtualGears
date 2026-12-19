@@ -34,7 +34,7 @@ Leave your chain in one gear. Virtual Gears changes the [wheel size setting on y
 
 Connect your KICKR to Virtual Gears. In your riding app, pair **Virtual Gears** as the trainer, not the KICKR.
 
-We've tested [Zwift virtual shifting on the **Wahoo KICKR V5**](requirements.md#can-i-use-zwift-virtual-shifting-on-a-kickr-v5). Other direct-drive KICKRs are expected to work but haven't been verified model by model. [Check your trainer and riding app](requirements.md).
+We've tested [Zwift virtual shifting on the **Wahoo KICKR V5**](requirements.md#can-i-use-zwift-virtual-shifting-on-a-kickr-v5). We haven't verified other KICKR models. [Check your riding app](requirements.md#which-riding-apps-have-been-tested) or [tell us how your setup works](support.md).
 
 ## Where do I shift?
 

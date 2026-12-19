@@ -93,12 +93,14 @@ struct VirtualGearsHomeView: View {
     }
 
     private func discoverOptionalEquipment() async {
-        let needsClick = !store.configuration.usesClick
-        let needsHeadwind = !store.configuration.usesHeadwind
-
-        async let clickDiscovery: Void = discoverClick(ifNeeded: needsClick)
-        async let headwindDiscovery: Void = discoverHeadwind(ifNeeded: needsHeadwind)
-        _ = await (clickDiscovery, headwindDiscovery)
+        if store.configuration.shiftingMode != .independent {
+            click.disconnect()
+        } else if store.configuration.usesClick {
+            click.autoConnectSavedDevice()
+        } else {
+            click.startScanning()
+        }
+        await discoverHeadwind(ifNeeded: !store.configuration.usesHeadwind)
     }
 
     private func waitUntilScanning(
@@ -113,42 +115,6 @@ struct VirtualGearsHomeView: View {
             }
         }
         return false
-    }
-
-    private func discoverClick(ifNeeded needed: Bool) async {
-        guard store.configuration.shiftingMode == .independent else {
-            click.stopScanning(reconnectSavedDevice: false)
-            click.disconnect()
-            return
-        }
-        guard needed else {
-            click.autoConnectSavedDevice()
-            return
-        }
-        click.startScanning()
-        guard await waitUntilScanning({ click.isScanning }) else { return }
-        let generation = click.scanGeneration
-        // Connect as soon as a Click turns up rather than waiting out the
-        // window; several arriving together are still left for the rider.
-        let deadline = ContinuousClock.now + DeviceDiscoveryPolicy.searchDuration
-        while click.candidates.isEmpty, ContinuousClock.now < deadline {
-            do {
-                try await Task.sleep(for: .milliseconds(250))
-            } catch {
-                return
-            }
-        }
-        guard !store.configuration.usesClick,
-              store.configuration.shiftingMode == .independent,
-              click.scanGeneration == generation else { return }
-        let seen = click.candidates.map { DiscoveredTrainer(id: $0.id) }
-        guard case let .connect(id) = TrainerPicker.choice(from: seen),
-              let candidate = click.candidates.first(where: { $0.id == id })
-        else {
-            click.stopScanning(reconnectSavedDevice: false)
-            return
-        }
-        click.selectAndConnect(candidate.id)
     }
 
     private func discoverHeadwind(ifNeeded needed: Bool) async {
@@ -518,12 +484,19 @@ struct StartupView: View {
         } else if store.configuration.shiftingMode == .independent {
             // Without a saved Click the row still shows, so a rider can tell
             // "being looked for" from "not set up".
-            let searching = click.isScanning || click.state.isConnectionInProgress
+            let detail: String
+            if click.isScanning {
+                detail = click.candidates.isEmpty ? "Looking…" : "Checking for others…"
+            } else if click.state.isConnectionInProgress {
+                detail = "Connecting…"
+            } else {
+                detail = click.candidates.count > 1 ? "Choose in Settings" : "Not set up"
+            }
             items.append(
                 ConnectionStatusItem(
                     id: "click",
                     name: "Zwift Click",
-                    detail: searching ? "Looking…" : "Not set up",
+                    detail: detail,
                     state: .pending
                 )
             )

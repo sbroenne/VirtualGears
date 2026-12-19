@@ -53,7 +53,7 @@ private enum DesignedUXState: String, CaseIterable {
     case trainerConnected = "equipment/trainer-connected"
     case trainerSearching = "equipment/trainer-searching"
     case trainerResults = "equipment/trainer-results"
-    case trainerUnsupported = "equipment/trainer-unsupported"
+    case trainerUntested = "equipment/trainer-untested"
     case trainerTimedOut = "equipment/trainer-timed-out"
     case trainerBluetoothIssue = "equipment/trainer-bluetooth-issue"
     case trainerStalled = "equipment/trainer-stalled"
@@ -115,7 +115,7 @@ private let uxCoverageManifest: [DesignedUXState: String] = {
         .settingsConnected, .settingsMissingParkedGear, .settingsUnsafeGears,
         .wheelSizeDefault, .wheelSizeShortcut, .wheelSizeValid,
         .wheelSizeInvalid, .trainerConnected,
-        .trainerSearching, .trainerResults, .trainerUnsupported,
+        .trainerSearching, .trainerResults, .trainerUntested,
         .trainerTimedOut, .trainerBluetoothIssue, .trainerStalled,
         .clickConnected, .clickLowBattery, .clickDuplicatePrompt,
         .clickIdentifying, .headwindSetup,
@@ -304,22 +304,33 @@ final class VirtualGearsUITests: XCTestCase {
         assertVisible("screen.settings")
         app.staticTexts["Zwift Click"].firstMatch.tap()
 
-        // The fixture finds its Click one second in; it must be saved at once
-        // rather than after the full eight-second search window.
+        XCTAssertTrue(app.staticTexts["Found one. Checking for others…"].waitForExistence(timeout: 3))
         XCTAssertTrue(
             app.staticTexts["Your Click"].waitForExistence(timeout: 4),
-            "A sole Click was not selected as soon as it was found"
+            "A sole Click should connect after the grace period, not the full search"
         )
+    }
+
+    func testStartupOffersBothSameNameClicksForIdentificationInSettings() {
+        launch("-shotStartupClickChoice")
+        let choice = app.descendants(matching: .any).matching(
+            NSPredicate(format: "identifier == 'status.click' AND label == 'Zwift Click, Choose in Settings'")
+        ).firstMatch
+        XCTAssertTrue(choice.waitForExistence(timeout: 6))
+        app.buttons["Settings"].tap()
+        app.buttons["Zwift Click, Not added"].tap()
+        XCTAssertTrue(app.buttons["Identify by pressing a button"].waitForExistence(timeout: 3))
+        XCTAssertFalse(app.staticTexts["Your Click"].exists)
     }
 
     func testSwitchingClickSavesValidatedReplacement() {
         openSettingsDestination("Zwift Click", fixture: "-shotSettingsClickSwitchCandidate")
         app.buttons["Switch to another Zwift Click"].tap()
         XCTAssertTrue(
-            app.staticTexts["Your Click"].waitForExistence(timeout: 12),
+            app.staticTexts["Replacement Click"].waitForExistence(timeout: 5),
             "The validated replacement was not saved"
         )
-        XCTAssertTrue(app.staticTexts["Replacement Click"].exists)
+        XCTAssertTrue(app.buttons["Switch to another Zwift Click"].exists)
         app.navigationBars.buttons.firstMatch.tap()
         let savedReplacement = app.buttons.matching(
             NSPredicate(format: "label BEGINSWITH %@", "Zwift Click, Replacement Click,")
@@ -328,6 +339,21 @@ final class VirtualGearsUITests: XCTestCase {
             savedReplacement.waitForExistence(timeout: 5),
             "Settings still shows the previous Click"
         )
+    }
+
+    func testSwitchingClickLetsRiderChooseWhenReplacementArrivesSecond() {
+        openSettingsDestination("Zwift Click", fixture: "-shotSettingsClickSwitchChoice")
+        app.buttons["Switch to another Zwift Click"].tap()
+        let replacement = app.buttons["Replacement Click"]
+        XCTAssertTrue(replacement.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["Zwift Click"].exists)
+        replacement.tap()
+        XCTAssertTrue(app.buttons["Switch to another Zwift Click"].waitForExistence(timeout: 3))
+        app.navigationBars.buttons.firstMatch.tap()
+        let saved = app.buttons.matching(
+            NSPredicate(format: "label BEGINSWITH %@", "Zwift Click, Replacement Click,")
+        ).firstMatch
+        XCTAssertTrue(saved.waitForExistence(timeout: 5))
     }
 
     func testRejectedSavedClickIdentityClearsAndResumesDiscovery() {
@@ -1356,11 +1382,11 @@ final class VirtualGearsUITests: XCTestCase {
         openSettingsDestination("Trainer", fixture: "-shotSettingsResults")
         assertVisibleElement(app.buttons["Wahoo KICKR 7B20"])
         capture(.trainerResults)
-        openSettingsDestination("Trainer", fixture: "-shotSettingsUnsupported")
-        assertVisibleElement(app.staticTexts.matching(
-            NSPredicate(format: "label CONTAINS[c] %@", "Wheel-on trainers")
-        ).firstMatch)
-        capture(.trainerUnsupported)
+        openSettingsDestination("Trainer", fixture: "-shotSettingsUntestedTrainer")
+        let untestedTrainer = app.buttons["Wahoo KICKR SNAP 7B20"]
+        assertVisibleElement(untestedTrainer)
+        XCTAssertTrue(untestedTrainer.isEnabled)
+        capture(.trainerUntested)
         openSettingsDestination("Trainer", fixture: "-shotSettingsTimedOut")
         assertVisibleElement(app.staticTexts["No trainer found"])
         capture(.trainerTimedOut)

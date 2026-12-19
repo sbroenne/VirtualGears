@@ -26,9 +26,10 @@ No. Keep your cassette and use the on-screen buttons in **Shift in Virtual Gears
 | Your trainer | Can I use Virtual Gears? |
 |---|---|
 | **Wahoo KICKR V5** | **Yes.** Virtual shifting has been tested on this trainer. |
-| Other direct-drive Wahoo KICKRs, including CORE and MOVE | Expected to work, but not verified model by model. |
-| KICKR ROLLR | Unknown. Virtual shifting hasn't been verified on this model. |
-| KICKR SNAP, KICKR BIKE, or a trainer from another brand | Not supported. |
+| Other Wahoo KICKRs | We haven't verified virtual shifting on other models. |
+| Trainers from other brands | Virtual Gears looks for Wahoo KICKRs only. |
+
+Trying another KICKR? Finding it over Bluetooth doesn't guarantee it can [change the wheel size setting](how-it-works.md#how-does-virtual-shifting-work). [Tell us what worked or went wrong](support.md) and include your trainer model, riding app and shifting mode.
 
 <span id="what-about-zwifts-own-virtual-shifting"></span>
 
