@@ -1,8 +1,13 @@
 ---
-title: Set up your first ride with Virtual Gears
-description: Connect your KICKR and riding app, choose who controls the gears and make your first shift.
+app_store: true
+title: How to pair your Wahoo KICKR with Zwift
+description: Set up virtual shifting on your Wahoo KICKR. Connect Virtual Gears to Zwift or another riding app, choose your gears and pair an optional Zwift Click.
 ---
 # Set up your first ride
+
+**KICKR → Virtual Gears on iPhone or iPad → riding app on a separate device**
+
+--8<-- "overrides/download.md"
 
 1. **Connect your KICKR.** Pedal to wake the trainer. Open Virtual Gears on your iPhone or iPad, allow Bluetooth and select your trainer if asked.
 2. **Set up your bike.** Tell Virtual Gears which chainrings and cassette or single sprocket you use. Move the chain to the recommended gear and confirm it. If you use a [custom wheel circumference](safety.md#if-you-set-a-custom-wheel-circumference), enter it before shifting.

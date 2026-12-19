@@ -1,8 +1,13 @@
 ---
+app_store: true
 title: Try virtual shifting without a trainer
-description: Tap Try Demo to shift with on-screen buttons, compare gear steps and explore optional fan controls without connecting equipment or changing your saved setup.
+description: Try virtual shifting on your iPhone or iPad without a KICKR or Zwift Click. Explore the on-screen controls and compare gear steps in the free Virtual Gears app.
 ---
 # Try virtual shifting without a trainer
+
+Demo runs inside the free Virtual Gears app on your iPhone or iPad. You don't need a trainer or a second device.
+
+--8<-- "overrides/download.md"
 
 Tap **Try Demo** while Virtual Gears is looking for a trainer. In **1.0.1**,
 you can also tap **Try Demo** on the first bike setup screen without

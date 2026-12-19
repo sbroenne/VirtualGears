@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block extrahead %}
+  {{ super() }}
+  {% if page and page.is_homepage %}
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "MobileApplication",
+        "name": {{ config.site_name | tojson }},
+        "description": {{ page.meta.description | tojson }},
+        "url": {{ page.canonical_url | tojson }},
+        "applicationCategory": "SportsApplication",
+        "operatingSystem": ["iOS 17 or later", "iPadOS 17 or later"],
+        "installUrl": "https://apps.apple.com/app/virtual-gears/id6798974307",
+        "offers": {"@type": "Offer", "price": 0, "priceCurrency": "USD"}
+      }
+    </script>
+  {% endif %}
+  {% if page and page.meta.app_store %}
+    <meta name="apple-itunes-app" content="app-id=6798974307">
+    <style>
+      .store-download { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; }
+      .store-qr { display: none; }
+      @media screen and (min-width: 60em) and (pointer: fine) {
+        .store-qr { display: flex; align-items: center; gap: .5rem; }
+      }
+    </style>
+  {% endif %}
+{% endblock %}

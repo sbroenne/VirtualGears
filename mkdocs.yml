@@ -19,6 +19,7 @@ exclude_docs: |
 
 theme:
   name: material
+  custom_dir: overrides
   logo: logo.png
   favicon: logo.png
   palette:
@@ -37,7 +38,6 @@ theme:
         icon: material/weather-sunny
         name: Switch to light
   features:
-    - navigation.instant
     - navigation.top
     - navigation.footer
     - content.code.copy
@@ -55,6 +55,8 @@ nav:
   - Support: support.md
 
 markdown_extensions:
+  - pymdownx.snippets:
+      check_paths: true
   - admonition
   - attr_list
   - md_in_html

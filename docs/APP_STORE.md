@@ -13,14 +13,12 @@ Work top to bottom.
     needs to be confirmed after processing. The version has not been submitted
     for App Review.
 
-The listing below is the repository's copy source for both shifting modes. The
-last recorded App Store Connect update was on 2 December 2026 for 1.0.1 (23); live
-metadata must be checked and synchronized separately before the next submission.
+The English (U.S.) description below was saved and verified in App Store
+Connect on 19 December 2026 for the 1.0.1 draft (Prepare for Submission).
+Only the description was changed. The public 1.0 listing is unchanged.
+Check the other proposed fields separately before the next submission.
 The update changes presentation and documentation, not trainer or Bluetooth
 behavior, so the previously recorded physical iPad/KICKR gate remains applicable.
-
-This status is the repository snapshot from 24 November 2026. Live App Store
-Connect metadata has not been rechecked in this change.
 
 ---
 
@@ -83,21 +81,29 @@ still pending.
 
 > Add Zwift virtual shifting to your older Wahoo KICKR. And add virtual shifting to riding apps that don't offer it themselves. Use a Zwift Cog and Click, or keep the cassette you already have.
 >
-> The Wahoo KICKR V5 is physically tested. Other direct-drive KICKR models are expected to work but have not been verified model by model. The Cog and Click are optional; you can use the cassette and on-screen buttons you already have.
+> Leave the chain in one gear and change how hard it feels to pedal. Virtual Gears connects your KICKR to your riding app through an iPhone or iPad.
+>
+> SHIFT IN ZWIFT
+>
+> Change gears and see your gear number in Zwift. If you use a Click, pair it with Zwift. We've tested this mode with Zwift and with RealVelo on Windows on a Wahoo KICKR V5.
+>
+> ADD VIRTUAL SHIFTING TO VIRTUALLY ANY INDOOR RIDING APP
+>
+> Your app controls the hills. Choose Shift in Virtual Gears and tap Easier or Harder on your iPhone or iPad. Use 24 ready-made gears or match the gear steps of your outdoor bike. We've tested this mode with FulGaz on macOS and Windows, and RealVelo and MyWhoosh on Windows.
+>
+> Start with your cassette and the on-screen buttons. For handlebar buttons, pair an original Zwift Click with Virtual Gears. Prefer a single sprocket? Fit a Zwift Cog. You can use either accessory on its own.
 >
 > YOUR FIRST RIDE
 >
-> Run Virtual Gears on your iPhone or iPad and Zwift on a separate device. Pair Virtual Gears as the trainer in Zwift, then tap Start Shifting in Virtual Gears. Zwift handles the gears and the hills.
+> Connect your KICKR to Virtual Gears and confirm where to leave the chain. On a separate device, pair your riding app with Virtual Gears as the trainer, not the KICKR. Tap Start Shifting when you're ready. Stop Shifting restores normal gearing without ending your ride.
 >
-> SHIFT IN VIRTUAL GEARS
->
-> Add virtual shifting in an app that doesn't offer its own. Tap Easier or Harder in Virtual Gears, or pair an original Zwift Click for handlebar buttons. Your riding app still controls the hills. Use 24 ready-made gears or match the gear steps of your outdoor bike.
->
-> No trainer nearby? Tap Try Demo to explore the on-screen gears without connecting any equipment.
+> No trainer nearby? Tap Try Demo in Virtual Gears to explore the controls without connecting any equipment. No account, advertising or tracking.
 >
 > COMPATIBILITY
 >
-> Tested on a KICKR V5 with Zwift, RealVelo on Windows, FulGaz on macOS and Windows, and MyWhoosh on Windows. To shift inside a riding app, it must support Zwift virtual shifting. Other direct-drive KICKR models and apps that connect to Bluetooth smart trainers are expected to work but have not been verified model by model. Neither mode supports fixed-power ERG workouts. See https://sbroenne.github.io/VirtualGears/requirements/ for details.
+> Tested on a Wahoo KICKR V5. Other direct-drive KICKRs are expected to work but haven't been verified model by model. KICKR ROLLR is unverified. KICKR SNAP and KICKR BIKE are unsupported.
+>
+> Apps that control a Bluetooth smart trainer over FTMS to simulate hills should work with Shift in Virtual Gears. To shift inside the riding app itself, it must support Zwift virtual shifting. Neither mode supports fixed-power ERG workouts. Check your setup at https://sbroenne.github.io/VirtualGears/requirements/
 >
 > Virtual Gears is an independent app, not affiliated with Wahoo or Zwift.
 
