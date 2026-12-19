@@ -124,9 +124,10 @@ each next-version device folder: (1) add Zwift virtual shifting,
 (2) shift in Virtual Gears, (3) choose familiar gear steps, (4) try Demo,
 (5) keep the cassette if you prefer, (6) use a Cog if you have one. These are app-owned
 simulator screens, not photos of a physical ride or of Zwift. The proposed
-header uses the approved headline, subline and equipment line. The search image
-has no overlaid text so it can be cropped. Review in Apple's preview before any
-upload.
+header pairs the approved headline, subline and equipment line with the two
+ride screens. The search image shows setup and both modes without overlaid
+text so it can be cropped. [Regenerate both images](../Tools/RiderVideo/README.md#rider-artwork)
+from the simulator captures. Review in Apple's preview before any upload.
 
 ### Historical reference — 1.0 listing copy and uploaded assets
 

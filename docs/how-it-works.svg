@@ -3,7 +3,7 @@
   <title id="title">Where to pair your optional Zwift Click</title>
   <desc id="desc">In Shift in Zwift, pair the Click with Zwift, ROUVY or RealVelo.
     In Shift in Virtual Gears, pair it with Virtual Gears or use the on-screen buttons.
-    The example below shows Virtual Gears changing resistance without moving the chain.</desc>
+    The example below shows a harder shift increasing the trainer's wheel size setting without moving the chain.</desc>
   <rect width="960" height="690" rx="28" fill="#102840"/>
   <g font-family="system-ui, sans-serif" text-anchor="middle" fill="white">
     <text x="480" y="52" font-size="34" font-weight="700">Where does the optional Zwift Click pair?</text>
@@ -136,8 +136,11 @@
   <!-- The trainer -->
   <g>
     <rect class="card" x="724" y="120" width="176" height="118" rx="14"/>
-    <circle class="screen" cx="812" cy="179" r="40"/>
-    <circle class="wire" cx="812" cy="179" r="40"/>
+    <g transform="translate(812 179)" fill="none" stroke-width="4">
+      <circle class="sizeLo" r="40" stroke="#91d6ff"/>
+      <circle class="sizeHi" r="50" stroke="#ffd681"/>
+      <circle r="6" fill="#d9edfa"/>
+    </g>
     <text class="label" x="812" y="288">Your trainer</text>
     <text class="sub sizeLo" x="812" y="310">wheel size 2105 mm</text>
     <text class="sub sizeHi" x="812" y="310">wheel size 2613 mm</text>
@@ -159,7 +162,7 @@
 
   <text class="caption c1" x="480" y="384">Pair your riding app with Virtual Gears, not the KICKR.</text>
   <text class="caption c2" x="480" y="384">Your riding app controls the hills.</text>
-  <text class="caption c3" x="480" y="384">Tap Harder or shift with your Click to increase resistance.</text>
+  <text class="caption c3" x="480" y="384">Shift harder and the KICKR uses a larger wheel size setting.</text>
   <text class="caption c4" x="480" y="384">Your chain stays in the same gear.</text>
   </g>
 </svg>

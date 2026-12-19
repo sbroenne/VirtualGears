@@ -4,6 +4,8 @@ description: Learn what Start Shifting and Stop Shifting do, why the physical ch
 ---
 # Safety
 
+Both shifting modes [change the KICKR's wheel size setting](how-it-works.md#how-does-virtual-shifting-work) to make pedalling easier or harder.
+
 Tap **Stop Shifting** before moving the chain to another sprocket or changing
 shifting modes. When the trainer confirms the reset, normal resistance returns
 and your riding app stays connected. Tap **Start Shifting** when you're ready

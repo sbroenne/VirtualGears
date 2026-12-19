@@ -26,6 +26,16 @@ description: Learn where to pair your Zwift Click for Zwift, ROUVY and RealVelo,
 
 Your riding app controls the hills in both modes. To switch modes, tap **Stop Shifting**, change your choice, then reconnect your riding app. If you use a Click, [pair it with the app that now controls the gears](first-ride.md#adding-a-zwift-click). Tap **Start Shifting**.
 
+## How does virtual shifting work?
+
+In both modes, Virtual Gears temporarily changes the **wheel circumference setting** on your KICKR. This is the distance the trainer uses for one turn of the wheel. A smaller setting makes pedalling feel easier. A larger one makes it feel harder. Your bike stays in the same physical gear.
+
+![Three virtual wheel sizes: smaller for an easier gear, normal when shifting is off, and larger for a harder gear.](virtual-wheel.svg){ width="720" }
+
+Tap **Stop Shifting** to restore the normal wheel size without ending your ride. If you've set a custom wheel size in the Wahoo app, [enter the same value in Virtual Gears](safety.md#if-you-set-a-custom-wheel-circumference) before you ride.
+
+## What will I see on my screen?
+
 <figure markdown>
   ![Virtual Gears displaying a trainer-confirmed ratio of 2.40](screenshots/zwift-riding.png){ width="230" }
   ![Virtual Gears displaying gear 12 of 24 above its two shift buttons](screenshots/riding.png){ width="230" }

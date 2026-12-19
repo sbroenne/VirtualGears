@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 264" width="720" height="264"
+     role="img" aria-labelledby="title description">
+  <title id="title">How the KICKR wheel size setting changes the feel of a gear</title>
+  <desc id="description">A smaller virtual wheel makes pedalling easier. Stop Shifting restores normal size. A larger virtual wheel makes pedalling harder. The physical wheel does not change.</desc>
+  <defs>
+    <g id="wheel" fill="none" stroke="currentColor">
+      <circle r="60" stroke-width="5"/>
+      <path d="M-58 0H58M0-58V58M-41-41L41 41M-41 41L41-41" stroke-width="2" opacity=".55"/>
+      <circle r="8" fill="currentColor"/>
+    </g>
+  </defs>
+  <rect width="720" height="264" rx="24" fill="#102540"/>
+  <path d="M40 172H680" stroke="#7799b8" stroke-width="2"/>
+  <use href="#wheel" transform="translate(120 129) scale(.68)" color="#91d6ff"/>
+  <use href="#wheel" transform="translate(360 109)" color="white"/>
+  <use href="#wheel" transform="translate(600 94) scale(1.25)" color="#ffd681"/>
+  <g font-family="system-ui, sans-serif" text-anchor="middle">
+    <g font-size="29" fill="white" font-weight="700">
+      <text x="120" y="211">Easier</text>
+      <text x="360" y="211">Normal</text>
+      <text x="600" y="211">Harder</text>
+    </g>
+    <g font-size="23" fill="#c6e1f6">
+      <text x="120" y="242">Smaller setting</text>
+      <text x="360" y="242">Shifting off</text>
+      <text x="600" y="242">Larger setting</text>
+    </g>
+  </g>
+</svg>

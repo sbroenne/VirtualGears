@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/banner.png" alt="Add Zwift virtual shifting to your older Wahoo KICKR, and add virtual shifting to riding apps that don't offer it themselves. Use a Zwift Cog and Click, or keep the cassette you already have.">
+  <img src="docs/banner.png" alt="Virtual Gears simulator screens: the gear ratio set by the riding app, and gear 12 with Easier and Harder buttons.">
 </p>
 
 # Virtual Gears
@@ -8,7 +8,7 @@ Add Zwift virtual shifting to your older Wahoo KICKR.
 And add virtual shifting to riding apps that don't offer it themselves.
 Use a Zwift Cog and Click, or keep the cassette you already have.
 
-Virtual Gears is a **free iPhone and iPad app**. Leave your bike in one gear. When you shift, your KICKR changes how hard it feels to pedal without moving the chain.
+Virtual Gears is a **free iPhone and iPad app**. In both modes, it changes the [wheel size setting on your KICKR](docs/how-it-works.md#how-does-virtual-shifting-work) to make pedalling easier or harder. Your chain stays in one gear.
 
 **[Download on the App Store](https://apps.apple.com/app/virtual-gears/id6798974307)** · [Try the demo without a trainer](docs/demo.md) · [Set up your first ride](docs/first-ride.md)
 

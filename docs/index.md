@@ -1,52 +1,64 @@
 ---
 app_store: true
+hide:
+  - toc
 title: Zwift virtual shifting for Wahoo KICKR V5
 description: Add Zwift virtual shifting to your older Wahoo KICKR. And add virtual shifting to riding apps that don't offer it themselves. Free on iPhone and iPad.
 ---
-<span id="virtual-gears"></span><span id="what-it-is"></span>
+<div class="ride-intro" id="virtual-gears" markdown>
+<div id="what-it-is" markdown>
+
+**Free for iPhone and iPad**
 
 # Add Zwift virtual shifting to your older Wahoo KICKR
 
 And add virtual shifting to riding apps that don't offer it themselves.
 
 Use a Zwift Cog and Click, or keep the cassette you already have.
+</div>
 
-Virtual Gears is a **free iPhone and iPad app**. Leave your bike in one gear. When you shift, your KICKR changes how hard it feels to pedal without moving the chain.
-
-We've tested [Zwift virtual shifting on the **Wahoo KICKR V5**](requirements.md#can-i-use-zwift-virtual-shifting-on-a-kickr-v5). Other direct-drive KICKRs are expected to work but haven't been verified model by model. [Check your trainer and riding app](requirements.md).
-
-<span id="start-with-the-bike"></span><span id="the-physical-fact-it-cannot-guess"></span><span id="optional-accessories"></span><span id="headwind-control"></span>
+![Virtual Gears simulator screens: the riding app sets the ratio on the left. On the right, Virtual Gears shows gear 12 and the Easier and Harder buttons.](ride-preview.png){ width="960" height="823" }
+</div>
 
 --8<-- "overrides/download.md"
 
-[Try the demo without a trainer](demo.md) · [Set up your first ride](first-ride.md)
+[Try Demo without a trainer](demo.md) · [First ride setup](first-ride.md)
 
-## How does it connect?
+<span id="start-with-the-bike"></span><span id="the-physical-fact-it-cannot-guess"></span><span id="optional-accessories"></span><span id="headwind-control"></span>
+
+## How does it work? { #how-does-it-connect }
+
+Leave your chain in one gear. Virtual Gears changes the [wheel size setting on your KICKR](how-it-works.md#how-does-virtual-shifting-work) to make pedalling easier or harder. Your riding app still controls the hills.
 
 **KICKR → Virtual Gears on iPhone or iPad → riding app on a separate device**
 
 Connect your KICKR to Virtual Gears. In your riding app, pair **Virtual Gears** as the trainer, not the KICKR.
 
+We've tested [Zwift virtual shifting on the **Wahoo KICKR V5**](requirements.md#can-i-use-zwift-virtual-shifting-on-a-kickr-v5). Other direct-drive KICKRs are expected to work but haven't been verified model by model. [Check your trainer and riding app](requirements.md).
+
 ## Where do I shift?
 
-For Zwift, ROUVY, RealVelo and other apps that support Zwift virtual shifting, choose **Shift in Zwift** first. For other apps, choose **Shift in Virtual Gears**. If you use a Zwift Click, pair it with the app that controls the gears.
+<div class="grid cards" markdown>
 
-<div style="display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; max-width:32rem; margin:1.5rem auto;">
-  <figure style="margin:0; text-align:center;">
-    <img src="screenshots/zwift-riding.png" alt="Virtual Gears showing the gear ratio 2.40 set by Zwift." style="width:100%; height:auto;">
-    <figcaption><strong>Shift in Zwift</strong><br>Shift, see your gear number and pair your optional Click in your riding app.</figcaption>
-  </figure>
-  <figure style="margin:0; text-align:center;">
-    <img src="screenshots/riding.png" alt="Virtual Gears showing gear 12 of 24 above Easier and Harder." style="width:100%; height:auto;">
-    <figcaption><strong>Shift in Virtual Gears</strong><br>Tap Easier or Harder, or pair an original Click with Virtual Gears.</figcaption>
-  </figure>
+-   **Shift in Zwift**
+
+    Start here for **Zwift, ROUVY, RealVelo** and other apps that support Zwift virtual shifting. Shift and see your gear number in your riding app.
+
+    Pair an optional Click with **your riding app**.
+
+-   **Shift in Virtual Gears**
+
+    For other apps like **FulGaz and MyWhoosh**, tap **Easier** or **Harder** and see your gear number on your iPhone or iPad.
+
+    Pair an optional original Click with **Virtual Gears**.
+
 </div>
 
 <span id="choose-how-you-shift"></span><span id="what-you-get"></span><span id="ride-with-familiar-gear-steps"></span><span id="gears-you-can-see"></span><span id="how-the-ladder-is-built"></span><span id="gears-drawn-not-listed"></span><span id="shifting"></span><span id="a-trainer-proxy-with-shifting-when-you-want-it"></span><span id="everything-changeable-mid-ride"></span>
 
 ## Add virtual shifting to virtually any indoor riding app. { #choose-where-to-shift }
 
-Your app controls the hills. Tap **Easier** or **Harder** in [Shift in Virtual Gears](how-it-works.md#choose-who-controls-the-gears) to change gear. [See which apps we've tested](requirements.md#which-riding-apps-have-been-tested), including FulGaz and MyWhoosh.
+Your riding app doesn't need its own virtual gears. [Compare the two modes](how-it-works.md#choose-who-controls-the-gears) or [see which apps we've tested](requirements.md#which-riding-apps-have-been-tested).
 
 You can start with your cassette and the on-screen buttons, and even [match the gear steps of your outdoor bike](first-ride.md#choosing-your-gears). Both [upgrades](first-ride.md#optional-equipment) are optional: add an original Zwift Click for handlebar buttons, a Zwift Cog to replace the cassette, or both.
 

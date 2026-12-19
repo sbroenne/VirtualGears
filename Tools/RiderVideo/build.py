@@ -7,7 +7,7 @@ import shutil
 import subprocess
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 ROOT = Path(__file__).resolve().parents[2]
 DOCS = ROOT / "docs"
@@ -45,32 +45,63 @@ def brand_card(size):
     return im
 
 
-def brand_art():
-    brand_card((1280, 480)).save(DOCS / "banner.png")
-    path = DOCS / "app-store/next/creative/header.png"
-    im = Image.open(path).convert("RGB")
-    ImageDraw.Draw(im).rectangle((940, 220, 2880, 1420), fill=NAVY)
-    # Keep the simulator screens current while preserving the approved creative layout.
-    screen_frame = (105, 427, 1101, 2592)
-    panels = [
-        (DOCS / "app-store/next/iphone-medium/01-zwift.png", (235, 165, 840, 1481)),
-        (DOCS / "app-store/next/iphone-medium/02-buttons.png", (2923, 165, 3528, 1481)),
-    ]
-    for source, (left, top, right, bottom) in panels:
-        with Image.open(source) as screenshot:
-            screen = screenshot.crop(screen_frame).convert("RGB")
-            screen = screen.resize((right - left, bottom - top), Image.Resampling.LANCZOS)
-        im.paste(screen, (left, top))
-    for y, line, size, color, bold in [
-        (410, "VIRTUAL GEARS", 65, BLUE, True),
-        (610, "Add Zwift virtual shifting", 118, WHITE, True),
-        (755, "to your older Wahoo KICKR.", 118, WHITE, True),
-        (940, "And add virtual shifting to riding apps", 58, WHITE, False),
-        (1015, "that don't offer it themselves.", 58, WHITE, False),
-        (1120, "Use a Zwift Cog and Click, or keep the cassette you already have.", 47, BLUE, False),
+def ride_preview(size, screens):
+    """Frame the simulator captures against a climbing route, without redrawing the UI."""
+    w, h = size
+    sky = ImageOps.colorize(Image.linear_gradient("L"), NAVY, "#84dfff", "#225da2")
+    im = sky.resize(size)
+    draw = ImageDraw.Draw(im)
+    for color, ridge in [
+        ("#28568c", (64, 48, 55, 37, 52, 31, 46, 41, 55, 32, 43)),
+        ("#193e69", (74, 65, 42, 58, 53, 66, 51, 61, 44, 54, 38)),
+        ("#112e51", (90, 79, 82, 74, 77, 61, 62, 69, 61, 58, 50)),
     ]:
-        text(im, (1920, y), line, size, color, bold=bold, anchor="mm")
-    im.save(path)
+        points = [(i * w // 10, y * h // 100) for i, y in enumerate(ridge)]
+        draw.polygon([(0, h), *points, (w, h)], fill=color)
+    draw.polygon([(0, h), (w, h * .64), (w, h)], fill=INK)
+    draw.line([(0, h), (w, h * .64)], fill=BLUE, width=w // 240)
+    if len(screens) == 2:
+        # Blend into the adjacent copy panel on wide layouts.
+        fade = Image.new("L", (w, 1), 255)
+        fade.paste(Image.linear_gradient("L").rotate(90).resize((w // 4, 1)))
+        im = Image.composite(im, Image.new("RGB", size, NAVY), fade.resize(size))
+    draw = ImageDraw.Draw(im)
+    height = round(h * .78)
+    for i, name in enumerate(screens):
+        with Image.open(DOCS / "screenshots" / f"{name}.png") as capture:
+            width = round(height * capture.width / capture.height)
+            screen = capture.resize((width, height), Image.Resampling.LANCZOS)
+        x = round(w / 2 + (i - (len(screens) - 1) / 2) * (width + h * .055) - width / 2)
+        y = round(h * (.07 if i == 0 else .15)) if len(screens) == 2 else (h - height) // 2
+        rim = round(width * .035)
+        draw.rounded_rectangle((x - rim, y - rim, x + width + rim, y + height + rim),
+                               radius=4 * rim, fill=INK, outline="#739bc2", width=max(1, rim // 5))
+        mask = Image.new("L", screen.size)
+        ImageDraw.Draw(mask).rounded_rectangle((0, 0, width - 1, height - 1), radius=3 * rim, fill=255)
+        im.paste(screen, (x, y), mask)
+    return im
+
+
+def brand_art():
+    creative = DOCS / "app-store/next/creative"
+    screens = ("zwift-riding", "riding")
+    preview = ride_preview((1920, 1646), screens)
+    preview.resize((960, 823), Image.Resampling.LANCZOS).save(DOCS / "ride-preview.png")
+    im = Image.new("RGB", (3840, 1646), NAVY)
+    im.paste(preview, (1920, 0))
+    with Image.open(DOCS / "logo.png") as logo:
+        mark = logo.resize((168, 168), Image.Resampling.LANCZOS)
+        im.paste(mark, (178, 185), mark)
+    text(im, (394, 269), "Virtual Gears", 97, WHITE, anchor="lm")
+    text(im, (178, 490), "Add Zwift virtual shifting", 135)
+    text(im, (178, 652), "to your older Wahoo KICKR.", 135)
+    text(im, (178, 930), "And add virtual shifting to riding apps", 86, WHITE, bold=False)
+    text(im, (178, 1038), "that don't offer it themselves.", 86, WHITE, bold=False)
+    text(im, (178, 1290), "Use a Zwift Cog and Click, or keep the cassette you already have.",
+         61, BLUE, bold=False)
+    im.save(creative / "header.png")
+    im.resize((1600, 686), Image.Resampling.LANCZOS).save(DOCS / "banner.png")
+    ride_preview((3840, 2560), ("zwift-ready", *screens)).save(creative / "search-result.png")
 
 
 def footage(path, seconds):
@@ -167,7 +198,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("output", type=Path, help="A new directory outside the checkout")
     parser.add_argument("--shots", type=Path, help="Folder of trimmed, approved real-ride clips")
-    parser.add_argument("--refresh-art", action="store_true", help="Also refresh the two checked-in banners")
+    parser.add_argument("--refresh-art", action="store_true", help="Also refresh the site, README and store artwork")
     args = parser.parse_args()
     if ROOT == args.output.resolve() or ROOT in args.output.resolve().parents:
         parser.error("Choose an output folder outside the checkout")
