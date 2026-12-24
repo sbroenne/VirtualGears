@@ -160,13 +160,11 @@ final class ConfigurationStore {
     /// What is physically bolted to the bike. Changing it invalidates whichever
     /// gear was confirmed before, because that gear may no longer exist.
     func setPhysicalChainrings(_ teeth: [Int]) {
-        configuration.physical.chainringTeeth = teeth
-        clearParkedGear()
+        configuration.setBikeParts(chainringTeeth: teeth)
     }
 
     func setPhysicalCogs(_ teeth: [Int]) {
-        configuration.physical.cogTeeth = teeth
-        clearParkedGear()
+        configuration.setBikeParts(cogTeeth: teeth)
     }
 
     func park(in gear: ParkedGear) {
@@ -180,7 +178,6 @@ final class ConfigurationStore {
     private func clearParkedGear() {
         configuration.physical.parkedChainringTeeth = nil
         configuration.physical.parkedCogTeeth = nil
-        configuration.parkInSuggestion()
     }
 
     func setNormalWheelCircumference(millimeters: Int) {
@@ -193,7 +190,8 @@ final class ConfigurationStore {
 
     @discardableResult
     func completeSetupWizard() -> Bool {
-        configuration.completeSetupWizard()
+        if configuration.parkedGear == nil { configuration.parkInSuggestion() }
+        return configuration.completeSetupWizard()
     }
 
     private func save() {

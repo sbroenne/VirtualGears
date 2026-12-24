@@ -241,7 +241,7 @@ xcodebuild test \
 the simulator has Bluetooth hardware. `DesignedUXState` is the maintained
 coverage contract: it lists every intentionally designed, app-owned screen,
 modal, loading state, warning, error and recovery state. The journey tests cover
-all 72 entries and retain a stable `UX-...` screenshot for each one. The
+all 75 entries and retain a stable `UX-...` screenshot for each one. The
 completeness test fails if a state is not assigned to an executable journey.
 
 The matrix includes the setup guide, startup, ride, Settings, every equipment
@@ -1127,3 +1127,8 @@ The workable parked-ratio window is
 `hardestRatio / scaleRange.upperBound ... easiestRatio / scaleRange.lowerBound`.
 For the virtual ladder that is 2.011 to 2.50; for the default 105 drivetrain it
 is 1.665 to 4.167.
+
+Changing the bike's chainrings, cassette or sprocket forgets the parked gear, so
+the start screen asks for it again. The app used to move the saved position to
+its new recommendation by itself, which made it ready to ride on a chain
+position nobody had confirmed.

@@ -124,6 +124,8 @@ enum ScreenshotFixture: String {
     /// A trainer that is connected but a bike whose gear has not been
     /// confirmed — the one blocker a rider cannot fix by waiting.
     case unparked = "-shotUnparked"
+    /// A chain left somewhere that worked for other gears but not for these.
+    case chainOutOfReach = "-shotChainOutOfReach"
     case failed = "-shotFailed"
     case ride = "-shotRide"
     case rideAccessibility = "-shotRideAccessibility"
@@ -132,6 +134,7 @@ enum ScreenshotFixture: String {
     case ridePending = "-shotRidePending"
     case ridePressed = "-shotRidePressed"
     case rideReconnecting = "-shotRideReconnecting"
+    case rideBluetoothOff = "-shotRideBluetoothOff"
     case rideStopping = "-shotRideStopping"
     case rideWheelSize = "-shotRideWheelSize"
     case zwiftReady = "-shotZwiftReady"
@@ -207,7 +210,7 @@ private struct ScreenshotFixtureView: View {
         Group {
             switch scenario {
             case .starting, .restoring, .startupLooking, .startupChoosing, .startupClickChoice, .ready, .failed,
-                 .unparked, .zwiftReady:
+                 .unparked, .chainOutOfReach, .zwiftReady:
                 StartupView(
                     store: store,
                     kickr: kickr,
@@ -218,7 +221,7 @@ private struct ScreenshotFixtureView: View {
                     startsWithTrainerChoice: scenario == .startupChoosing
                 )
             case .ride, .rideAccessibility, .rideWaiting, .rideLowBattery,
-                 .ridePending, .ridePressed, .rideReconnecting, .rideStopping,
+                 .ridePending, .ridePressed, .rideReconnecting, .rideBluetoothOff, .rideStopping,
                  .rideWheelSize, .zwiftRide, .zwiftWaiting:
                 ShiftingView(
                     store: store,
@@ -343,6 +346,9 @@ private struct ScreenshotFixtureView: View {
         if scenario == .unparked {
             configuration.physical.parkedChainringTeeth = nil
             configuration.physical.parkedCogTeeth = nil
+        } else if scenario == .chainOutOfReach {
+            configuration.physical.parkedChainringTeeth = 50
+            configuration.physical.parkedCogTeeth = 11
         } else {
             configuration.parkInSuggestion()
         }
@@ -425,7 +431,7 @@ private struct ScreenshotFixtureView: View {
         }
 
         if scenario == .ready || scenario == .rideWaiting || scenario == .zwiftReady
-            || scenario == .unparked {
+            || scenario == .unparked || scenario == .chainOutOfReach {
             (coordinator.peripheral as? FTMSPeripheral)?
                 .stageScreenshotAdvertising()
         } else if isRideScenario {
@@ -445,10 +451,12 @@ private struct ScreenshotFixtureView: View {
             coordinator.stageScreenshotFailure("KICKR denied FTMS control")
         } else if scenario == .ridePending {
             coordinator.stageScreenshotPendingShift()
-        } else if scenario == .rideReconnecting {
+        } else if scenario == .rideReconnecting || scenario == .rideBluetoothOff {
             kickr.stageScreenshot(
                 name: configuration.kickrName,
-                state: .connecting(name: configuration.kickrName)
+                state: scenario == .rideBluetoothOff
+                    ? .unavailable("Bluetooth is off")
+                    : .connecting(name: configuration.kickrName)
             )
             coordinator.stageScreenshotReconnecting()
         } else if scenario == .rideStopping {
@@ -461,7 +469,7 @@ private struct ScreenshotFixtureView: View {
     private var isRideScenario: Bool {
         switch scenario {
         case .ride, .rideAccessibility, .rideWaiting, .rideLowBattery,
-             .ridePending, .ridePressed, .rideReconnecting, .rideStopping,
+             .ridePending, .ridePressed, .rideReconnecting, .rideBluetoothOff, .rideStopping,
              .rideWheelSize, .zwiftRide, .zwiftWaiting:
             true
         default:

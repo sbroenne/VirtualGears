@@ -50,14 +50,18 @@ Most problems have a known answer already:
 - **The riding app shows your Apple device's name instead of "Virtual Gears".** That
   is normal and it is the right device to pick. See
   [how to pair your riding app](first-ride.md).
-- **Every gear feels too hard, or too easy, by about the same amount.** Check
-  the **Gear the bike is in** setting matches the gear the chain is actually
-  parked in. Every virtual gear is scaled from that ratio, so if it is wrong the
-  steps still feel right but the whole ladder is shifted. Tapping the
-  recommended gear and parking the chain there fixes it.
-- **The Start button says "Set the gear you are in".** Virtual Gears needs to
-  know which gear the bike is parked in before it can build the gears. Open
-  Settings, park the chain in the gear it recommends and confirm.
+- **Every gear feels too hard, or too easy, by about the same amount.** Your
+  chain is probably not where Virtual Gears thinks it is. In Settings, open
+  **Gear the bike is in**, tap the recommended gear and put your chain there.
+- **The start screen asks me to put my chain on a gear.** Virtual Gears needs to
+  know where your chain is before it can work out the gears. Move the chain to
+  the gear shown and tap **My chain is there**, or tap **Use a different gear**
+  to choose another. It asks again if you change the chainrings, cassette or
+  sprocket in Settings, or if your gears can't all work from where the chain is.
+- **The ride screen says "Trainer reconnecting".** Short dropouts normally fix
+  themselves and your gear is restored. If the trainer still isn't found after
+  about 20 seconds, keep pedalling to wake it and check that no other app is
+  using it. If the message mentions Bluetooth, fix that first.
 - **Gears feel wrong after using the app.** Set **Wheel circumference**
   in Virtual Gears Settings to the value you use in the Wahoo app. Virtual
   Gears uses 2105 mm (700×25 road) by default. See

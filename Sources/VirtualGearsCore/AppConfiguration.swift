@@ -228,12 +228,23 @@ public struct AppConfiguration: Codable, Equatable {
     /// True when the confirmed parked gear leaves part of the ladder out of
     /// reach, so the app can say so rather than fail mid-ride.
     public var parkedGearPutsGearsOutOfReach: Bool {
+        guard let parkedGear else { return false }
+        return !everyGearWorks(parkedIn: parkedGear)
+    }
+
+    /// Whether the whole range can reach the trainer with the chain left there.
+    public func everyGearWorks(parkedIn gear: ParkedGear) -> Bool {
         if shiftingMode == .zwiftCompatible {
-            guard let parkedGear, let range = workableParkedRatios else { return false }
-            return !range.contains(parkedGear.ratio)
+            return workableParkedRatios?.contains(gear.ratio) ?? true
         }
-        guard let drivetrain, let parkedGear else { return false }
-        return !ParkedGearAdvice.isWorkable(parkedGear, simulating: drivetrain)
+        guard let drivetrain else { return true }
+        return ParkedGearAdvice.isWorkable(gear, simulating: drivetrain)
+    }
+
+    /// True when the rider has to move the chain, or say where it is, before
+    /// riding.
+    public var needsChainPosition: Bool {
+        parkedGear == nil || parkedGearPutsGearsOutOfReach
     }
 
     public mutating func park(in gear: ParkedGear) {
@@ -243,6 +254,20 @@ public struct AppConfiguration: Codable, Equatable {
     /// Pre-selects the recommendation so confirming it is a single tap.
     public mutating func parkInSuggestion() {
         if let suggestedParkedGear { physical.park(in: suggestedParkedGear) }
+    }
+
+    /// Records what is on the bike. Different parts mean the chain has moved, so
+    /// where it was is forgotten rather than guessed: a wrong guess makes every
+    /// gear too easy or too hard without looking broken.
+    public mutating func setBikeParts(
+        chainringTeeth: [Int]? = nil,
+        cogTeeth: [Int]? = nil
+    ) {
+        let chainrings = chainringTeeth ?? physical.chainringTeeth
+        let cogs = cogTeeth ?? physical.cogTeeth
+        guard chainrings != physical.chainringTeeth || cogs != physical.cogTeeth
+        else { return }
+        physical = PhysicalSetup(chainringTeeth: chainrings, cogTeeth: cogs)
     }
 
     /// Marks the mandatory first-run guide complete after the rider confirms

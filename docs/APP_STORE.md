@@ -315,6 +315,13 @@ TestFlight only. It aims to reduce trainer dropouts and shifting lag in
 checks above were done: those checks and a RealVelo ride are still needed before
 it goes to App Review.
 
+Build 27 is version 1.0.2 for TestFlight, prepared on 24 December 2026. It adds
+to build 26: the start screen names the gear to put the chain in and asks again
+after the bike's parts change; the **Shift in Zwift** ride screen shows where the
+ratio sits between Easier and Harder; and trainer dropout messages say what to
+do. These changes were checked in the simulator only. The same physical checks
+and RealVelo ride are still needed before App Review.
+
 In Xcode:
 
 1. Choose **Any iOS Device** as the destination (not a simulator).
