@@ -306,6 +306,15 @@ the Zwift-first positioning, simplified ride screen, refreshed rider assets and
 CI reduction. Apple accepted the upload and began processing it. Availability
 for the `Insiders` TestFlight group must be confirmed after processing.
 
+Build 25 was released on the App Store as version 1.0.1 on 19 December 2026.
+
+Build 26 was archived and uploaded on 24 December 2026 as version 1.0.2, for
+TestFlight only. It aims to reduce trainer dropouts and shifting lag in
+**Shift in Zwift**; see "When the trainer does not answer a command" in
+`DEVELOPMENT.md`. It was uploaded at the developer's request before the physical
+checks above were done: those checks and a RealVelo ride are still needed before
+it goes to App Review.
+
 In Xcode:
 
 1. Choose **Any iOS Device** as the destination (not a simulator).
