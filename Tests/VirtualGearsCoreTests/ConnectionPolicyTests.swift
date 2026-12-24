@@ -214,6 +214,22 @@ final class ConnectionPolicyTests: XCTestCase {
 
     // MARK: - Command timeouts
 
+    func testSlowCommandIsOnlyWaitedForWhileTheTrainerIsAlive() {
+        func keepsWaiting(_ waited: Double, confirmed: Double? = nil, data: Double?) -> Bool {
+            CommandTimeoutPolicy.shouldKeepWaiting(
+                secondsWaited: waited,
+                secondsSinceWriteConfirmed: confirmed,
+                secondsSinceTrainerData: data
+            )
+        }
+        XCTAssertTrue(keepsWaiting(5, data: 0.8))
+        XCTAssertFalse(keepsWaiting(5, data: 4), "riding data stopped: dead link")
+        XCTAssertFalse(keepsWaiting(5, data: nil))
+        XCTAssertFalse(keepsWaiting(10, data: 0.1), "never waits past the limit")
+        XCTAssertTrue(keepsWaiting(7, confirmed: 0.5, data: 0.5), "the reply is due any moment")
+        XCTAssertFalse(keepsWaiting(5, confirmed: 4.8, data: 0.5), "the trainer skipped its reply")
+    }
+
     func testTimeoutReportSaysWhatWasMissing() {
         let report = CommandTimeoutReport(
             commandName: "FTMS opcode 0x11",

@@ -174,6 +174,20 @@ public enum ZwiftTrainerRequest: Equatable, Sendable {
     case query(UInt32)
     case command(ZwiftHubCommand)
 
+    /// One request that leaves the trainer where this one followed by `newer`
+    /// would, or nil when both have to run. Lets hills and gears that piled up
+    /// behind a slow trainer be applied once instead of replayed one by one.
+    public func superseded(by newer: Self) -> Self? {
+        guard case let .command(old) = self, case let .command(new) = newer,
+              old.powerTarget == nil, new.powerTarget == nil,
+              old.ratioX10000 != 0, new.ratioX10000 != 0 else { return nil }
+        let simulation = new.simulation.map { old.simulation?.merging($0) ?? $0 }
+        return .command(.init(
+            ratioX10000: new.ratioX10000 ?? old.ratioX10000,
+            simulation: simulation ?? old.simulation
+        ))
+    }
+
     public static func decode(_ data: Data) throws -> Self {
         let rideOn = Data("RideOn".utf8) + Data([2])
         // RealVelo appends 04 to this greeting. QZ matches the RideOn prefix.

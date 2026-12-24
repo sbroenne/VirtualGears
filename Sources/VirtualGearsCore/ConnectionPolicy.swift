@@ -156,6 +156,37 @@ public struct SavedDeviceIdentity: Equatable, Sendable {
     }
 }
 
+/// How long to wait for the trainer to answer one command before hanging up.
+///
+/// Hanging up costs the rider five to nine seconds without resistance changes,
+/// so it is only worth doing once waiting is unlikely to help. A recorded ride
+/// had writes that completed after 4.9 seconds and others abandoned at 5 with
+/// riding data still arriving, so a slow write on a live link gets longer.
+///
+/// Waiting is safe because nothing else is sent meanwhile: a late reply can
+/// only belong to the command being waited for.
+public enum CommandTimeoutPolicy {
+    public static let patienceSeconds: Double = 5
+    public static let limitSeconds: Double = 10
+    public static let recheckSeconds: Double = 1
+    /// How recent riding data, or a write confirmation, must be to show that
+    /// the trainer is still there.
+    public static let freshSeconds: Double = 2
+
+    public static func shouldKeepWaiting(
+        secondsWaited: Double,
+        secondsSinceWriteConfirmed: Double?,
+        secondsSinceTrainerData: Double?
+    ) -> Bool {
+        guard secondsWaited < limitSeconds else { return false }
+        if let secondsSinceWriteConfirmed {
+            return secondsSinceWriteConfirmed < freshSeconds
+        }
+        guard let secondsSinceTrainerData else { return false }
+        return secondsSinceTrainerData < freshSeconds
+    }
+}
+
 /// What the app knew about the link when a trainer command timed out.
 ///
 /// The old log said only that a command timed out, which cannot tell a dead
