@@ -437,6 +437,98 @@ final class ZwiftTrainerCoordinatorTests: XCTestCase {
         XCTAssertEqual(link.controlLostNotificationCount, 0)
     }
 
+    private func dropTrainer() {
+        trainer.isReady = false
+        trainer.state = .disconnected
+        trainer.stateHandler?(.disconnected)
+    }
+
+    private func bringTrainerBack() {
+        trainer.isReady = true
+        trainer.state = .ready
+        trainer.stateHandler?(.ready)
+    }
+
+    func testRepeatedRatioIsAnsweredWithoutWritingToTheTrainerAgain() async throws {
+        try await start()
+        let first = await ratio(30000)
+        let count = trainer.wahooCommandCount
+        let repeated = await ratio(30000)
+        XCTAssertEqual(repeated, first)
+        XCTAssertFalse(repeated.isEmpty)
+        XCTAssertEqual(trainer.wahooCommandCount, count)
+        _ = await ratio(24000)
+        XCTAssertEqual(trainer.wahooCommandCount, count + 1)
+    }
+
+    func testRepeatedRatioIsWrittenAgainAfterAFailedChange() async throws {
+        try await start()
+        _ = await ratio(30000)
+        trainer.failNextWahooCommand = true
+        _ = await ratio(24000)
+        let count = trainer.wahooCommandCount
+        let responses = await ratio(30000)
+        XCTAssertFalse(responses.isEmpty)
+        XCTAssertEqual(trainer.wahooCommandCount, count + 1)
+    }
+
+    func testRatioRequestedDuringDropoutIsAppliedOnRecovery() async throws {
+        try await start()
+        _ = await ratio(30000)
+        dropTrainer()
+        let during = await ratio(24000)
+        XCTAssertTrue(during.isEmpty)
+        XCTAssertEqual(coordinator.confirmedAppRatio ?? 0, 3, accuracy: 0.001)
+        bringTrainerBack()
+        try await settle { self.coordinator.state == .active }
+        XCTAssertEqual(coordinator.confirmedAppRatio ?? 0, 2.4, accuracy: 0.001)
+        XCTAssertEqual(link.zwiftResponses.last,
+                       .ratio(UInt32((coordinator.confirmedAppRatio! * 10000).rounded())))
+    }
+
+    func testRatioRequestedWhileRecoveringIsNotLost() async throws {
+        try await start()
+        _ = await ratio(30000)
+        dropTrainer()
+        trainer.wahooConfirmationDelay = .milliseconds(80)
+        let count = trainer.wahooCommandCount
+        bringTrainerBack()
+        try await settle { self.trainer.wahooCommandCount > count }
+        _ = await ratio(24000)
+        try await settle { self.coordinator.state == .active }
+        XCTAssertEqual(coordinator.confirmedAppRatio ?? 0, 2.4, accuracy: 0.001)
+    }
+
+    func testRatioRefusedOnRecoveryFallsBackToTheConfirmedOne() async throws {
+        try await start()
+        _ = await ratio(30000)
+        let wheel = trainer.currentWheelSizeMillimeters
+        dropTrainer()
+        _ = await ratio(24000)
+        trainer.failNextWahooCommand = true
+        bringTrainerBack()
+        try await settle { self.coordinator.state == .active }
+        XCTAssertEqual(trainer.currentWheelSizeMillimeters, wheel)
+        XCTAssertEqual(coordinator.confirmedAppRatio ?? 0, 3, accuracy: 0.001)
+    }
+
+    func testQueuedCommandsCollapseToTheNewestHillAndGear() {
+        let hill = ZwiftTrainerRequest.command(.init(
+            simulation: .init(windHundredths: 100, inclineHundredths: 200)))
+        let gear = ZwiftTrainerRequest.command(.init(ratioX10000: 30000))
+        let laterHill = ZwiftTrainerRequest.command(.init(simulation: .init(inclineHundredths: 500)))
+        XCTAssertEqual(
+            hill.superseded(by: gear)?.superseded(by: laterHill),
+            .command(.init(
+                ratioX10000: 30000,
+                simulation: .init(windHundredths: 100, inclineHundredths: 500)
+            ))
+        )
+        XCTAssertNil(gear.superseded(by: .query(520)))
+        XCTAssertNil(gear.superseded(by: .command(.init(powerTarget: 200))))
+        XCTAssertNil(gear.superseded(by: .command(.init(ratioX10000: 0))))
+    }
+
     func testFailedStartResetsAndCanBeRetried() async throws {
         _ = await ratio(30000)
         trainer.failNextWahooCommand = true

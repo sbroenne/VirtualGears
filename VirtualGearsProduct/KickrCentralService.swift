@@ -56,7 +56,6 @@ final class KickrCentralService: NSObject {
 
     private let defaults: UserDefaults
     private let identityKey = "VirtualGears.kickrIdentity"
-    private let timeoutNanoseconds: UInt64 = 5_000_000_000
 
     private let ftmsService = CBUUID(string: FTMSUUID.fitnessMachineService)
     private let wahooService = CBUUID(
@@ -117,6 +116,8 @@ final class KickrCentralService: NSObject {
     private var queue: [Command] = []
     private var active: Command?
     private var writeConfirmed = false
+    private var writeConfirmedAt: TimeInterval?
+    private var activeStartedAt: TimeInterval = 0
     private var indicationConfirmed = false
     private var disconnectOnCommandFailure = false
     private var activeResult: KickrCommandResult?
@@ -515,7 +516,10 @@ final class KickrCentralService: NSObject {
             active = command
             activeResult = nil
             writeConfirmed = false
+            writeConfirmedAt = nil
             indicationConfirmed = false
+            let startedAt = now
+            activeStartedAt = startedAt
             peripheral.writeValue(
                 try command.kind.data,
                 for: characteristic,
@@ -523,13 +527,31 @@ final class KickrCentralService: NSObject {
             )
             timeoutTask?.cancel()
             timeoutTask = Task { [weak self] in
-                do {
-                    try await Task.sleep(nanoseconds: self?.timeoutNanoseconds ?? 0)
-                } catch {
-                    return
+                var wait = CommandTimeoutPolicy.patienceSeconds
+                while true {
+                    do {
+                        try await Task.sleep(for: .seconds(wait))
+                    } catch {
+                        return
+                    }
+                    guard let self, self.active?.id == command.id else { return }
+                    let time = self.now
+                    guard CommandTimeoutPolicy.shouldKeepWaiting(
+                        secondsWaited: time - startedAt,
+                        secondsSinceWriteConfirmed: self.writeConfirmedAt.map { time - $0 },
+                        secondsSinceTrainerData: self.lastTrainerDataAt.map { time - $0 }
+                    ) else {
+                        self.handleTimeout(of: command, secondsWaited: time - startedAt)
+                        return
+                    }
+                    if wait == CommandTimeoutPolicy.patienceSeconds {
+                        self.log(
+                            "\(command.name) is slow but the trainer is still sending data; waiting longer",
+                            level: .warning
+                        )
+                    }
+                    wait = CommandTimeoutPolicy.recheckSeconds
                 }
-                guard let self, self.active?.id == command.id else { return }
-                self.handleTimeout(of: command)
             }
         } catch {
             active = nil
@@ -541,7 +563,7 @@ final class KickrCentralService: NSObject {
         }
     }
 
-    private func handleTimeout(of command: Command) {
+    private func handleTimeout(of command: Command, secondsWaited: Double) {
         let time = now
         let sinceData = lastTrainerDataAt.map { time - $0 }
         log(CommandTimeoutReport(
@@ -555,7 +577,7 @@ final class KickrCentralService: NSObject {
         // Signal strength at the moment of trouble; logged when it arrives.
         peripheral?.readRSSI()
         failActive(
-            "\(command.name) timed out after 5 seconds",
+            "\(command.name) timed out after \(Int(secondsWaited.rounded())) seconds",
             forceDisconnect: true
         )
     }
@@ -626,6 +648,11 @@ final class KickrCentralService: NSObject {
         }
         timeoutTask?.cancel()
         active = nil
+        let seconds = now - activeStartedAt
+        if seconds >= CommandTimeoutPolicy.patienceSeconds {
+            log(String(format: "%@ was answered after %.1f s", command.name, seconds),
+                level: .warning)
+        }
         if let result = activeResult {
             command.continuation?.resume(returning: result)
         } else {
@@ -965,6 +992,7 @@ extension KickrCentralService: @preconcurrency CBPeripheralDelegate {
             return
         }
         writeConfirmed = true
+        writeConfirmedAt = now
         completeIfConfirmed()
     }
 

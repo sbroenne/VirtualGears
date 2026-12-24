@@ -18,6 +18,7 @@ private enum DesignedUXState: String, CaseIterable {
     case startupChooseTrainer = "startup/choose-trainer"
     case startupReady = "startup/ready"
     case startupMissingParkedGear = "startup/missing-parked-gear"
+    case startupChainOutOfReach = "startup/chain-out-of-reach"
     case startupFailure = "startup/failure"
 
     // Ride
@@ -27,6 +28,8 @@ private enum DesignedUXState: String, CaseIterable {
     case rideClickPressed = "ride/click-pressed"
     case rideLowBattery = "ride/low-click-battery"
     case rideReconnecting = "ride/reconnecting"
+    case rideReconnectingSlowly = "ride/reconnecting-slowly"
+    case rideBluetoothOff = "ride/bluetooth-off"
     case rideStopping = "ride/stopping"
     case rideAppWheelSize = "ride/riding-app-wheel-size"
     case rideStopConfirmation = "ride/stop-confirmation"
@@ -104,11 +107,12 @@ private let uxCoverageManifest: [DesignedUXState: String] = {
     assign([
         .startupSavedTrainerConnecting, .startupLookingForTrainer,
         .startupChooseTrainer, .startupReady, .startupMissingParkedGear,
-        .startupFailure,
+        .startupChainOutOfReach, .startupFailure,
     ], to: "testUXCoverageStartupStates")
     assign([
         .rideActive, .rideWaitingForApp, .ridePendingShift, .rideClickPressed,
-        .rideLowBattery, .rideReconnecting, .rideStopping, .rideAppWheelSize,
+        .rideLowBattery, .rideReconnecting, .rideReconnectingSlowly,
+        .rideBluetoothOff, .rideStopping, .rideAppWheelSize,
         .rideStopConfirmation, .rideLandscape, .rideAccessibilityText,
     ], to: "testUXCoverageRideStates")
     assign([
@@ -471,10 +475,14 @@ final class VirtualGearsUITests: XCTestCase {
     func testReconnectProblemIsProminentAndPlainLanguage() {
         launch("-shotRideReconnecting")
 
-        let problem = app.descendants(matching: .any)["status.kickr"]
+        let problem = app.descendants(matching: .any)["ride.status"]
         assertVisibleElement(problem)
         XCTAssertGreaterThanOrEqual(problem.frame.height, 32)
-        XCTAssertTrue(problem.label.contains("Reconnecting"))
+        XCTAssertTrue(problem.label.contains("reconnecting"))
+        XCTAssertTrue(
+            app.descendants(matching: .any)["status.kickr"].label
+                .contains("Reconnecting")
+        )
     }
 
     func testReconnectStatusIsSpelledOutRatherThanShrunkToAnIcon() {
@@ -482,7 +490,9 @@ final class VirtualGearsUITests: XCTestCase {
 
         let status = app.descendants(matching: .any)["ride.status"]
         assertVisibleElement(status)
-        XCTAssertEqual(status.label, "Control lost · reconnecting")
+        XCTAssertEqual(
+            status.label, "Trainer reconnecting. Your gear will be restored."
+        )
         XCTAssertGreaterThan(
             status.frame.width,
             200,
@@ -853,27 +863,55 @@ final class VirtualGearsUITests: XCTestCase {
             app.swipeDown()
         }
         assertVisibleElement(finishSetup)
-        XCTAssertTrue(finishSetup.label.contains("Confirm the gear"))
+        XCTAssertTrue(finishSetup.label.contains("Say where your chain is"))
         finishSetup.tap()
         assertVisible("screen.parkedGear")
     }
 
 
-    /// The parked gear is the app's biggest silent-failure risk, so a rider who
-    /// has not confirmed one is told exactly that rather than being told to wait
-    /// for a trainer that is already connected. It also used to be disabled,
-    /// naming an action it wouldn't perform — now it opens Settings itself.
-    func testStartNamesTheParkedGearWhenThatIsWhatIsMissing() {
+    /// A chain in an unknown place makes every gear feel wrong without looking
+    /// broken, so the start screen names the gear and takes the answer itself.
+    func testStartAsksWhereTheChainIsAndTakesTheAnswer() {
         launch("-shotUnparked")
 
-        let button = app.buttons["Set the gear you are in"]
-        assertVisibleElement(button)
-        XCTAssertTrue(button.isEnabled)
+        assertVisibleElement(app.staticTexts["Put your chain on 34/15"])
         XCTAssertFalse(app.buttons["Waiting for trainer"].exists)
         XCTAssertFalse(app.buttons["Start Shifting"].exists)
 
-        button.tap()
-        assertVisibleElement(app.navigationBars["Settings"])
+        app.buttons["startup.chainIsThere"].tap()
+        let start = app.buttons["Start Shifting"]
+        assertVisibleElement(start)
+        XCTAssertTrue(start.isEnabled)
+    }
+
+    func testStartSaysToMoveAChainThatCannotReachEveryGear() {
+        launch("-shotChainOutOfReach")
+
+        assertVisibleElement(app.staticTexts["Put your chain on 34/15"])
+        XCTAssertFalse(app.buttons["Start Shifting"].exists)
+
+        app.buttons["startup.differentGear"].tap()
+        assertVisible("screen.parkedGear")
+        app.buttons["button.useSuggestedGear"].tap()
+        app.buttons["Done"].tap()
+        assertVisibleElement(app.buttons["Start Shifting"])
+    }
+
+    func testChangingTheBikeInSettingsAsksWhereTheChainIs() {
+        launch("-shotSettings")
+        scrollToParkedGearRow()
+        app.descendants(matching: .any)["row.parkedGear"].firstMatch.tap()
+        assertVisible("screen.parkedGear")
+        XCTAssertFalse(app.buttons["button.useSuggestedGear"].exists)
+
+        app.buttons["Single sprocket"].tap()
+        assertVisibleElement(app.buttons["button.useSuggestedGear"])
+        goBack()
+        scrollToParkedGearRow()
+        XCTAssertTrue(
+            app.descendants(matching: .any)["row.parkedGear"].firstMatch
+                .label.contains("Needed")
+        )
     }
 
     func testVirtualGearChoiceShowsModeAndPreview() {
@@ -1257,8 +1295,17 @@ final class VirtualGearsUITests: XCTestCase {
         capture(.startupReady)
 
         launch("-shotUnparked")
-        assertVisibleElement(app.buttons["Set the gear you are in"])
+        assertVisibleElement(app.buttons["startup.chainIsThere"])
         capture(.startupMissingParkedGear)
+
+        launch("-shotChainOutOfReach")
+        assertVisibleElement(app.buttons["startup.chainIsThere"])
+        XCTAssertTrue(
+            app.staticTexts.matching(
+                NSPredicate(format: "label CONTAINS %@", "cannot reach the trainer")
+            ).firstMatch.exists
+        )
+        capture(.startupChainOutOfReach)
 
         launch("-shotFailed")
         assertVisibleElement(app.staticTexts["Shifting could not start"])
@@ -1296,6 +1343,19 @@ final class VirtualGearsUITests: XCTestCase {
         launch("-shotRideReconnecting")
         assertVisibleElement(app.descendants(matching: .any)["ride.status"])
         capture(.rideReconnecting)
+
+        let advice = app.descendants(matching: .any)
+            .matching(identifier: "ride.status")
+            .matching(NSPredicate(format: "label CONTAINS %@", "Keep pedalling"))
+            .firstMatch
+        XCTAssertTrue(advice.waitForExistence(timeout: 40))
+        capture(.rideReconnectingSlowly)
+
+        launch("-shotRideBluetoothOff")
+        let status = app.descendants(matching: .any)["ride.status"]
+        assertVisibleElement(status)
+        XCTAssertTrue(status.label.contains("Bluetooth is off"))
+        capture(.rideBluetoothOff)
 
         launch("-shotRideStopping")
         assertVisibleElement(app.descendants(matching: .any)["ride.status"])
@@ -1335,12 +1395,12 @@ final class VirtualGearsUITests: XCTestCase {
         capture(.settingsConnected)
 
         launch("-shotUnparked")
-        app.buttons["Set the gear you are in"].tap()
+        app.buttons["Settings"].tap()
         assertVisible("screen.settings")
         let finishSetup = app.descendants(matching: .any)["action.finishSetup"]
             .firstMatch
         assertVisibleElement(finishSetup)
-        XCTAssertTrue(finishSetup.label.contains("Confirm the gear"))
+        XCTAssertTrue(finishSetup.label.contains("Say where your chain is"))
         capture(.settingsMissingParkedGear)
         scrollToParkedGearRow()
         let missingParkedGear = app.descendants(matching: .any)[

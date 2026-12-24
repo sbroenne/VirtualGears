@@ -25,6 +25,13 @@ public final class ProxyCoordinator {
     /// app is told that rather than the parked ratio.
     private var unrestoredAppRatio: Double?
     private var appRatioSetting: AppRatioSetting?
+    /// Whether the trainer is known to still hold `appRatioSetting`. False
+    /// while a write is unanswered and after any interruption, so a repeated
+    /// gear is only skipped when skipping it is certain to change nothing.
+    private var trainerHoldsAppRatio = false
+    /// A gear the riding app asked for that has not reached the trainer. It is
+    /// tried once on recovery, never reported as confirmed before then.
+    private var pendingAppRatio: Double?
     private var appShiftingSession = false
     private var appSimulation = ZwiftSimulation()
     /// The wheel size the gears are currently built around. A riding app can
@@ -540,16 +547,30 @@ public final class ProxyCoordinator {
                 .warning
             )
         }
+        // Riding apps repeat the current gear about once a second. Writing it
+        // again would only make hills and real shifts wait their turn.
+        if trainerHoldsAppRatio, appRatioSetting?.command == setting.command {
+            appRatioSetting = setting
+            pendingAppRatio = nil
+            return
+        }
         setInterruptedShiftingRecord(neutral, trainerID: kickr.selectedID)
+        trainerHoldsAppRatio = false
         let result = try await kickr.executeWahoo(setting.command)
         guard startMayProceed(id), result.confirmsSuccess(for: setting.command) else {
             throw ProductBluetoothError.commandFailed("KICKR did not confirm the riding app's ratio")
         }
+        recordConfirmed(setting)
+        log("KICKR confirmed app ratio \(setting.appliedRatio)")
+    }
+
+    private func recordConfirmed(_ setting: AppRatioSetting) {
         appRatioSetting = setting
+        trainerHoldsAppRatio = kickr.isReady
+        pendingAppRatio = nil
         hasAppliedVirtualGear = true
         confirmedAppRatio = setting.appliedRatio
         unrestoredAppRatio = nil
-        log("KICKR confirmed app ratio \(setting.appliedRatio)")
     }
 
     /// Ends Virtual Gears' gear session without ending the riding app's session.
@@ -741,6 +762,8 @@ public final class ProxyCoordinator {
     private func clearShiftingData() {
         gearEngine = nil
         appRatioSetting = nil
+        trainerHoldsAppRatio = false
+        pendingAppRatio = nil
         appShiftingSession = false
         if defaults.object(forKey: interruptedShiftingKey) != nil,
            let confirmedAppRatio {
@@ -1028,6 +1051,7 @@ public final class ProxyCoordinator {
             try setting?.command
             ?? WahooKickrCommand.setWheelCircumference(millimeters: millimeters)
         // Until the write is confirmed, recovery must use the previous baseline.
+        trainerHoldsAppRatio = false
         let result = try await kickr.executeWahoo(command)
         guard stillShifting(id), result.confirmsSuccess(for: command) else {
             throw ProductBluetoothError.commandFailed("KICKR did not confirm rescaled app ratio")
@@ -1036,6 +1060,7 @@ public final class ProxyCoordinator {
         wheelSizeCameFromRidingApp = true
         setInterruptedShiftingRecord(millimeters, trainerID: kickr.selectedID)
         appRatioSetting = setting
+        trainerHoldsAppRatio = setting != nil && kickr.isReady
         confirmedAppRatio = setting?.appliedRatio
         if let setting {
             if setting.wasClamped { log("App ratio limited after wheel-size change", .warning) }
@@ -1120,6 +1145,11 @@ public final class ProxyCoordinator {
                 return []
             }
         } catch {
+            if case let .command(command) = request,
+               let encoded = command.ratioX10000, encoded > 0,
+               appShiftingSession, lifecycle.shiftingID != nil {
+                pendingAppRatio = Double(encoded) / 10_000
+            }
             log("Zwift trainer command failed: \(error.localizedDescription)", .error)
             return []
         }
@@ -1241,21 +1271,33 @@ public final class ProxyCoordinator {
                 let response = try await self.kickr.execute(.requestControl)
                 guard !Task.isCancelled,
                       self.lifecycle.isReconnecting,
-                      response.result == .success,
-                      let command = self.recoveryCommand else {
+                      response.result == .success else {
                     throw ProductBluetoothError.commandFailed(
                         "Could not reacquire KICKR control"
                     )
                 }
-                let wahoo = try await self.kickr.executeWahoo(command)
-                guard !Task.isCancelled,
-                      self.lifecycle.isReconnecting,
-                      wahoo.confirmsSuccess(for: command),
-                      id.map(self.lifecycle.owns) == true else {
-                    throw ProductBluetoothError.commandFailed(
-                        "Could not reapply current virtual gear"
-                    )
-                }
+                // The riding app can ask for another gear while this one is
+                // being written, so go round again until none is waiting.
+                repeat {
+                    let setting = self.takeAppRatioForRecovery()
+                    guard let command = setting?.command ?? self.recoveryCommand else {
+                        throw ProductBluetoothError.commandFailed(
+                            "No virtual gear to reapply"
+                        )
+                    }
+                    let wahoo = try await self.kickr.executeWahoo(command)
+                    guard !Task.isCancelled,
+                          self.lifecycle.isReconnecting,
+                          wahoo.confirmsSuccess(for: command),
+                          id.map(self.lifecycle.owns) == true else {
+                        throw ProductBluetoothError.commandFailed(
+                            "Could not reapply current virtual gear"
+                        )
+                    }
+                    if let setting {
+                        self.finishRecovery(with: setting)
+                    }
+                } while self.pendingAppRatio != nil
                 self.lifecycle.markActive()
                 self.recoveryTask = nil
             } catch {
@@ -1279,9 +1321,37 @@ public final class ProxyCoordinator {
         }
     }
 
+    /// The riding app's gear to put back after an interruption: the newest one
+    /// it asked for, otherwise the last one the trainer confirmed.
+    ///
+    /// A waiting gear is taken only once. If the trainer refused it, the next
+    /// attempt falls back to the confirmed gear instead of failing for ever.
+    private func takeAppRatioForRecovery() -> AppRatioSetting? {
+        guard appShiftingSession else { return nil }
+        defer { pendingAppRatio = nil }
+        if let pendingAppRatio, let neutral = trainerWheelSizeMillimeters,
+           let parked = appParkedRatio,
+           let setting = try? AppRatioSetting(
+               ratio: pendingAppRatio, neutralMillimeters: neutral, parkedRatio: parked
+           ) {
+            return setting
+        }
+        return appRatioSetting
+    }
+
+    private func finishRecovery(with setting: AppRatioSetting) {
+        let changed = confirmedAppRatio != setting.appliedRatio
+        // Keep a gear that arrived while this one was being written.
+        let newer = pendingAppRatio
+        recordConfirmed(setting)
+        pendingAppRatio = newer
+        requestedAppRatio = setting.requestedRatio
+        log("KICKR confirmed app ratio \(setting.appliedRatio) after reconnecting")
+        if changed { peripheral.sendZwiftResponse(.ratio(setting.encodedRatio)) }
+    }
+
     private var recoveryCommand: Data? {
         if appShiftingSession {
-            if let appRatioSetting { return appRatioSetting.command }
             guard let neutral = trainerWheelSizeMillimeters else { return nil }
             return try? WahooKickrCommand.setWheelCircumference(millimeters: neutral)
         }
@@ -1295,6 +1365,7 @@ public final class ProxyCoordinator {
         // leave the trainer holding it. Only live shifting is worth recovering.
         guard lifecycle.canRecover else { return }
         lifecycle.markReconnecting()
+        trainerHoldsAppRatio = false
         // The riding app's control claim is a relationship with Virtual Gears,
         // not with the trainer, so a trainer that blips must not revoke it.
         // Telling the app it has lost control forces it to ask again, and that
