@@ -3,25 +3,10 @@
 Everything Apple will ask you for, written out so you can copy and paste it.
 Work top to bottom.
 
-!!! success "Version 1.0 is available on the App Store"
+!!! success "Version 1.0.1 is available on the App Store"
 
-    The universal iPhone/iPad target, iPad screenshots and shared-device wording
-    are complete. Version 1.0.1 build 23, containing the Zwift-first rider
-    messaging and redesigned ride screen, was uploaded on 2 December 2026 and
-    entered App Store Connect processing. The prior build 20 is available to the
-    internal `Insiders` TestFlight group. Build 23's group assignment still
-    needs to be confirmed after processing. The version has not been submitted
-    for App Review.
-
-The English (U.S.) description, product page header and search results image
-were saved and verified on the 1.0.1 draft in App Store Connect on
-19 December 2026. The draft remains **Prepare for Submission**. The public
-1.0 listing is unchanged. Check the other proposed fields separately before
-the next submission.
-The build 23 uploaded to Apple predates the KICKR selection and Click discovery
-changes. A [local development build](../DEVELOPMENT.md) with the same number
-rediscovered one physical Click on iPhone. The exact delay and two-Click
-case were not verified on hardware. Upload a new build number for release.
+    The live version is 1.0.1 build 25. Version 1.0.2 build 28 was uploaded to
+    App Store Connect on 29 December 2026.
 
 ---
 
@@ -102,7 +87,7 @@ keywords and numbered screenshots were not part of this update.
 >
 > COMPATIBILITY
 >
-> We've tested virtual shifting on a Wahoo KICKR V5. We haven't verified other KICKR models.
+> We've tested virtual shifting on a Wahoo KICKR V5. We haven't verified other KICKR models. We've tested the original Zwift Click (v1), but not the Click v2.
 >
 > Apps that control a Bluetooth smart trainer over FTMS to simulate hills should work with Shift in Virtual Gears. To shift inside the riding app itself, it must support Zwift virtual shifting. Neither mode supports fixed-power ERG workouts. Check your setup at https://sbroenne.github.io/VirtualGears/requirements/
 >
