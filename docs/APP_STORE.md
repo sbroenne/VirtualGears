@@ -267,7 +267,10 @@ the app.
 
 ## Stage 5 — Upload the build
 
-Before changing `CURRENT_PROJECT_VERSION`, archiving or uploading:
+A physical iPad check is **not** needed for every build. iPhone and iPad run the
+same Bluetooth and shifting code, so a ride on either covers both, and the
+simulator tests cover iPad layout. Repeat the check below only when a change is
+specific to iPad, such as its multitasking, rotation or device support:
 
 1. Confirm `xcrun devicectl list devices` shows a physical iPad.
 2. Install the development build on that iPad.
@@ -311,16 +314,15 @@ Build 25 was released on the App Store as version 1.0.1 on 19 December 2026.
 Build 26 was archived and uploaded on 24 December 2026 as version 1.0.2, for
 TestFlight only. It aims to reduce trainer dropouts and shifting lag in
 **Shift in Zwift**; see "When the trainer does not answer a command" in
-`DEVELOPMENT.md`. It was uploaded at the developer's request before the physical
-checks above were done: those checks and a RealVelo ride are still needed before
-it goes to App Review.
+`DEVELOPMENT.md`. Build 27 replaced it the same day.
 
 Build 27 is version 1.0.2 for TestFlight, prepared on 24 December 2026. It adds
 to build 26: the start screen names the gear to put the chain in and asks again
 after the bike's parts change; the **Shift in Zwift** ride screen shows where the
 ratio sits between Easier and Harder; and trainer dropout messages say what to
-do. These changes were checked in the simulator only. The same physical checks
-and RealVelo ride are still needed before App Review.
+do. The screen changes were checked in the simulator. A four-minute RealVelo
+ride on 29 December 2026 was smooth, with no dropouts or repeated gear writes;
+see `DEVELOPMENT.md` for what it does and does not show.
 
 In Xcode:
 

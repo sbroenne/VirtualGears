@@ -311,13 +311,17 @@ Bluetooth safety still depends on keeping Demo Mode outside `ProxyCoordinator`
 and the CoreBluetooth services; do not replace its local state with staged
 production services.
 
-## Native iPad release gate
+## Native iPad check
+
+This passed once, before the first universal build, and is not repeated for
+every release. iPhone and iPad share the Bluetooth and shifting code, so repeat
+it only for an iPad-specific change.
 
 Simulator coverage verifies app-owned layout and navigation at compact iPhone
 widths and regular full-screen iPad widths. The same geometry-driven layout is
 used when an iPad window becomes compact, but Split View and Stage Manager still
-need the physical iPad check below. CoreBluetooth behavior must also be checked
-on physical hardware.
+need a physical iPad when that behavior changes. CoreBluetooth changes need a
+physical iPhone or iPad.
 
 On 25 August 2026 the iPad was connected by USB and paired successfully:
 
@@ -894,16 +898,28 @@ total, while riding data (or a write confirmation) is less than two seconds
 old. If those stop, it hangs up as before. FTMS terrain replies identify only
 the command type, but waiting is still safe: nothing else is sent meanwhile, so
 a late reply can only belong to the waiting command. Whether the four abandoned
-writes would have finished is unknown. **The longer wait has automated tests
-for its rule but has not yet been confirmed on a real ride.**
+writes would have finished is unknown. The longer wait has automated tests for
+its rule, but **no command has yet been slow enough to use it on a real ride**.
 
 **Slow shifts.** RealVelo repeats the current gear about once a second. In that
 ride 2,154 of 2,325 confirmed gear writes (93%) changed nothing, yet each made
 hills and real shifts wait. The app now answers a repeat without writing it
 again when the trainer is known to hold that gear, and combines hill and gear
 updates that pile up behind a slow write. A gear requested during a dropout,
-previously lost, is applied when the trainer returns. These too await a real
-ride.
+previously lost, is applied when the trainer returns.
+
+**The follow-up ride.** On 29 December 2026, version 1.0.2 build 27 on the same
+iPhone ran RealVelo and the KICKR in **Shift in Zwift** for just over four
+minutes. The rider called it very smooth. The log shows no slow command, no
+timeout and no dropout while riding. All 37 confirmed gear writes were real
+changes, none repeats. The ride was short: the earlier dropouts began about 18
+minutes after RealVelo last connected, so this confirms the shifting changes
+but does not prove the dropouts are gone. A gear requested during a dropout was
+not exercised.
+
+The rider then disconnected the trainer with shifting still on, so the normal
+wheel size could not be restored. The app keeps its record in that case and
+restores the size when that trainer next connects.
 
 Each timeout logs one `Timeout detail` line with: write confirmed, reply
 received, commands queued behind, time since the last riding data and last
