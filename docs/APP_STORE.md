@@ -108,7 +108,15 @@ keywords and numbered screenshots were not part of this update.
 >
 > Virtual Gears is an independent app, not affiliated with Wahoo or Zwift.
 
-**What's New (proposed for the matching build):** New installs start with
+**What's New in 1.0.2:**
+
+> Shift in Zwift should feel quicker: repeated gear requests from your riding app no longer hold up hills and shifts.
+>
+> Virtual Gears gives a slow trainer more time before reconnecting, and restores your gear when the trainer comes back.
+>
+> The start screen now tells you which gear to put your chain in. The Shift in Zwift ride screen shows where you are between Easier and Harder. If your trainer drops out, you'll see what's happening and what to check.
+
+**What's New (proposed for 1.0.1):** New installs start with
 **Shift in Zwift** selected. Your saved mode and bike setup stay as they are.
 Setup now explains how to add virtual shifting in other riding apps.
 When looking for a Zwift Click, Virtual Gears briefly checks for others
@@ -323,6 +331,11 @@ ratio sits between Easier and Harder; and trainer dropout messages say what to
 do. The screen changes were checked in the simulator. A four-minute RealVelo
 ride on 29 December 2026 was smooth, with no dropouts or repeated gear writes;
 see `DEVELOPMENT.md` for what it does and does not show.
+
+Build 28 is the version 1.0.2 build for the App Store, prepared on
+29 December 2026. It adds to build 27 fixes for reconnecting while a riding app
+keeps repeating its gear, and for a gear change lost behind an invalid hill
+update. Both have automated tests; build 28 itself has not been ridden.
 
 In Xcode:
 
