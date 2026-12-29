@@ -25,7 +25,7 @@ Tap a row under **Your equipment** on the start screen to open its settings. You
 
 ### Adding a Zwift Click
 
-An **original Zwift Click** adds optional handlebar buttons. Pair it with only one app at a time:
+An **original Zwift Click** (v1) adds optional handlebar buttons. We haven't tested the Click v2. Pair it with only one app at a time:
 
 - **Shift in Zwift:** Pair the Click with your riding app (for example, ROUVY if you're riding in ROUVY).
 - **Shift in Virtual Gears:** Press either button to wake the Click. Virtual Gears briefly checks for other Clicks, then connects automatically if it finds just one. If it finds several, tap **Zwift Click** on the start screen and choose yours. If they share a name, tap **Identify by pressing a button** and follow the prompt. The on-screen buttons work without a Click.
