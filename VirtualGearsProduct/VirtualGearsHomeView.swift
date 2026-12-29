@@ -160,6 +160,7 @@ struct StartupView: View {
     var startsWithTrainerChoice = false
     var onTryDemo: () -> Void = {}
     @State private var showsSettings = false
+    @State private var showsChainPosition = false
     /// Set when more than one trainer is found, which is the one situation
     /// where the rider has to say which is theirs.
     @State private var mustChoose = false
@@ -174,6 +175,8 @@ struct StartupView: View {
                         failureCard(failureMessage)
                     } else if mustChoose {
                         chooser
+                    } else if let chainSuggestion {
+                        chainCard(chainSuggestion)
                     } else if canStart {
                         readyCard
                     } else {
@@ -184,7 +187,7 @@ struct StartupView: View {
                     }
                     // Start comes before the mode list so it stays on screen
                     // on short displays such as a folded iPhone.
-                    if failureMessage != nil || !mustChoose {
+                    if failureMessage != nil || (!mustChoose && chainSuggestion == nil) {
                         retryButton
                     }
                     shiftingModeSelection
@@ -214,6 +217,17 @@ struct StartupView: View {
                         onFinish: { showsSettings = false },
                         trainerSelectionLocked: coordinator.hasPendingWheelSizeReset
                     )
+                }
+            }
+            .sheet(isPresented: $showsChainPosition) {
+                NavigationStack {
+                    ParkedGearView(store: store)
+                        .toolbar {
+                            ToolbarItem(placement: .confirmationAction) {
+                                Button("Done") { showsChainPosition = false }
+                                    .fontWeight(.semibold)
+                            }
+                        }
                 }
             }
             .sheet(isPresented: $showsSetupWizard) {
@@ -292,6 +306,55 @@ struct StartupView: View {
             ?? store.configuration.kickrName
         store.configuration.rememberKickr(named: name, id: id)
         kickr.selectAndConnect(id)
+    }
+
+    /// The gear to ask for when the chain is all that needs sorting out. Nil when
+    /// something else has to come first.
+    private var chainSuggestion: ParkedGear? {
+        guard needsParkedGear,
+              store.configuration.setupWizardCompleted,
+              store.configuration.hasSafeGearing,
+              !coordinator.hasPendingWheelSizeReset
+        else { return nil }
+        return store.configuration.suggestedParkedGear
+    }
+
+    private func chainCard(_ gear: ParkedGear) -> some View {
+        VStack(spacing: 16) {
+            Text("Put your chain on \(gear.name)")
+                .font(.title2.weight(.bold))
+                .accessibilityAddTraits(.isHeader)
+            Text(
+                (store.configuration.parkedGear == nil
+                    ? "" : "Where it is now, some gears cannot reach the trainer. ")
+                    + "Use the \(gear.chainringTeeth)-tooth ring at the front and the "
+                    + "\(gear.cogTeeth)-tooth cog at the back, and leave it there "
+                    + "for the whole ride."
+            )
+            .foregroundStyle(.secondary)
+            .fixedSize(horizontal: false, vertical: true)
+            Button {
+                store.park(in: gear)
+            } label: {
+                Text("My chain is there")
+                    .font(.title3.bold())
+                    .frame(maxWidth: .infinity, minHeight: 48)
+            }
+            .buttonStyle(.borderedProminent)
+            .accessibilityIdentifier("startup.chainIsThere")
+            Button {
+                showsChainPosition = true
+            } label: {
+                Text("Use a different gear")
+                    .frame(maxWidth: .infinity, minHeight: 44)
+            }
+            .accessibilityIdentifier("startup.differentGear")
+        }
+        .multilineTextAlignment(.center)
+        .padding(20)
+        .frame(maxWidth: .infinity)
+        .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 18))
+        .accessibilityElement(children: .contain)
     }
 
     private var searching: some View {
@@ -408,7 +471,10 @@ struct StartupView: View {
                             .multilineTextAlignment(.leading)
                             .fixedSize(horizontal: false, vertical: true)
                             Spacer(minLength: 8)
-                            Image(systemName: selected ? "checkmark.circle.fill" : "circle")
+                            Image(systemName: "checkmark")
+                                .fontWeight(.semibold)
+                                .foregroundStyle(.tint)
+                                .opacity(selected ? 1 : 0)
                         }
                         .frame(maxWidth: .infinity, minHeight: 44)
                         .contentShape(.rect)
@@ -509,14 +575,22 @@ struct StartupView: View {
             Label(heading, systemImage: "exclamationmark.triangle.fill")
                 .font(.headline)
             Text(detail)
-            Text("Check that Bluetooth is on and your trainer is awake.")
-                .foregroundStyle(.secondary)
+            if !Self.setupFailures.contains(message) {
+                Text("Check that Bluetooth is on and your trainer is awake.")
+                    .foregroundStyle(.secondary)
+            }
         }
         .padding()
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Color.orange.opacity(0.14), in: .rect(cornerRadius: 18))
         .accessibilityElement(children: .combine)
     }
+
+    /// Failures that come from the rider's setup, not the connection.
+    private static let setupFailures: Set = [
+        "These gears are outside the trainer's safe range",
+        "Setup is incomplete",
+    ]
 
     /// The messages behind a failure are written for whoever is reading the
     /// diagnostic log, and they name parts of the Bluetooth standard a rider has
@@ -586,8 +660,7 @@ struct StartupView: View {
     /// starting, regardless of whether the trainer has connected yet — so the
     /// button stays actionable even before the trainer is found.
     private var needsParkedGear: Bool {
-        store.configuration.parkedGear == nil
-            || store.configuration.parkedGearPutsGearsOutOfReach
+        store.configuration.needsChainPosition
     }
 
     private var retryTitle: String {
@@ -600,7 +673,7 @@ struct StartupView: View {
     /// thing is which gear the bike is parked in.
     private var waitingTitle: String {
         if coordinator.hasPendingWheelSizeReset { return "Restore trainer" }
-        return needsParkedGear ? "Set the gear you are in" : "Waiting for trainer"
+        return needsParkedGear ? "Set your chain position" : "Waiting for trainer"
     }
 
     private var blockedHint: String {
@@ -609,9 +682,8 @@ struct StartupView: View {
         }
         return needsParkedGear
             ? (store.configuration.setupWizardCompleted
-                ? "Opens Settings so you can set which gear the bike is parked in"
-                : "Opens the setup guide so you can set which gear the bike "
-                    + "is parked in")
+                ? "Opens Settings so you can say where your chain is"
+                : "Opens the setup guide so you can say where your chain is")
             : "Your trainer is not connected yet"
     }
 
@@ -710,7 +782,7 @@ struct DemoModeView: View {
         }
         .sheet(isPresented: $showsGears) {
             NavigationStack {
-                GearChoiceView(store: store)
+                GearChoiceView(store: store, isRiding: true)
                     .toolbar {
                         ToolbarItem(placement: .confirmationAction) {
                             Button("Done") { showsGears = false }
@@ -1065,7 +1137,7 @@ private struct DemoSettingsView: View {
 
             Section {
                 NavigationLink {
-                    GearChoiceView(store: store)
+                    GearChoiceView(store: store, isRiding: true)
                 } label: {
                     LabeledContent {
                         Text(store.configuration.drivetrainName)
@@ -1177,6 +1249,8 @@ struct ShiftingView: View {
     @Environment(\.accessibilityVoiceOverEnabled) private var voiceOverRunning
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var confirmsStop = false
+    @State private var appShift: AppShift?
+    @State private var reconnectIsTakingLong = false
     @State private var showsSettings = false
     @State private var showsGears = false
     @State private var showsFan = false
@@ -1254,7 +1328,7 @@ struct ShiftingView: View {
             }
             .navigationTitle(
                 configuration.shiftingMode == .zwiftCompatible
-                    ? "Zwift" : configuration.drivetrainName
+                    ? "Virtual Gears" : configuration.drivetrainName
             )
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -1349,7 +1423,7 @@ struct ShiftingView: View {
         // has to navigate. Anything else would be a longer way round mid-ride.
         .sheet(isPresented: $showsGears) {
             NavigationStack {
-                GearChoiceView(store: store)
+                GearChoiceView(store: store, isRiding: true)
                     .toolbar {
                         ToolbarItem(placement: .confirmationAction) {
                             Button("Done") { showsGears = false }
@@ -1372,6 +1446,29 @@ struct ShiftingView: View {
                 return
             }
             announce("Equipment reconnected")
+        }
+        .onChange(of: coordinator.confirmedAppRatio) { old, new in
+            guard let old, let new, abs(new - old) >= 0.005 else { return }
+            let direction: ShiftDirection = new > old ? .harder : .easier
+            appShift = AppShift(direction: direction)
+            announce(
+                (direction == .harder ? "Harder, " : "Easier, ")
+                    + new.formatted(.number.precision(.fractionLength(2)))
+            )
+        }
+        .task(id: appShift) {
+            guard appShift != nil else { return }
+            try? await Task.sleep(for: .seconds(2))
+            guard !Task.isCancelled else { return }
+            appShift = nil
+        }
+        .task(id: coordinator.state == .reconnecting) {
+            reconnectIsTakingLong = false
+            guard coordinator.state == .reconnecting else { return }
+            try? await Task.sleep(for: Self.normalReconnectTime)
+            guard !Task.isCancelled else { return }
+            reconnectIsTakingLong = true
+            announce(statusText)
         }
         .onChange(of: coordinator.shiftConfirmation) {
             performFeedback(coordinator.lastShiftFeedback)
@@ -1498,6 +1595,8 @@ struct ShiftingView: View {
                 Text(ratio, format: .number.precision(.fractionLength(2)))
                     .font(.system(size: 128, weight: .bold, design: .rounded))
                     .monospacedDigit()
+                    .contentTransition(reduceMotion ? .identity : .numericText())
+                    .animation(reduceMotion ? nil : .snappy, value: ratio)
                     .minimumScaleFactor(0.5)
                     .lineLimit(1)
                     .accessibilityLabel("Confirmed gear ratio")
@@ -1505,9 +1604,11 @@ struct ShiftingView: View {
                         ratio.formatted(.number.precision(.fractionLength(2)))
                     )
                     .accessibilityIdentifier("ride.appRatio")
+                appShiftNote
+                AppRatioBar(ratio: ratio)
             }
             .padding(.horizontal, 24)
-            .padding(.vertical, 40)
+            .padding(.vertical, 28)
             .frame(maxWidth: 560)
             .background(
                 Color(.secondarySystemGroupedBackground),
@@ -1518,10 +1619,20 @@ struct ShiftingView: View {
             VStack(spacing: 18) {
                 ProgressView()
                     .controlSize(.large)
-                Text("Waiting for a gear ratio from your riding app")
-                    .font(.title3.weight(.semibold))
-                    .frame(maxWidth: 320)
-                    .accessibilityIdentifier("ride.appRatioWaiting")
+                let isConnected = coordinator.peripheral.subscribedAppCount > 0
+                VStack(spacing: 8) {
+                    Text(isConnected
+                        ? "Waiting for your riding app" : "Connect your riding app")
+                        .font(.title2.weight(.semibold))
+                    Text(isConnected
+                        ? "Your gear shows here as soon as the app sends it."
+                        : "In the app, choose Virtual Gears as your trainer.")
+                        .font(.body)
+                        .foregroundStyle(.secondary)
+                }
+                .frame(maxWidth: 320)
+                .accessibilityElement(children: .combine)
+                .accessibilityIdentifier("ride.appRatioWaiting")
             }
             .padding(.horizontal, 24)
             .padding(.vertical, 40)
@@ -1531,6 +1642,19 @@ struct ShiftingView: View {
                 in: RoundedRectangle(cornerRadius: 28, style: .continuous)
             )
         }
+    }
+
+    /// Keeps its space while empty so the ratio never jumps when a shift lands.
+    private var appShiftNote: some View {
+        let isHarder = appShift?.direction != .easier
+        return Label(
+            isHarder ? "Shifted harder" : "Shifted easier",
+            systemImage: isHarder ? "arrow.up" : "arrow.down"
+        )
+        .font(.title2.weight(.semibold))
+        .foregroundStyle(.tint)
+        .opacity(appShift == nil ? 0 : 1)
+        .accessibilityHidden(true)
     }
 
     private func landscapeControls(_ geometry: GeometryProxy) -> some View {
@@ -1581,9 +1705,12 @@ struct ShiftingView: View {
             Text(statusText)
                 .font(.title3.weight(.semibold))
                 .multilineTextAlignment(.leading)
-                .lineLimit(3)
+                .lineLimit(4)
                 .minimumScaleFactor(0.7)
         }
+        // The gear and both buttons have to stay on screen under this, so the
+        // largest text sizes stop growing before the sentence is cut short.
+        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
         .foregroundStyle(statusColor)
         .padding(.horizontal, 16)
         .padding(.vertical, 10)
@@ -1608,9 +1735,11 @@ struct ShiftingView: View {
     /// columns rather than breaking short equipment names in the middle.
     private var equipmentFooter: some View {
         Group {
-            if let problem = equipmentItems.first(where: {
-                !$0.isOptional && $0.state != .ok
-            }) {
+            // While reconnecting, the message at the top already says this.
+            if coordinator.state != .reconnecting,
+               let problem = equipmentItems.first(where: {
+                   !$0.isOptional && $0.state != .ok
+               }) {
                 HStack(spacing: 6) {
                     Image(systemName: problem.state.symbol)
                         .foregroundStyle(problem.state.tint)
@@ -1646,10 +1775,9 @@ struct ShiftingView: View {
                         // One row for everything. Splitting three across the top
                         // and one underneath left the riding app looking like a
                         // different kind of thing to the equipment above it.
-                        HStack(spacing: 10) {
-                            ForEach(equipmentItems) { item in
-                                equipmentStatus(item)
-                            }
+                        ViewThatFits(in: .horizontal) {
+                            equipmentRow(shortNames: false)
+                            equipmentRow(shortNames: true)
                         }
                         equipmentNotes
                     }
@@ -1661,7 +1789,17 @@ struct ShiftingView: View {
         }
         .multilineTextAlignment(.center)
         .frame(maxWidth: .infinity)
+        // Beyond this the names no longer fit two to a row and lose their ends.
+        .dynamicTypeSize(...DynamicTypeSize.accessibility2)
         .accessibilityElement(children: .contain)
+    }
+
+    private func equipmentRow(shortNames: Bool) -> some View {
+        HStack(spacing: 10) {
+            ForEach(equipmentItems) { item in
+                equipmentStatus(item, shortName: shortNames)
+            }
+        }
     }
 
     private var statusRows: [[EquipmentItem]] {
@@ -1672,7 +1810,8 @@ struct ShiftingView: View {
 
     private func equipmentStatus(
         _ item: EquipmentItem,
-        expands: Bool = false
+        expands: Bool = false,
+        shortName: Bool = false
     ) -> some View {
         HStack(spacing: 8) {
             Image(systemName: item.state.symbol)
@@ -1680,7 +1819,7 @@ struct ShiftingView: View {
                 .foregroundStyle(item.state.tint)
                 .accessibilityIdentifier("status.\(item.id).icon")
             Text(
-                dynamicTypeSize.isAccessibilitySize && item.id == "ridingapp"
+                (expands || shortName) && item.id == "ridingapp"
                     ? "App" : item.title
             )
                 .lineLimit(1)
@@ -1882,8 +2021,8 @@ struct ShiftingView: View {
 
     private var secondaryGearText: String {
         guard coordinator.confirmedGearIndex != nil else {
-            return coordinator.state == .active
-                ? "Waiting for the trainer" : statusText
+            // Any other state is already spelled out above the gear.
+            return coordinator.state == .active ? "Waiting for the trainer" : " "
         }
         if isShiftPending { return "Shifting…" }
         let total = coordinator.gearSequence.count
@@ -1945,11 +2084,25 @@ struct ShiftingView: View {
         switch coordinator.state {
         case .connecting: return "Connecting equipment"
         case .active: return "Gears ready"
-        case .reconnecting: return "Control lost · reconnecting"
+        case .reconnecting: return reconnectingText
         case .stopping: return "Stopping…"
         case .idle: return "Shifting off"
         case let .failed(message): return message
         }
+    }
+
+    /// Dropouts normally mend themselves in under ten seconds, so the rider is
+    /// only asked to do something once waiting has stopped being the answer.
+    private static let normalReconnectTime: Duration = .seconds(20)
+
+    private var reconnectingText: String {
+        if case let .unavailable(reason) = kickr.state {
+            return "\(reason). Your trainer cannot reconnect until this is fixed."
+        }
+        return reconnectIsTakingLong
+            ? "Trainer still not found. Keep pedalling to wake it, and check "
+                + "that no other app is using it."
+            : "Trainer reconnecting. Your gear will be restored."
     }
 
     private var statusSymbol: String {
@@ -1980,6 +2133,58 @@ struct ShiftingView: View {
         case .multiple:
             UIImpactFeedbackGenerator(style: .rigid).impactOccurred(intensity: 1)
         }
+    }
+}
+
+/// One shift made in the riding app. The identifier makes two shifts the same way
+/// count as two, so the second keeps the note up for its full time.
+private struct AppShift: Equatable {
+    let id = UUID()
+    let direction: ShiftDirection
+}
+
+/// Where the riding app's gear sits between the easiest and hardest it can ask
+/// for. It has no gear numbers: apps offer different numbers of gears and do not
+/// say how many.
+private struct AppRatioBar: View {
+    let ratio: Double
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    var body: some View {
+        VStack(spacing: 8) {
+            GeometryReader { proxy in
+                Capsule()
+                    .fill(Color.secondary.opacity(0.25))
+                    .overlay(alignment: .leading) {
+                        Capsule()
+                            .fill(.tint)
+                            .frame(width: max(
+                                proxy.size.height,
+                                proxy.size.width * position
+                            ))
+                    }
+            }
+            .frame(height: 20)
+            .animation(reduceMotion ? nil : .snappy, value: ratio)
+            HStack {
+                Text("Easier")
+                Spacer()
+                Text("Harder")
+            }
+            .font(.headline)
+            .lineLimit(1)
+            .dynamicTypeSize(...DynamicTypeSize.accessibility1)
+            .foregroundStyle(.secondary)
+        }
+        .accessibilityHidden(true)
+    }
+
+    /// Spaced by feel: each step up multiplies the ratio, so equal steps have to
+    /// look equal.
+    private var position: Double {
+        let range = ShiftingMode.zwiftRatioRange
+        let share = log(ratio / range.lowerBound) / log(range.upperBound / range.lowerBound)
+        return min(1, max(0, share))
     }
 }
 

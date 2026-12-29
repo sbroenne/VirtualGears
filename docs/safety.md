@@ -11,7 +11,8 @@ shifting modes. When the trainer confirms the reset, normal resistance returns
 and your riding app stays connected. Tap **Start Shifting** when you're ready
 to use virtual gears again.
 
-If a connection drops while shifting, reconnect the **same trainer** so
+If a connection drops while shifting, Virtual Gears reconnects to the trainer
+and restores your gear. If it can't, reconnect the **same trainer** so
 Virtual Gears can restore its normal wheel size before you start shifting
 again. If you set a custom size in the Wahoo app,
 [enter it in Virtual Gears](#if-you-set-a-custom-wheel-circumference)
@@ -38,7 +39,9 @@ previous setting. Here are some common examples:
 Leave the chain in the gear you confirmed during setup. If the chain is in a
 gear that's too easy or too hard, some virtual gears may be out of reach.
 Virtual Gears recommends a position based on your bike and the shifting mode,
-rather than giving everyone the same chainring and sprocket.
+rather than giving everyone the same chainring and sprocket. If you change the
+bike's chainrings, cassette or sprocket in Settings, it asks where the chain is
+before you can start shifting again.
 
 When a riding app asks for a gear outside that range, Virtual Gears shows
 the ratio the KICKR actually applied, not the one the app requested.

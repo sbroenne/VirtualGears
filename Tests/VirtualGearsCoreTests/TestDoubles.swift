@@ -32,6 +32,8 @@ final class FakeTrainer: TrainerLink {
     /// Set to make the next Wahoo command fail, as a trainer that has gone to
     /// sleep or refused a value would.
     var failNextWahooCommand = false
+    /// A wheel size the trainer turns down however often it is asked.
+    var refusedWheelSizeMillimeters: Double?
     var loseNextWahooAcknowledgement = false
     /// How long the trainer takes to confirm a gear. Real ones are not instant,
     /// and the hold sweep is paced by exactly this.
@@ -83,7 +85,7 @@ final class FakeTrainer: TrainerLink {
             return .unlock(result: 2)
         }
         let encoded = UInt16(bytes[1]) | UInt16(bytes[2]) << 8
-        if failNextWahooCommand {
+        if failNextWahooCommand || refusedWheelSizeMillimeters == Double(encoded) / 10 {
             failNextWahooCommand = false
             // A refusal: the right shape of answer, but not a success, and the
             // trainer keeps the size it already had.

@@ -3,25 +3,10 @@
 Everything Apple will ask you for, written out so you can copy and paste it.
 Work top to bottom.
 
-!!! success "Version 1.0 is available on the App Store"
+!!! success "Version 1.0.1 is available on the App Store"
 
-    The universal iPhone/iPad target, iPad screenshots and shared-device wording
-    are complete. Version 1.0.1 build 23, containing the Zwift-first rider
-    messaging and redesigned ride screen, was uploaded on 2 December 2026 and
-    entered App Store Connect processing. The prior build 20 is available to the
-    internal `Insiders` TestFlight group. Build 23's group assignment still
-    needs to be confirmed after processing. The version has not been submitted
-    for App Review.
-
-The English (U.S.) description, product page header and search results image
-were saved and verified on the 1.0.1 draft in App Store Connect on
-19 December 2026. The draft remains **Prepare for Submission**. The public
-1.0 listing is unchanged. Check the other proposed fields separately before
-the next submission.
-The build 23 uploaded to Apple predates the KICKR selection and Click discovery
-changes. A [local development build](../DEVELOPMENT.md) with the same number
-rediscovered one physical Click on iPhone. The exact delay and two-Click
-case were not verified on hardware. Upload a new build number for release.
+    The live version is 1.0.1 build 25. Version 1.0.2 build 28 was uploaded to
+    App Store Connect on 29 December 2026.
 
 ---
 
@@ -102,13 +87,21 @@ keywords and numbered screenshots were not part of this update.
 >
 > COMPATIBILITY
 >
-> We've tested virtual shifting on a Wahoo KICKR V5. We haven't verified other KICKR models.
+> We've tested virtual shifting on a Wahoo KICKR V5. We haven't verified other KICKR models. We've tested the original Zwift Click (v1), but not the Click v2.
 >
 > Apps that control a Bluetooth smart trainer over FTMS to simulate hills should work with Shift in Virtual Gears. To shift inside the riding app itself, it must support Zwift virtual shifting. Neither mode supports fixed-power ERG workouts. Check your setup at https://sbroenne.github.io/VirtualGears/requirements/
 >
 > Virtual Gears is an independent app, not affiliated with Wahoo or Zwift.
 
-**What's New (proposed for the matching build):** New installs start with
+**What's New in 1.0.2:**
+
+> Shift in Zwift should feel quicker: repeated gear requests from your riding app no longer hold up hills and shifts.
+>
+> Virtual Gears gives a slow trainer more time before reconnecting, and restores your gear when the trainer comes back.
+>
+> The start screen now tells you which gear to put your chain in. The Shift in Zwift ride screen shows where you are between Easier and Harder. If your trainer drops out, you'll see what's happening and what to check.
+
+**What's New (proposed for 1.0.1):** New installs start with
 **Shift in Zwift** selected. Your saved mode and bike setup stay as they are.
 Setup now explains how to add virtual shifting in other riding apps.
 When looking for a Zwift Click, Virtual Gears briefly checks for others
@@ -267,7 +260,10 @@ the app.
 
 ## Stage 5 — Upload the build
 
-Before changing `CURRENT_PROJECT_VERSION`, archiving or uploading:
+A physical iPad check is **not** needed for every build. iPhone and iPad run the
+same Bluetooth and shifting code, so a ride on either covers both, and the
+simulator tests cover iPad layout. Repeat the check below only when a change is
+specific to iPad, such as its multitasking, rotation or device support:
 
 1. Confirm `xcrun devicectl list devices` shows a physical iPad.
 2. Install the development build on that iPad.
@@ -305,6 +301,26 @@ Build 23 was archived and uploaded on 2 December 2026 as version 1.0.1. It adds
 the Zwift-first positioning, simplified ride screen, refreshed rider assets and
 CI reduction. Apple accepted the upload and began processing it. Availability
 for the `Insiders` TestFlight group must be confirmed after processing.
+
+Build 25 was released on the App Store as version 1.0.1 on 19 December 2026.
+
+Build 26 was archived and uploaded on 24 December 2026 as version 1.0.2, for
+TestFlight only. It aims to reduce trainer dropouts and shifting lag in
+**Shift in Zwift**; see "When the trainer does not answer a command" in
+`DEVELOPMENT.md`. Build 27 replaced it the same day.
+
+Build 27 is version 1.0.2 for TestFlight, prepared on 24 December 2026. It adds
+to build 26: the start screen names the gear to put the chain in and asks again
+after the bike's parts change; the **Shift in Zwift** ride screen shows where the
+ratio sits between Easier and Harder; and trainer dropout messages say what to
+do. The screen changes were checked in the simulator. A four-minute RealVelo
+ride on 29 December 2026 was smooth, with no dropouts or repeated gear writes;
+see `DEVELOPMENT.md` for what it does and does not show.
+
+Build 28 is the version 1.0.2 build for the App Store, prepared on
+29 December 2026. It adds to build 27 fixes for reconnecting while a riding app
+keeps repeating its gear, and for a gear change lost behind an invalid hill
+update. Both have automated tests; build 28 itself has not been ridden.
 
 In Xcode:
 

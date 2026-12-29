@@ -10,7 +10,7 @@ description: Set up virtual shifting on your Wahoo KICKR. Connect Virtual Gears 
 --8<-- "overrides/download.md"
 
 1. **Connect your KICKR.** Pedal to wake the trainer. Open Virtual Gears on your iPhone or iPad, allow Bluetooth and select your trainer if asked.
-2. **Set up your bike.** Tell Virtual Gears which chainrings and cassette or single sprocket you use. Move the chain to the recommended gear and confirm it. If you use a [custom wheel circumference](safety.md#if-you-set-a-custom-wheel-circumference), enter it before shifting.
+2. **Set up your bike.** Tell Virtual Gears which chainrings and cassette or single sprocket you use. Move the chain to the recommended gear and confirm it. If you change these parts later, the start screen asks where the chain is again. If you use a [custom wheel circumference](safety.md#if-you-set-a-custom-wheel-circumference), enter it before shifting.
 3. **Choose where to shift.** For Zwift, ROUVY, RealVelo and other apps that support Zwift virtual shifting, start with **Shift in Zwift**. Version 1.0 calls this **Shift with Zwift or a compatible app**. For other apps, choose **Shift in Virtual Gears**. [Pair an optional Click](#adding-a-zwift-click) with whichever app controls the gears.
 4. **Pair your riding app.** On the separate device running Zwift or your other riding app, pair **Virtual Gears** as the trainer, not the KICKR itself. Some apps show the name of your iPhone or iPad instead.
 5. **Make your first shift.** Tap **Start Shifting** in Virtual Gears. If your riding app handles the gears, shift and look for your gear number there. Otherwise, tap **Easier** or **Harder** in Virtual Gears. **Stop Shifting** restores the trainer's normal wheel size without ending the ride. Stop before changing modes, then reconnect your riding app.
@@ -25,7 +25,7 @@ Tap a row under **Your equipment** on the start screen to open its settings. You
 
 ### Adding a Zwift Click
 
-An **original Zwift Click** adds optional handlebar buttons. Pair it with only one app at a time:
+An **original Zwift Click** (v1) adds optional handlebar buttons. We haven't tested the Click v2. Pair it with only one app at a time:
 
 - **Shift in Zwift:** Pair the Click with your riding app (for example, ROUVY if you're riding in ROUVY).
 - **Shift in Virtual Gears:** Press either button to wake the Click. Virtual Gears briefly checks for other Clicks, then connects automatically if it finds just one. If it finds several, tap **Zwift Click** on the start screen and choose yours. If they share a name, tap **Identify by pressing a button** and follow the prompt. The on-screen buttons work without a Click.

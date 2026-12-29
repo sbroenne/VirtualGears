@@ -466,6 +466,18 @@ final class FTMSPeripheral: NSObject {
         processNextCommand()
     }
 
+    private func enqueueZwift(
+        _ request: ZwiftTrainerRequest, from source: RidingAppCommandSource
+    ) {
+        if case let .zwift(waiting, waitingSource) = commands.last,
+           waitingSource == source,
+           let merged = waiting.superseded(by: request) {
+            commands[commands.count - 1] = .zwift(merged, source)
+        } else {
+            commands.append(.zwift(request, source))
+        }
+    }
+
     private func processNextCommand() {
         guard !processingCommand, !commands.isEmpty else { return }
         processingCommand = true
@@ -758,9 +770,9 @@ extension FTMSPeripheral: @preconcurrency CBPeripheralManagerDelegate {
                subscriptions[id]?.contains(zwiftIndicateUUID) == true {
                 do {
                     let decoded = try ZwiftTrainerRequest.decode(data)
-                    commands.append(.zwift(decoded, .init(
+                    enqueueZwift(decoded, from: .init(
                         centralID: id, subscriptionID: subscriptionID
-                    )))
+                    ))
                     result = .success
                     processNextCommand()
                 } catch {

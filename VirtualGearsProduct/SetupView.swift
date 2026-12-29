@@ -114,8 +114,8 @@ struct SetupView: View {
                 Text("Finish setup")
             } footer: {
                 Text(
-                    "Gearing comes first because it decides which parked gear "
-                        + "is safe. Then confirm where the chain is left."
+                    "Choose your gears first, because they decide where the "
+                        + "chain has to be."
                 )
             }
         }
@@ -123,8 +123,7 @@ struct SetupView: View {
 
     private var needsSetup: Bool {
         !store.configuration.hasSafeGearing
-            || store.configuration.parkedGear == nil
-            || store.configuration.parkedGearPutsGearsOutOfReach
+            || store.configuration.needsChainPosition
     }
 
     private var setupStatusMessage: String {
@@ -133,16 +132,16 @@ struct SetupView: View {
                 + "Gears can recommend where to leave the chain."
         }
         if store.configuration.parkedGearPutsGearsOutOfReach {
-            return "Your gears fit the trainer, but the current chain position "
-                + "puts some of them out of reach. Choose a workable parked gear."
+            return "With the chain where it is now, some of your gears cannot "
+                + "reach the trainer. Move the chain, then say where it is."
         }
-        return "Your gears are ready. Confirm the gear the bike is left in so "
-            + "every virtual gear is scaled correctly."
+        return "Your gears are ready. Say where the chain is, so every gear "
+            + "feels the way it should."
     }
 
     private var setupNextAction: String {
         store.configuration.hasSafeGearing
-            ? "Confirm the gear the bike is in"
+            ? "Say where your chain is"
             : "Choose gears that fit"
     }
 
@@ -311,7 +310,7 @@ extension SetupView {
     private var gearsSection: some View {
         Section {
             NavigationLink {
-                GearChoiceView(store: store)
+                GearChoiceView(store: store, isRiding: shiftingIsActive)
             } label: {
                 // The row leads with what the rider chose, not with a count of
                 // it. "24 gears · extra-low climbing range" under the word Gears
@@ -366,8 +365,8 @@ extension SetupView {
             if store.configuration.parkedGear == nil,
                store.configuration.hasSafeGearing {
                 Label(
-                    "Virtual Gears needs to know which gear the bike is left "
-                        + "in. Without it every gear is scaled from a guess.",
+                    "Say where the chain is before you ride. If this is wrong, "
+                        + "every gear feels too easy or too hard.",
                     systemImage: "exclamationmark.triangle.fill"
                 )
                 .font(.callout)
@@ -384,7 +383,7 @@ extension SetupView {
         } footer: {
             Text(
                 shiftingIsActive
-                    ? "Stop shifting before changing the gear the bike is parked in."
+                    ? "Stop shifting before changing where your chain is."
                     : store.configuration.parkedGearAdviceText
             )
         }
@@ -1108,6 +1107,7 @@ private struct HeadwindControls: View {
 /// the rider only wants their gears.
 struct GearChoiceView: View {
     @Bindable var store: ConfigurationStore
+    var isRiding = false
 
     var body: some View {
         Form {
@@ -1175,7 +1175,7 @@ struct GearChoiceView: View {
             if !store.configuration.usesVirtualGears {
                 Section {
                     NavigationLink {
-                        GroupsetChoiceView(store: store)
+                        GroupsetChoiceView(store: store, isRiding: isRiding)
                     } label: {
                         LabeledContent(
                             "Groupset",
@@ -2265,7 +2265,7 @@ struct ParkedGearView: View {
             Text(
                 "Virtual Gears changes gear by changing the wheel size the "
                     + "trainer works from, so it has to know the gear it is "
-                    + "working from. Park the chain once and leave it there."
+                    + "working from. Put the chain there once and leave it."
             )
         }
     }
@@ -2344,12 +2344,7 @@ struct ParkedGearView: View {
     }
 
     private func isWorkable(_ gear: ParkedGear) -> Bool {
-        if store.configuration.shiftingMode == .zwiftCompatible {
-            guard let range = store.configuration.workableParkedRatios else { return true }
-            return range.contains(gear.ratio)
-        }
-        guard let drivetrain = store.configuration.drivetrain else { return true }
-        return ParkedGearAdvice.isWorkable(gear, simulating: drivetrain)
+        store.configuration.everyGearWorks(parkedIn: gear)
     }
 
     private var chainringSummary: String {
@@ -2473,6 +2468,7 @@ struct PhysicalCassetteView: View {
 /// for anyone whose bike is not here.
 private struct GroupsetChoiceView: View {
     @Bindable var store: ConfigurationStore
+    let isRiding: Bool
 
     var body: some View {
         Form {
@@ -2493,7 +2489,9 @@ private struct GroupsetChoiceView: View {
                 }
             }
 
-            if let groupset = store.configuration.groupset,
+            // The bike cannot change mid-ride, and saying it did would move
+            // every gear while the rider is pedalling.
+            if !isRiding, let groupset = store.configuration.groupset,
                !store.physicalSetupMatches(groupset) {
                 Section {
                     Button("Also set this as what's on the bike") {

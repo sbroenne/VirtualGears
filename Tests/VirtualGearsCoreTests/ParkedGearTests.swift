@@ -338,6 +338,35 @@ final class ParkedGearTests: XCTestCase {
         XCTAssertEqual(restored, configuration)
     }
 
+    // MARK: - Changing the parts on the bike
+
+    func testChangingTheBikesPartsAsksWhereTheChainIsBeforeRiding() throws {
+        for changeParts in [
+            { (setup: inout AppConfiguration) in setup.setBikeParts(chainringTeeth: [52, 36]) },
+            { $0.setBikeParts(cogTeeth: PhysicalSetup.zwiftCogTeeth) },
+        ] as [(inout AppConfiguration) -> Void] {
+            var configuration = readyToRide()
+            changeParts(&configuration)
+
+            XCTAssertFalse(
+                configuration.canFinishSetup,
+                "The app rides on a chain position nobody confirmed"
+            )
+
+            let suggestion = try XCTUnwrap(configuration.suggestedParkedGear)
+            configuration.park(in: suggestion)
+            XCTAssertTrue(configuration.canFinishSetup)
+        }
+    }
+
+    private func readyToRide() -> AppConfiguration {
+        var configuration = AppConfiguration()
+        configuration.rememberKickr(named: "KICKR CORE", id: UUID())
+        configuration.parkInSuggestion()
+        XCTAssertTrue(configuration.canFinishSetup)
+        return configuration
+    }
+
     // MARK: - Helper
 
     private func engineChange(

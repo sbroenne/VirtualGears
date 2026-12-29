@@ -164,10 +164,13 @@ private struct WizardBikeSetupStep: View {
         .accessibilityIdentifier("screen.setupWizard")
         .navigationTitle("Set up Virtual Gears")
         .safeAreaInset(edge: .bottom) {
-            Button("Use this bike setup", action: onUseBike)
+            Button(action: onUseBike) {
+                Text("Use this bike setup").frame(maxWidth: .infinity)
+            }
                 .buttonStyle(.borderedProminent)
                 .controlSize(.large)
                 .fontWeight(.semibold)
+                .frame(maxWidth: 560)
                 .padding()
                 .accessibilityIdentifier("wizard.useBikeSetup")
         }
@@ -238,7 +241,7 @@ private struct WizardParkedGearStep: View {
                         title: gear.name,
                         note: caption(for: gear),
                         noteColor: isWorkable(gear) ? nil : .orange,
-                        selected: gear == store.configuration.parkedGear
+                        selected: gear == chosenGear
                     ) {
                         store.park(in: gear)
                     }
@@ -250,21 +253,19 @@ private struct WizardParkedGearStep: View {
         .accessibilityIdentifier("screen.setupWizard")
         .navigationTitle("Position your chain")
         .safeAreaInset(edge: .bottom) {
-            Button("Finish setup", action: onFinish)
+            Button(action: onFinish) {
+                Text("Finish setup").frame(maxWidth: .infinity)
+            }
                 .buttonStyle(.borderedProminent)
                 .controlSize(.large)
                 .fontWeight(.semibold)
                 .disabled(
                     !store.configuration.hasSafeGearing
-                        || store.configuration.parkedGear == nil
+                        || chosenGear == nil
                         || store.configuration.parkedGearPutsGearsOutOfReach
                 )
+                .frame(maxWidth: 560)
                 .padding()
-        }
-        .onAppear {
-            if store.configuration.parkedGear == nil {
-                store.parkInSuggestion()
-            }
         }
     }
 
@@ -293,7 +294,12 @@ private struct WizardParkedGearStep: View {
     }
 
     private func isWorkable(_ gear: ParkedGear) -> Bool {
-        guard let drivetrain = store.configuration.drivetrain else { return true }
-        return ParkedGearAdvice.isWorkable(gear, simulating: drivetrain)
+        store.configuration.everyGearWorks(parkedIn: gear)
+    }
+
+    /// The recommendation is marked from the start, but only saved once the
+    /// rider finishes, so leaving the guide never counts as an answer.
+    private var chosenGear: ParkedGear? {
+        store.configuration.parkedGear ?? store.configuration.suggestedParkedGear
     }
 }

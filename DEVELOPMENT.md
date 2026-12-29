@@ -241,7 +241,7 @@ xcodebuild test \
 the simulator has Bluetooth hardware. `DesignedUXState` is the maintained
 coverage contract: it lists every intentionally designed, app-owned screen,
 modal, loading state, warning, error and recovery state. The journey tests cover
-all 72 entries and retain a stable `UX-...` screenshot for each one. The
+all 75 entries and retain a stable `UX-...` screenshot for each one. The
 completeness test fails if a state is not assigned to an executable journey.
 
 The matrix includes the setup guide, startup, ride, Settings, every equipment
@@ -311,13 +311,17 @@ Bluetooth safety still depends on keeping Demo Mode outside `ProxyCoordinator`
 and the CoreBluetooth services; do not replace its local state with staged
 production services.
 
-## Native iPad release gate
+## Native iPad check
+
+This passed once, before the first universal build, and is not repeated for
+every release. iPhone and iPad share the Bluetooth and shifting code, so repeat
+it only for an iPad-specific change.
 
 Simulator coverage verifies app-owned layout and navigation at compact iPhone
 widths and regular full-screen iPad widths. The same geometry-driven layout is
 used when an iPad window becomes compact, but Split View and Stage Manager still
-need the physical iPad check below. CoreBluetooth behavior must also be checked
-on physical hardware.
+need a physical iPad when that behavior changes. CoreBluetooth changes need a
+physical iPhone or iPad.
 
 On 25 August 2026 the iPad was connected by USB and paired successfully:
 
@@ -866,21 +870,62 @@ reliably visible from down here, so nothing may depend on seeing them.
 
 ## When the trainer does not answer a command
 
-Every trainer command waits up to five seconds for two things: Bluetooth's
-confirmation that the write arrived, and the trainer's own reply. A command
-missing either is treated as a dead link: the app hangs up on the trainer,
-cancels everything queued behind it, and reconnects, which leaves the rider
-without resistance changes for several seconds. A report of repeated reconnects
-during a RealVelo ride showed every
-timeout on a hill update (FTMS `0x11`), but the old log could not say which
-half was missing, so **no cause has been established**.
+Every trainer command waits for two things: Bluetooth's confirmation that the
+write arrived, and the trainer's own reply. Giving up is expensive: the app
+hangs up on the trainer, cancels everything queued behind it, and reconnects,
+which leaves the rider without resistance changes for several seconds.
 
-The existing reconnect behaviour remains unchanged until another real-ride
-trace proves what is wrong. FTMS terrain replies identify only the command
-type, not the exact update, so a timeout is not treated as harmless while the
-reply might belong to a later update.
+**What a RealVelo ride showed.** On 24 December 2026, version 1.0.1 build 25
+on an iPhone 17 Pro in **Shift in Zwift** dropped a Wahoo KICKR four times in
+five minutes. Each time:
 
-Each timeout now logs one `Timeout detail` line with: write confirmed, reply
+- the command was a hill update (FTMS `0x11`);
+- neither the write confirmation nor the reply had arrived after five seconds;
+- riding data had arrived less than a second earlier, so the link was alive; and
+- Virtual Gears, not the trainer, ended the connection. Trainer control took
+  4.7 to 9.3 seconds to come back.
+
+Other hill updates in the same minutes completed after 4.1 to 4.9 seconds. All
+four dropouts fell in the six minutes when an Apple Watch was reconnecting to
+the phone 9 to 15 times a minute. That is a correlation, **not a proven cause**:
+two earlier bursts of Watch reconnects caused no dropout.
+
+RealVelo's own disconnect in that ride was closed from the computer's side, 19
+minutes before the first trainer dropout. Its cause is unknown.
+
+**What the app does now.** After five seconds it keeps waiting, up to ten in
+total. Until the write is confirmed, it waits as long as riding data is less
+than two seconds old. Once the write is confirmed, the reply should follow at
+once, so it waits only until that confirmation is two seconds old, even if
+riding data keeps arriving. Otherwise it hangs up as before. FTMS terrain replies identify only
+the command type, but waiting is still safe: nothing else is sent meanwhile, so
+a late reply can only belong to the waiting command. Whether the four abandoned
+writes would have finished is unknown. The longer wait has automated tests for
+its rule, but **no command has yet been slow enough to use it on a real ride**.
+
+**Slow shifts.** RealVelo repeats the current gear about once a second. In that
+ride 2,154 of 2,325 confirmed gear writes (93%) changed nothing, yet each made
+hills and real shifts wait. The app now answers a repeat without writing it
+again when the trainer is known to hold that gear, and combines hill and gear
+updates that pile up behind a slow write. A gear requested during a dropout,
+previously lost, is applied when the trainer returns. It is tried once: if that
+fails, the last confirmed gear is put back, even while the riding app keeps
+repeating the failed one.
+
+**The follow-up ride.** On 29 December 2026, version 1.0.2 build 27 on the same
+iPhone ran RealVelo and the KICKR in **Shift in Zwift** for just over four
+minutes. The rider called it very smooth. The log shows no slow command, no
+timeout and no dropout while riding. All 37 confirmed gear writes were real
+changes, none repeats. The ride was short: the earlier dropouts began about 18
+minutes after RealVelo last connected, so this confirms the shifting changes
+but does not prove the dropouts are gone. A gear requested during a dropout was
+not exercised.
+
+The rider then disconnected the trainer with shifting still on, so the normal
+wheel size could not be restored. The app keeps its record in that case and
+restores the size when that trainer next connects.
+
+Each timeout logs one `Timeout detail` line with: write confirmed, reply
 received, commands queued behind, time since the last riding data and last
 control reply, and the reconnect action. It is followed by the trainer's
 signal strength, and the log also records every hang-up and its reason, each
@@ -891,17 +936,23 @@ fails). Run it yourself; it asks for your Mac password:
 
 ```
 sudo /usr/bin/log collect --device --last 2h \
-  --predicate 'subsystem == "com.sbroenne.VirtualGears"' \
   --output ~/Desktop/virtualgears.logarchive
 log show ~/Desktop/virtualgears.logarchive \
   --predicate 'subsystem == "com.sbroenne.VirtualGears"' > virtualgears.txt
 ```
 
-Keep ride logs out of the repository. Read the `Timeout detail` lines this way:
+The first command copies the phone's **whole system log** for that period, not
+only Virtual Gears' messages; `log collect` ignores a filter for an attached
+device. Share only the filtered text file, and delete the archive afterwards.
+
+Keep ride logs out of the repository. A command that outlasts five seconds logs
+`is slow but the trainer is still sending data`, then either `was answered
+after` or a timeout. Read the `Timeout detail` lines this way:
 
 | Log shows | Points to |
 |---|---|
 | write not confirmed, riding data also stopped | the Bluetooth link stalled |
+| write not confirmed, riding data still flowing | the write was stuck or delayed on a live link |
 | write confirmed, no reply, riding data still flowing | the trainer skipped or delayed its reply |
 | `Ignored unmatched FTMS indication` around the timeout | replies and commands are being paired wrongly |
 
@@ -1096,3 +1147,8 @@ The workable parked-ratio window is
 `hardestRatio / scaleRange.upperBound ... easiestRatio / scaleRange.lowerBound`.
 For the virtual ladder that is 2.011 to 2.50; for the default 105 drivetrain it
 is 1.665 to 4.167.
+
+Changing the bike's chainrings, cassette or sprocket forgets the parked gear, so
+the start screen asks for it again. The app used to move the saved position to
+its new recommendation by itself, which made it ready to ride on a chain
+position nobody had confirmed.

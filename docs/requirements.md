@@ -15,7 +15,7 @@ No. Run Virtual Gears on an iPhone or iPad with iOS or iPadOS 17 or later and yo
 
 ## Do I need a Zwift Cog or Click?
 
-No. Keep your cassette and use the on-screen buttons in **Shift in Virtual Gears**. For handlebar buttons, add an original Zwift Click. A Zwift Cog replaces your cassette and works without a Click. In **Shift in Zwift**, use your riding app's controls instead. [See where to pair a Click](first-ride.md#adding-a-zwift-click).
+No. Keep your cassette and use the on-screen buttons in **Shift in Virtual Gears**. For handlebar buttons, add an original Zwift Click (v1). We haven't tested the Click v2. A Zwift Cog replaces your cassette and works without a Click. In **Shift in Zwift**, use your riding app's controls instead. [See where to pair a Click](first-ride.md#adding-a-zwift-click).
 
 <span id="what-you-need"></span>
 <span id="if-your-kickr-is-not-the-v5"></span>
