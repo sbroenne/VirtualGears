@@ -163,14 +163,18 @@ public struct SavedDeviceIdentity: Equatable, Sendable {
 /// had writes that completed after 4.9 seconds and others abandoned at 5 with
 /// riding data still arriving, so a slow write on a live link gets longer.
 ///
+/// Riding data only counts until the write is confirmed. After that the reply
+/// should follow at once, so if it does not, the trainer has skipped it and
+/// riding data says nothing about whether it will still come.
+///
 /// Waiting is safe because nothing else is sent meanwhile: a late reply can
 /// only belong to the command being waited for.
 public enum CommandTimeoutPolicy {
     public static let patienceSeconds: Double = 5
     public static let limitSeconds: Double = 10
     public static let recheckSeconds: Double = 1
-    /// How recent riding data, or a write confirmation, must be to show that
-    /// the trainer is still there.
+    /// How recent the write confirmation must be or, before there is one, the
+    /// riding data.
     public static let freshSeconds: Double = 2
 
     public static func shouldKeepWaiting(

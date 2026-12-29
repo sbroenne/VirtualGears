@@ -32,6 +32,10 @@ public final class ProxyCoordinator {
     /// A gear the riding app asked for that has not reached the trainer. It is
     /// tried once on recovery, never reported as confirmed before then.
     private var pendingAppRatio: Double?
+    /// The waiting gear that recovery last tried. Riding apps repeat their gear
+    /// every second, so without this a refused one would be queued again and
+    /// the confirmed gear would never be put back.
+    private var triedAppRatio: Double?
     private var appShiftingSession = false
     private var appSimulation = ZwiftSimulation()
     /// The wheel size the gears are currently built around. A riding app can
@@ -764,6 +768,7 @@ public final class ProxyCoordinator {
         appRatioSetting = nil
         trainerHoldsAppRatio = false
         pendingAppRatio = nil
+        triedAppRatio = nil
         appShiftingSession = false
         if defaults.object(forKey: interruptedShiftingKey) != nil,
            let confirmedAppRatio {
@@ -1125,6 +1130,7 @@ public final class ProxyCoordinator {
                     let ratio = Double(encoded) / 10_000
                     if lifecycle.isShifting, let id = lifecycle.shiftingID {
                         try await applyAppRatio(ratio, shiftingID: id)
+                        triedAppRatio = nil
                         requestedAppRatio = ratio
                         guard let setting = appRatioSetting else {
                             throw ProductBluetoothError.commandFailed("No confirmed app ratio")
@@ -1148,7 +1154,11 @@ public final class ProxyCoordinator {
             if case let .command(command) = request,
                let encoded = command.ratioX10000, encoded > 0,
                appShiftingSession, lifecycle.shiftingID != nil {
-                pendingAppRatio = Double(encoded) / 10_000
+                let ratio = Double(encoded) / 10_000
+                if ratio != triedAppRatio {
+                    pendingAppRatio = ratio
+                    triedAppRatio = nil
+                }
             }
             log("Zwift trainer command failed: \(error.localizedDescription)", .error)
             return []
@@ -1324,28 +1334,44 @@ public final class ProxyCoordinator {
     /// The riding app's gear to put back after an interruption: the newest one
     /// it asked for, otherwise the last one the trainer confirmed.
     ///
-    /// A waiting gear is taken only once. If the trainer refused it, the next
-    /// attempt falls back to the confirmed gear instead of failing for ever.
+    /// A waiting gear is taken only once, even if the riding app keeps repeating
+    /// it. If the trainer refused it, the next attempt falls back to the
+    /// confirmed gear instead of failing for ever.
     private func takeAppRatioForRecovery() -> AppRatioSetting? {
         guard appShiftingSession else { return nil }
         defer { pendingAppRatio = nil }
-        if let pendingAppRatio, let neutral = trainerWheelSizeMillimeters,
-           let parked = appParkedRatio,
-           let setting = try? AppRatioSetting(
-               ratio: pendingAppRatio, neutralMillimeters: neutral, parkedRatio: parked
-           ) {
+        if let pendingAppRatio, let setting = appRatioSetting(for: pendingAppRatio) {
+            triedAppRatio = pendingAppRatio
             return setting
         }
         return appRatioSetting
     }
 
+    private func appRatioSetting(for ratio: Double) -> AppRatioSetting? {
+        guard let neutral = trainerWheelSizeMillimeters, let parked = appParkedRatio else {
+            return nil
+        }
+        return try? AppRatioSetting(
+            ratio: ratio, neutralMillimeters: neutral, parkedRatio: parked
+        )
+    }
+
     private func finishRecovery(with setting: AppRatioSetting) {
         let changed = confirmedAppRatio != setting.appliedRatio
-        // Keep a gear that arrived while this one was being written.
+        // Keep a gear that arrived while this one was being written, unless the
+        // trainer now holds it. Writing repeats would keep recovery going for
+        // as long as the riding app sends them.
         let newer = pendingAppRatio
-        recordConfirmed(setting)
-        pendingAppRatio = newer
-        requestedAppRatio = setting.requestedRatio
+        if let newer, let repeated = appRatioSetting(for: newer),
+           repeated.command == setting.command {
+            recordConfirmed(repeated)
+            requestedAppRatio = newer
+        } else {
+            recordConfirmed(setting)
+            pendingAppRatio = newer
+            requestedAppRatio = setting.requestedRatio
+        }
+        if triedAppRatio == setting.requestedRatio { triedAppRatio = nil }
         log("KICKR confirmed app ratio \(setting.appliedRatio) after reconnecting")
         if changed { peripheral.sendZwiftResponse(.ratio(setting.encodedRatio)) }
     }

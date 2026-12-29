@@ -512,6 +512,51 @@ final class ZwiftTrainerCoordinatorTests: XCTestCase {
         XCTAssertEqual(coordinator.confirmedAppRatio ?? 0, 3, accuracy: 0.001)
     }
 
+    /// RealVelo repeats its current gear about once a second, recovering or not.
+    private func keepRepeating(_ value: UInt32) -> Task<Void, Never> {
+        Task {
+            while !Task.isCancelled {
+                _ = await ratio(value)
+                try? await Task.sleep(for: .milliseconds(10))
+            }
+        }
+    }
+
+    func testRepeatsOfARefusedRatioDoNotBlockTheFallback() async throws {
+        try await start()
+        _ = await ratio(24000)
+        trainer.refusedWheelSizeMillimeters = trainer.currentWheelSizeMillimeters
+        _ = await ratio(30000)
+        dropTrainer()
+        let repeats = keepRepeating(24000)
+        defer { repeats.cancel() }
+        try await Task.sleep(for: .milliseconds(30))
+        bringTrainerBack()
+        try await settle { self.coordinator.state == .active }
+        XCTAssertEqual(coordinator.confirmedAppRatio ?? 0, 3, accuracy: 0.001)
+    }
+
+    func testRepeatsOfTheConfirmedRatioDoNotKeepRecoveryGoing() async throws {
+        try await start()
+        _ = await ratio(30000)
+        dropTrainer()
+        trainer.wahooConfirmationDelay = .milliseconds(60)
+        let count = trainer.wahooCommandCount
+        let repeats = keepRepeating(30000)
+        defer { repeats.cancel() }
+        bringTrainerBack()
+        try await settle { self.coordinator.state == .active }
+        XCTAssertEqual(trainer.wahooCommandCount, count + 1)
+    }
+
+    func testAnUnusableHillDoesNotTakeAQueuedGearDownWithIt() {
+        let gear = ZwiftTrainerRequest.command(.init(ratioX10000: 30000))
+        let badHill = ZwiftTrainerRequest.command(.init(
+            simulation: .init(inclineHundredths: 40_000)))
+        XCTAssertNil(gear.superseded(by: badHill))
+        XCTAssertNil(badHill.superseded(by: gear))
+    }
+
     func testQueuedCommandsCollapseToTheNewestHillAndGear() {
         let hill = ZwiftTrainerRequest.command(.init(
             simulation: .init(windHundredths: 100, inclineHundredths: 200)))

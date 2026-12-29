@@ -894,8 +894,10 @@ RealVelo's own disconnect in that ride was closed from the computer's side, 19
 minutes before the first trainer dropout. Its cause is unknown.
 
 **What the app does now.** After five seconds it keeps waiting, up to ten in
-total, while riding data (or a write confirmation) is less than two seconds
-old. If those stop, it hangs up as before. FTMS terrain replies identify only
+total. Until the write is confirmed, it waits as long as riding data is less
+than two seconds old. Once the write is confirmed, the reply should follow at
+once, so it waits only until that confirmation is two seconds old, even if
+riding data keeps arriving. Otherwise it hangs up as before. FTMS terrain replies identify only
 the command type, but waiting is still safe: nothing else is sent meanwhile, so
 a late reply can only belong to the waiting command. Whether the four abandoned
 writes would have finished is unknown. The longer wait has automated tests for
@@ -906,7 +908,9 @@ ride 2,154 of 2,325 confirmed gear writes (93%) changed nothing, yet each made
 hills and real shifts wait. The app now answers a repeat without writing it
 again when the trainer is known to hold that gear, and combines hill and gear
 updates that pile up behind a slow write. A gear requested during a dropout,
-previously lost, is applied when the trainer returns.
+previously lost, is applied when the trainer returns. It is tried once: if that
+fails, the last confirmed gear is put back, even while the riding app keeps
+repeating the failed one.
 
 **The follow-up ride.** On 29 December 2026, version 1.0.2 build 27 on the same
 iPhone ran RealVelo and the KICKR in **Shift in Zwift** for just over four
