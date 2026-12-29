@@ -5,8 +5,8 @@ Work top to bottom.
 
 !!! success "Version 1.0.1 is available on the App Store"
 
-    The live version is 1.0.1 build 25. Version 1.0.2 build 28 was uploaded to
-    App Store Connect on 29 December 2026.
+    The live version is 1.0.1 build 25. Version 1.0.2 build 28 was submitted for
+    review on 29 December 2026 with new screenshots.
 
 ---
 
@@ -115,11 +115,13 @@ and screenshots help riders decide; promotional text is editable separately
 and isn't a search-ranking field. Keep the remaining edits for a reviewed
 version. [Apple's search guidance](https://developer.apple.com/app-store/search/).
 
-**Local screenshot drafts:** `docs/app-store/next/` holds the proposed screenshots.
-The iPhone Duo tab on the 1.0.1 draft already has six screenshots and no
-app preview video. The six replacement Duo screenshots are still local.
-The [1.0 artwork is archived in Git][v1-artwork]. Use the numbered order in
-each next-version device folder: (1) add Zwift virtual shifting,
+**Screenshots uploaded for 1.0.2:** `docs/app-store/next/` holds the six captioned
+screenshots uploaded on 29 December 2026 for each size: large iPhone
+(`iphone-large`), medium iPhone, iPhone Duo and 13-inch iPad. There is no app
+preview video. To replace them, open **Media Manager** from the version page. The
+version must be out of review first.
+The [1.0 artwork is archived in Git][v1-artwork]. Keep the numbered order in
+each device folder: (1) add Zwift virtual shifting,
 (2) shift in Virtual Gears, (3) choose familiar gear steps, (4) try Demo,
 (5) keep the cassette if you prefer, (6) use a Cog if you have one. These are app-owned
 simulator screens, not photos of a physical ride or of Zwift.
@@ -235,7 +237,7 @@ Issues and Discussions must stay enabled on the repository.
 The [1.0 archive][v1-artwork] contains the six screenshots uploaded for each
 of the medium iPhone, folded iPhone Duo and 13-inch iPad, plus the header and
 search image. The [large iPhone captures][v1-large] are archived separately.
-Use the **next-version** assets above for 1.0.1, not these historical files.
+Use the assets above for current versions, not these historical files.
 
 [v1-artwork]: https://github.com/sbroenne/VirtualGears/tree/58f665ee0cd5d72af5ce0f4cc3094f9a363db804/docs/app-store
 [v1-large]: https://github.com/sbroenne/VirtualGears/tree/58f665ee0cd5d72af5ce0f4cc3094f9a363db804/docs/screenshots
